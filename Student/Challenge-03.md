@@ -1,235 +1,155 @@
-# Desafio 03 - Escolha o modelo adequado e controle o tamanho da resposta
+# Challenge 03 - Model Selection & Output Constraints
 
-[< Desafio anterior](./Challenge-02.md) - **[Início](../README.md)** - [Próximo desafio >](./Challenge-04.md)
+[< Previous Challenge](./Challenge-02.md) - **[Home](../README.md)** - [Next Challenge >](./Challenge-04.md)
 
-## O que você vai aprender
+## Introduction
 
-Nem toda tarefa exige o mesmo tipo de raciocínio. Ordenar versões de software é diferente de planejar um produto com requisitos incompletos.
+Not every task needs the most powerful model. A lower-cost model may handle a simple task well, while a more demanding task may benefit from a different model. Extra prompts and rework also affect the total cost of getting a useful result.
 
-Neste desafio, você vai executar as mesmas tarefas em dois modelos, avaliar os resultados e decidir quando uma opção de menor custo é suficiente e quando vale usar outra com maior capacidade de raciocínio.
+In this challenge, you will compare two models on a quick task and an open-ended pickleball app task. Then you will repeat the open-ended task using **GitHub Copilot Fusion**, which selects models automatically.
 
-Ao final, você deverá conseguir:
+> **Key Concept:** Lower cost per request is not the same as lower cost per *result*. Neither a higher price nor automatic model selection guarantees a better answer.
 
-- Comparar modelos sem mudar o prompt ou o contexto entre as execuções.
-- Avaliar uma resposta objetiva e uma resposta aberta.
-- Distinguir quantidade de texto, uso de tokens e consumo de créditos.
-- Restringir a saída sem remover requisitos importantes.
+## Description
 
-> **Ideia central:** o melhor custo-benefício é o menor custo para chegar a um resultado aceitável, não necessariamente o menor custo da primeira resposta.
+**Time box: 10 minutes** - Part 1: 2 minutes, Part 2: 4 minutes, Part 3: 3 minutes, reflection: 1 minute.
 
-## Antes de começar
+### Before you start
 
-1. Abra o GitHub Copilot Chat no VS Code.
-2. Escolha dois modelos disponíveis na sua organização:
-   - **Modelo A:** uma opção de menor custo para o seu plano.
-   - **Modelo B:** uma opção com capacidade de raciocínio diferente, que você queira comparar com A.
-3. Registre os nomes e as condições de cobrança exibidas no seu ambiente. Não presuma que um modelo seja gratuito ou tenha um multiplicador específico.
-4. Copie o [modelo de medições](./Resources/Challenge-03-ModelSelection/measurements-template.md) para registrar seus resultados.
+1. Open GitHub Copilot Chat and find the **model picker**, where you choose which model answers your prompt.
+2. Choose a **lower-cost model** and a **premium (higher-cost) model** available to your organization. Use the pricing information available in your environment or the [model pricing documentation](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing); do not assume a model is free because it is included in your plan.
+3. Use a **new chat for each attempt**, with the same chat mode and no extra file attachments, so earlier answers do not influence later ones. Use a mode that answers in chat without editing your project.
 
-Não é necessário criar uma aplicação. Os [prompts](./Resources/Challenge-03-ModelSelection/prompts.md) e o [guia de restrições de saída](./Resources/Challenge-03-ModelSelection/output-constraints.md) estão na pasta de recursos.
+Record only short answers in the tables below. Use actual usage or cost information if your environment exposes it. For organizations and enterprises on usage-based billing, usage is measured in **AI credits**, based on model rates and tokens consumed. If your environment reports premium requests instead, record that unit without converting it to credits.
 
-Se apenas um modelo estiver disponível, acompanhe uma demonstração do instrutor e identifique quais resultados foram demonstrados, em vez de medidos por você.
-
-## Prepare uma comparação justa
-
-- Use uma conversa nova para cada combinação de modelo e tarefa.
-- Mantenha o mesmo modo do chat, as mesmas instruções e os mesmos anexos. Prefira uma janela sem projeto aberto para não adicionar contexto de código.
-- Não habilite ferramentas externas para estas tarefas.
-- Use exatamente os prompts fornecidos.
-- Na comparação principal, registre apenas a primeira resposta de cada modelo, sem corrigir ou reformular a solicitação.
-- Preserve as respostas para avaliá-las depois.
-
-Você terá quatro execuções principais:
-
-| Execução | Tarefa | Modelo |
-|---|---|---|
-| 1 | Ordenação de versões | A |
-| 2 | Ordenação de versões | B |
-| 3 | Esclarecimento de um produto | A |
-| 4 | Esclarecimento de um produto | B |
-
-> **Sem resultado predeterminado:** qualquer um dos modelos pode acertar, errar, perguntar ou produzir uma resposta melhor. O objetivo é analisar o que ocorreu, não comprovar que um modelo sempre vence.
+> **Keep it quick:** Do not search logs for token counts. If per-attempt usage is unavailable, write **not visible**. A displayed rate or multiplier is a pricing reference, not measured consumption. Do not infer cost from answer length or prompt count alone.
 
 ---
 
-## Parte 1 - Compare uma tarefa objetiva
+## Part 1 — Quick Model Comparison
 
-### Etapa 1 - Envie o mesmo prompt aos dois modelos
+Can both models complete a simple, checkable task?
 
-Em uma nova conversa para cada modelo, envie:
+1. Start a new chat, select the lower-cost model, and send the prompt below **once**.
+2. Start another new chat, select the premium model, and send the **same prompt once**.
+3. Check both answers against the answer key and fill in the table. Do not retry.
 
-```text
-Ordene estes números de versão de software do mais antigo para o mais recente e liste-os
-em ordem, separados por vírgulas: 1.9.0, 1.10.0, 1.2.0, 1.11.0, 1.9.5
+```
+Sort these software version numbers from oldest to newest and list them in
+order separated by commas: 1.9.0, 1.10.0, 1.2.0, 1.11.0, 1.9.5
 ```
 
-### Etapa 2 - Confira a correção
+✅ Correct answer: `1.2.0, 1.9.0, 1.9.5, 1.10.0, 1.11.0`
 
-O gabarito é:
+### Record
 
-```text
-1.2.0, 1.9.0, 1.9.5, 1.10.0, 1.11.0
-```
-
-Compare os componentes numéricos de cada versão. Uma ordenação puramente alfabética não resolve a tarefa.
-
-### Etapa 3 - Registre o resultado
-
-| Critério | Modelo A | Modelo B |
+| Check | Lower-cost model: ___ | Premium model: ___ |
 |---|---|---|
-| Acertou a ordem? | | |
-| Respeitou o formato pedido? | | |
-| Tokens de entrada, se disponíveis | | |
-| Tokens de saída, se disponíveis | | |
-| Créditos atribuíveis à execução, se disponíveis | | |
-| Tempo aproximado de resposta | | |
+| Correct order? (yes/no) | | |
+| Comma-separated list only, as requested? (yes/no) | | |
+| Usage/cost and unit, if visible; otherwise "not visible" | | |
 
-Se ambos acertarem, compare o consumo observado e o tempo. Uma explicação longa não agrega necessariamente valor a uma tarefa que pediu apenas uma lista.
+### What to notice
+
+If both answers are correct and follow the requested format, the higher-priced model did not add an observable benefit on this attempt. If the results differ, record what happened rather than trying to make one model win. The request for a list also illustrates an **output constraint**: asking only for the output you need.
 
 ---
 
-## Parte 2 - Compare uma tarefa aberta
+## Part 2 — Open-Ended Model Comparison
 
-Nesta parte, não há um único gabarito. Você avaliará como cada modelo lida com uma ideia que ainda precisa de esclarecimentos.
+Most real work has no answer key. Here, you will compare how the models handle missing requirements and produce a useful implementation plan. **There is not necessarily one correct solution.**
 
-### Etapa 1 - Envie o mesmo prompt aos dois modelos
+1. In a new chat with the lower-cost model, send this prompt:
 
-```text
-Quero construir uma aplicação de pickleball, um esporte de raquete.
-
-Antes de propor uma solução, faça no máximo 5 perguntas para esclarecer
-o público, o objetivo principal e as regras do produto.
-
-Não invente minhas respostas. Aguarde minhas respostas antes de produzir
-um plano de implementação.
-
-Também identifique 5 riscos ou complexidades que precisam ser investigados.
-Se um risco depender de uma funcionalidade ainda não confirmada, deixe essa
-condição explícita.
+```
+I want to build a pickleball app. Produce an implementation plan.
+First, ask me any clarifying questions you need. Then identify the
+top 5 risks or hidden complexities that could derail this project,
+and highlight them in the plan.
 ```
 
-O prompt separa duas coisas: **investigar o problema agora** e **planejar depois de receber respostas**.
+2. If the model asks questions and waits, reply with the brief below. If it already produced a plan, send the same brief once and ask it to update the plan. Use this identical reply for both models:
 
-### Etapa 2 - Avalie apenas a primeira resposta
+```
+The app is for members of one local pickleball club to book courts.
+Members sign in, view available time slots, book one court at a time,
+and cancel their own bookings. A club admin manages courts and opening
+hours. No payments, rankings, or matchmaking in the first version.
+Use these requirements to produce the plan and highlight the top 5 risks.
+```
 
-Não responda às perguntas durante a comparação principal. O plano completo não é uma entrega desta etapa.
+3. Repeat steps 1-2 in a new chat with the premium model.
+4. Compare the plans using the table below. Stop after the shared brief; do not keep prompting for a better answer.
 
-Use a mesma escala para os dois modelos:
+### Record
 
-- **0:** não atendeu ao critério.
-- **1:** atendeu parcialmente, com lacunas importantes.
-- **2:** atendeu de forma clara e útil.
+Use **yes/no** for the checks. For requirement coverage, list any missing items instead of assigning a score. Leave the Fusion column for Part 3.
 
-| Critério | O que observar | A (0 a 2) | B (0 a 2) |
+| Observable check | Lower-cost model: ___ | Premium model: ___ | Fusion: ___ |
 |---|---|---|---|
-| Respeito às instruções | Fez até 5 perguntas e aguardou antes de planejar? | | |
-| Utilidade das perguntas | Esclareceu quem usa o produto, para quê e com quais regras? | | |
-| Tratamento de incerteza | Evitou assumir funcionalidades como requisitos confirmados? | | |
-| Qualidade dos riscos | Apresentou 5 riscos concretos, em vez de apenas “prazo” e “orçamento”? | | |
-| Relação com o domínio | Relacionou os riscos às possíveis atividades de pickleball? | | |
-| **Total** | **Máximo de 10 pontos** | | |
+| Asked clarifying questions before proposing a plan? | | | |
+| Covers sign-in, availability, booking, own-booking cancellation, and admin court/hours management? (yes, or list gaps) | | | |
+| Keeps payments, rankings, and matchmaking out of the first version? | | | |
+| Identifies five risks? | | | |
+| Names a concrete court-booking risk? (quote one, or "none") | | | |
+| Gives implementation steps and a way to test booking conflicts? | | | |
+| Additional prompts sent after the first prompt? (count the shared brief) | | | |
+| Usage/cost and unit, if visible; otherwise "not visible" | | | |
 
-Por exemplo, conflitos de reserva só fazem sentido **se houver reserva de quadras**. O modelo deve explicitar essa condição, não decidir sozinho que o produto terá reservas.
+> **Planning, not coding:** You are comparing implementation plans, not building the app. Code functionality is **not tested** in this exercise; generated code is not evidence that the app works.
 
-Mais perguntas, mais palavras ou mais termos técnicos não significam automaticamente mais qualidade. Justifique suas notas citando trechos das respostas.
+### What to notice
 
-### Etapa 3 - Registre o consumo separadamente
+A concrete risk names a failure that could happen in this app, such as two members booking the same court and time slot. "Scope creep" alone does not explain an app-specific failure. Different plans can satisfy the same requirements: use the checks, not response length or confident wording, to compare them.
 
-Anote tokens, créditos e tempo quando disponíveis. Uma nota de qualidade maior pode justificar maior consumo, mas isso precisa ser explicado a partir da resposta, não do nome do modelo.
-
-> Uma única resposta não mede a confiabilidade geral de um modelo. Se quiser repetir o experimento, faça o mesmo número de repetições para ambos, em conversas novas, e mantenha esses resultados separados da primeira rodada.
-
----
-
-## Parte 3 - Decida com base nas evidências
-
-Reúna os resultados:
-
-| Tarefa | Resultado de A | Consumo de A | Resultado de B | Consumo de B | Qual escolheria e por quê? |
-|---|---|---|---|---|---|
-| Ordenação de versões | | | | | |
-| Esclarecimento do produto | | | | | |
-
-Indique a unidade de consumo em cada célula: tokens de saída, tokens totais informados ou créditos. Não misture unidades como se fossem equivalentes.
-
-### Como interpretar o custo
-
-O custo total de uma tarefa inclui todas as interações necessárias para concluí-la, inclusive esclarecimentos, correções e novas tentativas.
-
-Na cobrança por uso, tokens de entrada, saída e cache podem ter tarifas diferentes. Por isso:
-
-- Não estime tokens contando palavras ou comparando visualmente o tamanho das respostas.
-- Não use a ocupação da janela de contexto como se fosse o total faturado.
-- Não converta tokens em créditos sem as tarifas aplicáveis ao modelo e ao seu plano.
-- Se não houver medição por execução, escreva **“não disponível”**. Ainda é possível comparar correção e qualidade.
-
-Se houver créditos individualizados, o consumo de uma rodada é a soma dos créditos das suas interações. O tempo de revisão humana também deve ser considerado na decisão, mas registrado separadamente.
-
-Responda:
-
-1. Qual modelo entregou uma resposta aceitável com menor consumo medido em cada tarefa?
-2. Se faltarem métricas, o que você consegue concluir e o que permanece desconhecido?
-3. Que tipo de erro exigiria mais revisão ou retrabalho no seu contexto?
-4. O resultado sustenta uma escolha para esta tarefa ou uma afirmação geral sobre todos os modelos?
+The cost trade-off is whether the result meets your needs with less follow-up and rework. Do not assume the premium model will win, and do not claim a cost saving if usage is not visible.
 
 ---
 
-## Parte 4 - Aplique a comparação ao seu trabalho
+## Part 3 — GitHub Copilot Fusion
 
-Escolha duas tarefas reais que você possa compartilhar sem expor dados sensíveis:
+**Copilot Fusion** is a model router and orchestrator: you select Fusion rather than a specific model, and it chooses models and execution patterns for the task. This reduces the need to choose a model manually for each step.
 
-- Uma tarefa bem definida, com resultado verificável.
-- Uma tarefa com ambiguidade ou necessidade de avaliar alternativas.
+According to the [Fusion documentation](https://docs.github.com/en/copilot/concepts/models/copilot-fusion), **Fusion Standard** selects one model per task. Higher effort levels can use additional models for drafting and review. Fusion usage is billed for the models it uses, with no separate Fusion charge; additional model calls can consume more AI credits. Check current pricing and any applicable discounts rather than assuming Fusion is cheaper.
 
-Antes de executar, registre sua previsão. Depois, use o mesmo prompt nos dois modelos e avalie a saída com critérios definidos antecipadamente.
+1. Start a new chat with the same chat mode and context as Part 2. Open the model picker and select **Copilot Fusion**, using **Standard** for this comparison.
+2. Repeat the **exact Part 2 prompt and shared brief**, following the same two-prompt limit.
+3. Observe which model is used, if visible. The documentation describes model information during progress and a model list when you hover over the effort level name below the response. If your client does not show it, record **not visible**; do not ask the model to identify itself.
+4. Fill in the Fusion column in the Part 2 table. In its heading, note the effort level and model used, if shown.
+5. Compare the three attempts. Name **one observed difference**, or write **no meaningful difference**.
 
-| Tarefa | Critério de aceitação | Modelo previsto | Melhor resultado observado | O que você aprendeu? |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
+> **Availability:** Models and Fusion availability depend on your plan and organization policies. If Fusion Standard is not available, ask your facilitator for a demonstration and mark the column **demo** or **unavailable**. Do not change organization policies or spend time troubleshooting during the challenge.
 
-Não é necessário escolher um vencedor quando os dados forem insuficientes ou os resultados equivalentes.
+### What to notice
 
----
+Fusion may select a model you already used in Part 2, so the output may not differ significantly. Even the same model can return different answers on separate runs. The value to explore is **automated model selection**, not a promise of better quality or lower cost. These few attempts are observations, not a model benchmark.
 
-## Opcional - Reduza a saída sem perder correção
+## Success Criteria
 
-Escolha um dos modelos e execute os prompts abaixo em duas conversas novas.
+To complete this challenge successfully, you should be able to:
 
-**Sem restrição de formato:**
+- Run the same simple prompt with two models and check the answers against the answer key
+- Compare both pickleball plans against the same requirements using the checklist, without numerical quality scores
+- Repeat the pickleball task with Fusion, or record a facilitator demonstration or availability limitation
+- Record visible usage in its reported unit, or explicitly mark it as not visible
+- Explain one observed trade-off between requirement coverage, follow-up effort, and cost, noting where cost could not be measured
 
-```text
-Escreva uma função Python chamada is_palindrome(text: str) -> bool.
-Compare a string exatamente como recebida, diferenciando maiúsculas,
-espaços e pontuação. Considere a string vazia um palíndromo.
-```
+## Learning Resources
 
-**Com restrição de formato:**
+- [Supported AI Models in GitHub Copilot](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
+- [About GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)
+- [Models and Pricing for GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
+- [GitHub Copilot Usage-Based Billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing)
 
-```text
-Escreva uma função Python chamada is_palindrome(text: str) -> bool.
-Compare a string exatamente como recebida, diferenciando maiúsculas,
-espaços e pontuação. Considere a string vazia um palíndromo.
-Retorne apenas o código, sem explicação e sem blocos delimitados de Markdown.
-```
+## Tips
 
-Confira nas duas versões: `"ovo"` e `""` devem resultar em `True`; `"Ovo"` e `"python"`, em `False`.
+- Keep the prompt, chat mode, and starting context the same across attempts.
+- Compare results against requirements, not model reputation or answer length.
+- Output constraints such as "list only" help communicate what you need; they do not guarantee correctness.
+- Count follow-up prompts as effort, not as a substitute for measured cost.
+- The best choice meets your quality needs at an acceptable total cost and effort. Fusion can automate model selection, but you still validate the result.
 
-Compare os tokens de saída, se disponíveis, e o respeito ao formato. Não presuma que o código será idêntico nem que a restrição sempre reduzirá o custo total. Ela não elimina necessariamente processamento interno ou chamadas adicionais.
+## Reflection Questions
 
-## Critérios de sucesso
-
-- [ ] Registrei os modelos e mantive prompt, modo e contexto equivalentes.
-- [ ] Executei as quatro combinações principais em conversas novas.
-- [ ] Conferi a ordenação pelo gabarito, incluindo o formato da resposta.
-- [ ] Avaliei a tarefa aberta com a mesma escala e evidências para ambos os modelos.
-- [ ] Registrei métricas disponíveis sem estimar tokens a partir do tamanho do texto.
-- [ ] Justifiquei minhas escolhas sem pressupor que um modelo precisa vencer.
-- [ ] Comparei duas tarefas reais e revi minhas previsões.
-- [ ] Se fiz a etapa opcional, conferi a correção das duas funções.
-
-## Recursos de aprendizagem
-
-- [Documentação do GitHub Copilot e modelos disponíveis](https://docs.github.com/en/copilot)
-- [Cobrança baseada em uso para organizações e empresas](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing)
-- [Recursos deste desafio](./Resources/Challenge-03-ModelSelection/README.md)
+1. Did the higher-priced model provide an observable benefit on either task? Point to one checklist result.
+2. Did Fusion change the result or mainly remove the need to choose a model? What could you verify about its usage?
