@@ -12,8 +12,6 @@ In this challenge, you will compare two models on a quick task and an open-ended
 
 ## Description
 
-**Time box: 10 minutes** - Part 1: 2 minutes, Part 2: 4 minutes, Part 3: 3 minutes, reflection: 1 minute.
-
 ### Before you start
 
 1. Open GitHub Copilot Chat and find the **model picker**, where you choose which model answers your prompt.
