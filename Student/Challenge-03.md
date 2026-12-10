@@ -45,7 +45,7 @@ order separated by commas: 1.9.0, 1.10.0, 1.2.0, 1.11.0, 1.9.5
 |---|---|---|
 | Correct order? (yes/no) | | |
 | Comma-separated list only, as requested? (yes/no) | | |
-| Usage/cost and unit, if visible; otherwise "not visible" | | |
+| Usage/cost | | |
 
 ### What to notice
 
