@@ -15,7 +15,7 @@ In this challenge, you will compare two models on a quick task and an open-ended
 ### Before you start
 
 1. Open GitHub Copilot Chat and find the **model picker**, where you choose which model answers your prompt.
-2. Choose a **lower-cost model** and a **premium (higher-cost) model** available to your organization. Use the pricing information available in your environment or the [model pricing documentation](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing); do not assume a model is free because it is included in your plan.
+2. Choose a **lower-cost model** and a **premium (higher-cost) model** available to your organization.
 3. Use a **new chat for each attempt**, with the same chat mode and no extra file attachments, so earlier answers do not influence later ones. Use a mode that answers in chat without editing your project.
 
 Record only short answers in the tables below. Use actual usage or cost information if your environment exposes it. For organizations and enterprises on usage-based billing, usage is measured in **AI credits**, based on model rates and tokens consumed. If your environment reports premium requests instead, record that unit without converting it to credits.
