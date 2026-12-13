@@ -1,6 +1,6 @@
 # Desafio 01 - Prompt direto vs. desenvolvimento orientado por especificação
 
-[< Desafio anterior](./Challenge-00.md) - **[Início](../README.md)** - [Próximo desafio >](./Challenge-02.md)
+[< Desafio anterior](./Desafio-00.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-02.md)
 
 ## Introdução
 
@@ -14,6 +14,12 @@ O objetivo não é provar antecipadamente que uma abordagem é sempre melhor. O 
 Esta atividade usa **desenvolvimento orientado por especificação (Spec-Driven Development, SDD)**. A especificação será fornecida em um único arquivo `sdd.md`, sem uma constituição, comandos especiais, um plano separado ou uma lista de tarefas.
 
 > **Conceito-chave:** no SDD, a especificação se torna a fonte de contexto para a implementação.
+
+Um arquivo de especificação pode ser preferível a um prompt longo porque permite revisar requisitos e critérios de aceitação separadamente, versionar decisões e reutilizar a mesma entrada em novas execuções. Ele não elimina ambiguidades sozinho: a preparação e a revisão humana também exigem esforço.
+
+**SDD não garante** melhor resultado, menos tokens ou menor custo na primeira execução, nem menor custo total em todos os cenários. Uma aplicação pequena pode ser resolvida melhor com um prompt direto; possíveis benefícios da especificação devem ser medidos também em execuções repetidas.
+
+Como referências oficiais, consulte [High Velocity Engineering (HVE, apresentado atualmente como Hypervelocity Engineering no HVE Core)](https://github.com/microsoft/hve-core) e [GitHub Spec Kit](https://github.com/github/spec-kit). Este exercício usa apenas um arquivo Markdown: não exige instalar essas ferramentas nem acrescentar seus fluxos.
 
 ## Objetivo do experimento
 
@@ -45,17 +51,15 @@ Para tornar a comparação mais consistente:
 
 Registre também o tempo e o custo necessários para preparar a especificação. Eles serão analisados separadamente do tempo de implementação.
 
+Use a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-para-todo-o-workshop). O Copilot pode ajudar a formatar as tabelas ou transcrever dados fornecidos por você, mas os números devem vir de execuções reais ou fontes oficiais de uso.
+
 ---
 
 ## Parte 1 - Implementação com um prompt direto
 
-### Etapa 1 - Crie uma pasta vazia
+### Etapa 1 - Abra uma pasta vazia
 
-```bash
-mkdir notes-app-prompt
-cd notes-app-prompt
-code .
-```
+Crie apenas a pasta `notes-app-prompt` pelo Explorer e abra-a no VS Code. Não crie subpastas ou uma estrutura de projeto antecipadamente; deixe a implementação gerá-las. No Codespaces, abra a pasta pelo editor já disponível, sem executar `code .`.
 
 ### Etapa 2 - Inicie uma nova conversa
 
@@ -94,19 +98,21 @@ Confirme que você consegue:
 
 Mantenha o projeto para a comparação final.
 
+### Métricas da Parte 1
+
+| Modelo usado | Uso real disponível (tokens/créditos e fonte) | Custo estimado (unidade, tarifa e data) | Qualidade da saída (CRUD/UX) | Retrabalho requerido (correções/tempo) |
+|---|---|---|---|---|
+| A preencher | A preencher ou não disponível | A preencher ou não mensurável | A preencher | A preencher |
+
 ---
 
 ## Parte 2 - Implementação com SDD
 
 Nesta parte, a mesma aplicação será construída a partir de uma especificação preparada anteriormente.
 
-### Etapa 1 - Crie uma nova pasta vazia
+### Etapa 1 - Abra outra pasta vazia
 
-```bash
-mkdir notes-app-sdd
-cd notes-app-sdd
-code .
-```
+Crie apenas a pasta `notes-app-sdd` e abra-a no editor, como na Parte 1. Não copie o projeto anterior nem crie uma hierarquia adicional de pastas para a especificação.
 
 ### Etapa 2 - Crie o arquivo de especificação
 
@@ -200,6 +206,14 @@ fora do escopo definido.
 
 Registre as mesmas medições da Parte 1 e use exatamente a mesma lista de verificação manual. Não dê vantagem ao SDD por funcionalidades que não foram incluídas na especificação.
 
+### Métricas da Parte 2
+
+| Modelo usado | Uso real disponível (tokens/créditos e fonte) | Custo estimado (unidade, tarifa e data) | Qualidade da saída (CRUD/UX) | Retrabalho requerido (correções/tempo) |
+|---|---|---|---|---|
+| A preencher | A preencher ou não disponível | A preencher ou não mensurável | A preencher | A preencher |
+
+Registre à parte o tempo, as revisões e o uso medido na **preparação de `sdd.md`**, inclusive se o Copilot ajudou. Se a especificação foi entregue pronta e seu custo de preparação não é conhecido, marque-o como não medido, não como zero.
+
 ---
 
 ## Parte 3 - Compare os resultados
@@ -234,6 +248,10 @@ C_{SDD\ total} = C_{specification} + C_{implementation}
 $$
 
 Não misture essas duas perspectivas. Uma especificação pronta pode acelerar a implementação, mas prepará-la também tem um custo.
+
+Separe custo monetário/consumo de IA do esforço humano de preparação, revisão e retrabalho. Some apenas medidas com a mesma unidade; não some minutos a créditos.
+
+Para discutir reutilização, compare o custo da **primeira execução completa** com o acumulado de **execuções repetidas**. O custo inicial de preparação pode ser amortizado, mas inclua manutenção da especificação, novas revisões e cada implementação. Use apenas repetições medidas; projeções devem ser identificadas e não constituem economia observada.
 
 
 ## Critérios de sucesso

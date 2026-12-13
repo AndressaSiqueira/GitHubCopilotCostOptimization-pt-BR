@@ -1,14 +1,15 @@
 # Desafio 03 — Pendências de autoria e itens adiados
 
-Notas para instrutores/autores. O desafio está completo e pode ser executado. Este documento
-acompanha os próximos passos.
+Notas históricas para instrutores/autores, preservadas do material original.
+
+**Estado desta revisão Full Workshop:** os alunos usam versões/pickleball, comparação Fusion e fontes reais de medição. As listas abaixo documentam decisões antigas, não pendências que autorizam substituir o roteiro atual. Ainda exigem validação no ambiente dos parceiros: telemetria por sessão, acesso a Fusion/modelos e disponibilidade do harness GitHub Models. Os valores históricos não medem uso atual do Copilot.
 
 ## Concluído (nesta revisão)
 - [x] **Substituímos a tarefa difícil** de contagem de letras → **lava-rápido** ("caminhar
       ou dirigir 40 m para lavar meu carro"). A contagem de letras era um artefato de
       tokenização cujos resultados **não** acompanhavam o preço (o modelo base podia
       superar o premium — observamos Haiku acertar / Opus errar). O lava-rápido acompanha
-      a capacidade e é monotônico. Veja `results.md`.
+      a capacidade e é monotônico. Veja `resultados-historicos.md`.
 - [x] **Trocamos o par base/premium** por modelos selecionáveis no Copilot. O antigo
       `gpt-4.1-nano` falhava consistentemente na tarefa difícil, mas **não é selecionável
       no seletor de modelos do Copilot**, então os alunos não podiam usá-lo. Novo par:

@@ -4,7 +4,9 @@
 
 O GitHub Copilot transforma a produtividade de quem desenvolve software, mas, com a cobrança baseada em uso (UBB), cada token conta. Este What The Hack ensina equipes de engenharia a maximizar a qualidade do código e minimizar o consumo de créditos de IA por meio de boas práticas de engenharia.
 
-Você aprenderá a controlar três fatores de custo: o que entra no contexto (instruções, anexos e ferramentas MCP), o que o modelo produz (seleção do modelo e restrições de saída) e a eficiência no uso da sessão (gerenciamento de cache, organização da janela de contexto e ciclos de feedback determinísticos). Ao final, você entenderá que otimizar custos do Copilot não significa, em geral, restringir o uso, mas preparar entradas e fluxos de trabalho melhores que ajudem o agente a concluir as tarefas mais rapidamente.
+Você aprenderá a controlar três fatores de custo: o que entra no contexto (instruções, anexos e ferramentas MCP), o que o modelo produz (seleção do modelo e restrições de saída) e a eficiência no uso da sessão (gerenciamento de cache, organização da janela de contexto e ciclos de feedback determinísticos). Ao final, você entenderá que otimizar custos do Copilot não significa, em geral, restringir o uso, mas preparar entradas e fluxos de trabalho melhores. Economia e qualidade devem ser avaliadas com execuções reais, não presumidas.
+
+Esta é a versão **Full Workshop**, destinada à Thoughtworks e a outros parceiros, com os desafios 00–06 e a experiência prática completa. Consulte a [agenda de dia inteiro](Coach/README.md#formato-de-dia-inteiro-67-horas). As fontes de medição, limitações do produto e dados indisponíveis devem ser registrados conforme o [Desafio 00](Student/Desafio-00.md#regra-de-medição-para-todo-o-workshop).
 
 ## Objetivos de aprendizagem
 
@@ -12,26 +14,26 @@ Neste workshop, você aprenderá técnicas práticas para otimizar os custos de 
 
 - Reduzir a sobrecarga de instruções persistentes usando arquivos de configuração com escopo definido por caminho
 - Escolher modelos adequados e aplicar restrições de saída para controlar os custos de geração
-- Gerenciar o excesso de ferramentas MCP e compreender os gatilhos de invalidação do cache
+- Gerenciar ferramentas MCP e investigar evidências de reutilização de cache, conforme o modelo e o cliente
 - Gerenciar a janela de contexto de forma proativa para manter a qualidade e controlar os custos
 - Usar ciclos de feedback determinísticos (testes, linters e verificações de tipos) para controlar o consumo de tokens
 - Medir e comparar o consumo de créditos em diferentes fluxos de desenvolvimento
 
 ## Desafios
 
-- Desafio 00: **[Pré-requisitos](Student/Challenge-00.md)**
+- Desafio 00: **[Pré-requisitos](Student/Desafio-00.md)**
    - Preparar o ambiente do workshop
-- Desafio 01: **[Desenvolvimento orientado por especificações](Student/Challenge-01.md)**
-   - Demonstrar que controles determinísticos (testes e especificações) reduzem o desperdício de tokens por tentativa e erro
-- Desafio 02: **[Engenharia de contexto](Student/Challenge-02.md)**
-   - Revisar e reorganizar instruções globais em arquivos com escopo definido e substituir referências amplas por anexos fixados
-- Desafio 03: **[Seleção de modelos e restrições de saída](Student/Challenge-03.md)**
-   - Comparar custos em créditos entre modelos e níveis de raciocínio e aplicar restrições de saída para reduzir o consumo de tokens
-- Desafio 04: **[Configuração da sessão (ferramentas e cache)](Student/Challenge-04.md)**
-   - Remover ferramentas MCP não utilizadas e compreender os padrões de invalidação do cache
-- Desafio 05: **[Gerenciamento da janela de contexto](Student/Challenge-05.md)**
+- Desafio 01: **[Desenvolvimento orientado por especificações](Student/Desafio-01.md)**
+   - Comparar prompt direto e especificação com verificação manual, incluindo preparação, qualidade e retrabalho
+- Desafio 02: **[Engenharia de contexto](Student/Desafio-02.md)**
+   - Reorganizar instruções do repositório com revisão humana e comparar contexto amplo com anexos focados
+- Desafio 03: **[Seleção de modelos e restrições de saída](Student/Desafio-03.md)**
+   - Comparar seleção manual, níveis disponíveis e Fusion, distinguindo custo por execução e por resultado útil
+- Desafio 04: **[Configuração da sessão (ferramentas e cache)](Student/Desafio-04.md)**
+   - Comparar configurações MCP e investigar cache sem pressupor economia ou invalidação
+- Desafio 05: **[Gerenciamento da janela de contexto](Student/Desafio-05.md)**
    - Usar /compact proativamente para gerenciar o crescimento do contexto e evitar sua degradação
-- Desafio 06: **[Competição de Token Golf](Student/Challenge-06.md)**
+- Desafio 06: **[Competição de Token Golf](Student/Desafio-06.md)**
    - Concluir uma tarefa de programação com o menor consumo de créditos, atendendo a todos os critérios de aceitação
 
 ## Pré-requisitos
@@ -45,7 +47,9 @@ Neste workshop, você aprenderá técnicas práticas para otimizar os custos de 
 - [Student/Resources/](Student/Resources/) - Código inicial com configuração do Copilot intencionalmente pouco otimizada para as equipes aprimorarem
 - [Coach/Solutions/](Coach/Solutions/) - Implementações de referência e dados de medição dos desafios
 - [Guia de instrutores](Coach/README.md) - Orientações e soluções dos desafios
-- [Slides](Coach/Lectures.pptx) - Modelo de apresentação do material original, traduzido; contém espaços reservados e texto de exemplo, não uma aula pronta
+- [Apresentação](Coach/Apresentacao.pptx) - Modelo de apresentação do material original, traduzido; contém espaços reservados e texto de exemplo, não uma aula pronta
+
+**Validação manual da apresentação:** a preparação ainda menciona ferramentas Azure/ARM/Bicep que este workshop não exige. Use os desafios como fonte das instruções e revise a apresentação antes do evento; o arquivo não foi atualizado nesta revisão documental.
 
 ## Origem e tradução
 

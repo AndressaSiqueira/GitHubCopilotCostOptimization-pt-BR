@@ -10,19 +10,19 @@ Este hack ensina as equipes a maximizar a qualidade do código enquanto minimiza
 
 ## Guias do instrutor
 
-- Desafio 00: **[Pré-requisitos e linha de base](./Solution-00.md)**
+- Desafio 00: **[Pré-requisitos e linha de base](./Solucao-00.md)**
    - Configure o ambiente do hack e estabeleça medições do gasto de créditos da linha de base
-- Desafio 01: **[Desenvolvimento orientado por especificações](./Solution-01.md)**
+- Desafio 01: **[Desenvolvimento orientado por especificações](./Solucao-01.md)**
    - Aproveite controles determinísticos como controles de tokens
-- Desafio 02: **[Engenharia de contexto](./Solution-02.md)**
+- Desafio 02: **[Engenharia de contexto](./Solucao-02.md)**
    - Otimize a arquitetura de instruções e a precisão dos anexos
-- Desafio 03: **[Seleção de modelos e restrições de saída](./Solution-03.md)**
+- Desafio 03: **[Seleção de modelos e restrições de saída](./Solucao-03.md)**
    - Compare modelos e aplique restrições de saída para reduzir custos
-- Desafio 04: **[Configuração da sessão (ferramentas + cache)](./Solution-04.md)**
+- Desafio 04: **[Configuração da sessão (ferramentas + cache)](./Solucao-04.md)**
    - Gerencie a proliferação de ferramentas MCP e entenda a invalidação do cache
-- Desafio 05: **[Gerenciamento da janela de contexto](./Solution-05.md)**
+- Desafio 05: **[Gerenciamento da janela de contexto](./Solucao-05.md)**
    - Use /compact proativamente para manter a qualidade e controlar custos
-- Desafio 06: **[Competição de Token Golf](./Solution-06.md)**
+- Desafio 06: **[Competição de Token Golf](./Solucao-06.md)**
    - Desafio competitivo de programação que busca o menor gasto de créditos
 
 ## Pré-requisitos do instrutor
@@ -35,13 +35,13 @@ O guia aborda as etapas comuns de preparação que um instrutor precisa realizar
 
 Antes do hack, é responsabilidade do instrutor baixar e empacotar o conteúdo da pasta `/Student/Resources` deste hack em um arquivo "Resources.zip". O instrutor deve então fornecer uma cópia do arquivo Resources.zip a todos os alunos no início do hack.
 
-A pasta Student/Resources deve conter:
+A pasta Student/Resources contém os trechos iniciais NYC, recursos de seleção de modelos e uma configuração de contêiner aninhada. Ao preparar o pacote, confira:
 
 - **Base de código inicial** com uma configuração do GitHub Copilot intencionalmente abaixo do ideal:
-  - `.github/copilot-instructions.md` inchado (~1500 tokens) para o Desafio 02
-  - Várias ferramentas MCP habilitadas (algumas desnecessárias) para o Desafio 04
+  - `.github/copilot-instructions.md` intencionalmente sobrecarregado para o Desafio 02, sem atribuir contagem de tokens não medida
+  - Servidor MCP do GitHub autorizado e configuração de ferramentas para o Desafio 04; as ferramentas não vêm habilitadas automaticamente pelo pacote
   - Código de exemplo com oportunidades para comparar a abordagem de especificação primeiro com a de tentativa e erro
-- **Tarefa de programação da linha de base** (baseline-task.md) para o Desafio 00
+- **Tarefa de programação da linha de base** para o Desafio 00: defina requisitos e verificação iguais para as equipes; o repositório não inclui `baseline-task.md`
 - **Prompts de seleção de modelos + modelo de medição** (`Challenge-03-ModelSelection/`) para o Desafio 03
 
 O Desafio 06 (Token Golf) não exige uma base de código inicial nem um arquivo de especificação — a tarefa do painel meteorológico e seus critérios de aceitação são descritos diretamente no guia do Desafio 06 do aluno.
@@ -60,8 +60,21 @@ Sempre encaminhe os alunos ao [site do What The Hack](https://aka.ms/wth) para a
 
 **Prepare as ferramentas de medição:**
 
-- Verifique a visibilidade dos tokens no painel Output do VS Code (GitHub Copilot Chat)
+- Verifique as métricas realmente disponíveis no painel Saída e nos Agent Debug Logs; não garanta que atualizar o cliente exponha todos os tokens
 - Teste o acesso ao painel de uso do GitHub Copilot
+- Padronize a [regra de medição dos alunos](../Student/Desafio-00.md#regra-de-medição-para-todo-o-workshop): fonte, unidade, intervalo, dados ausentes e custo estimado separado de faturado
+
+### Validação antes do workshop Thoughtworks e parceiros
+
+- Inicie um Codespaces com antecedência; confira permissões, quota, extensões e o contorno **"Continue in current workspace"** quando a criação de worktree falhar. Confirme como usar o contêiner aninhado em `Student/Resources/.devcontainer/devcontainer.json`
+- Os recursos NYC são trechos de rotas/dados, sem `package.json`, servidor ou scripts de execução. Teste previamente o projeto executável fornecido pelo instrutor e os casos de data dos eventos, sem presumir que o pacote inicia sozinho
+- Confirme modelos de menor/maior tarifa e **Fusion**, níveis disponíveis e políticas da organização. Execute o roteiro atual dos alunos; os dados históricos do GitHub Models não são medições do Copilot/Fusion
+- Valide `Chat: Open Customizations` > **Tools/MCP Servers**, Agent Debug Logs e Cache Explorer no cliente/harness dos parceiros. Sem telemetria, sinalize cache/uso não verificáveis
+- Prepare cópias idênticas e limpas de CityScout para A/B no Desafio 05, sem exigir a conclusão do Desafio 02
+- Execute o painel meteorológico do Desafio 06, valide a fonte de clima e registre um par real com a mesma rubrica funcional/UI
+- Revise os slides antes de apresentar: são um modelo com espaços reservados, não uma aula validada para esta revisão. O slide de preparação menciona WSL, CLI/cmdlets Azure, ARM Tools e Bicep; esses requisitos não pertencem a este workshop e não devem ser passados aos participantes
+
+Mantenha a agenda completa de dia inteiro e todas as partes/exercícios. As estimativas de duração são as existentes; reserve margem operacional para instalações e discussões, sem eliminar atividades.
 
 ## Requisitos do Azure
 
@@ -100,7 +113,7 @@ Este hack pode ser realizado como um evento de meio dia ou de um dia inteiro:
 - `./Student`
   - Guia de desafios do aluno
 - `./Student/Resources`
-  - Base de código inicial, tarefa da linha de base e especificação do Token Golf (devem ser empacotadas pelo instrutor e fornecidas aos alunos no início do evento)
+  - Trechos de código inicial e recursos de seleção de modelos (devem ser empacotados pelo instrutor). A tarefa de linha de base é definida pelo instrutor; os requisitos do Token Golf estão no Desafio 06
 
 - Recursos do Azure que serão consumidos por um aluno ao implementar os desafios do hack
 - Permissões do Azure necessárias para que um aluno conclua os desafios do hack.

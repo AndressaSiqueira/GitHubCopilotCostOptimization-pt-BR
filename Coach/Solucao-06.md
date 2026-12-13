@@ -1,6 +1,6 @@
 # Desafio 06 - Competição de Token Golf - Guia do instrutor
 
-[< Solução anterior](./Solution-05.md) - **[Início](./README.md)**
+[< Solução anterior](./Solucao-05.md) - **[Início](./README.md)**
 
 ## Notas e orientações
 
@@ -12,20 +12,20 @@ Token Golf é o desafio final em que as equipes aplicam competitivamente todas a
 
 1. Crie a aplicação de painel meteorológico descrita no Desafio 06 do aluno (somente frontend, sem backend, busca por cidade com temperatura/condição/umidade/velocidade do vento, últimas cinco cidades pesquisadas persistidas no local storage)
 2. Use as técnicas de otimização dos Desafios 1–5
-3. Registre seu consumo total de créditos — isso se torna o "par"
+3. Registre seu consumo total real com fonte, modelo, unidade e intervalo — isso se torna o "par" somente quando verificável
 4. Documente sua abordagem: sequência de prompts, escolhas de modelos e técnicas utilizadas
 5. Prepare-se para compartilhar sua "pontuação par" no início do Desafio 06
 
 **Definição do par:**
 
 Sua "pontuação par" deve representar uma solução bem otimizada — não perfeita, mas competente. Busque:
-- Instruções globais com escopo adequadamente definido (Desafio 01)
-- Seleção eficiente de modelos (Desafio 02)
-- Boa higiene de sessões (Desafio 03)
-- Compactação proativa (Desafio 04)
-- Abordagem de especificação primeiro (Desafio 05)
+- Instruções do repositório com escopo adequadamente definido (Desafio 02)
+- Seleção eficiente de modelos e Fusion (Desafio 03)
+- Boa higiene de sessões/ferramentas (Desafio 04)
+- Gerenciamento proativo do contexto (Desafio 05)
+- Abordagem de especificação primeiro, incluindo esforço de preparação (Desafio 01)
 
-Pontuações par típicas para uma tarefa de complexidade moderada: 15–25 créditos (versus 60–100 sem otimização).
+Não há pontuação par numérica validada para esta revisão. Sem uso verificável, anuncie o par como indisponível, não como um número típico.
 
 ### Conceitos principais a explicar
 
@@ -33,28 +33,28 @@ Pontuações par típicas para uma tarefa de complexidade moderada: 15–25 cré
 
 As equipes devem documentar sua abordagem completa, não apenas os créditos finais. Isso evita vitórias por "sorte" e garante a transferência do aprendizado. Elementos obrigatórios da ficha de pontuação:
 
-- Total de créditos consumidos (do painel Output do VS Code)
+- Total de uso real disponível, com fonte e intervalo segundo o Desafio 00; Saída não garante créditos
 - Sequência de prompts (quais prompts, em qual ordem)
 - Modelos selecionados para cada subtarefa (por exemplo, Haiku para boilerplate, Sonnet para lógica complexa)
 - Técnicas dos desafios anteriores aplicadas:
-  - Qual estratégia de definição de escopo das instruções (Desafio 01)
-  - Restrições de saída utilizadas (Desafio 02)
-  - Ferramentas removidas (Desafio 03)
-  - Pontos de compactação (Desafio 04)
-  - Abordagem de especificação primeiro (Desafio 05)
+  - Qual estratégia de definição de escopo das instruções (Desafio 02)
+  - Restrições de saída/seleção de modelos e Fusion (Desafio 03)
+  - Ferramentas removidas (Desafio 04)
+  - Pontos de compactação (Desafio 05)
+  - Abordagem de especificação primeiro (Desafio 01)
 - Quaisquer técnicas ou estratégias próprias
 
 **O que conta para a pontuação:**
 
-- Todas as interações com o GitHub Copilot: conclusões inline, chat, edições e consultas ao workspace
-- Custos de tokens visíveis no painel Output do VS Code
-- Do início da tarefa até o cumprimento dos critérios de aceitação (testes passando, documentação existente, padrões de qualidade atendidos)
+- Todas as interações faturáveis com o Copilot: preparação, chat, edições, consultas, correções e novas sessões
+- Uso exposto por fontes reais; não estime tokens pela aparência do texto. Conclusões inline/next edit suggestions não consomem créditos de IA na UBB atual
+- Da preparação até cumprir os critérios funcionais e de UI do aluno, incluindo validação final
 
 **O que não conta:**
 
-- Digitação manual (custo zero)
-- Linters/verificadores de tipos/testes executados localmente (custo zero)
-- Tempo gasto (não é medido, apenas créditos)
+- Digitação manual não consome créditos de IA, mas seu esforço deve ser registrado separadamente
+- Execução local de linters/testes não é chamada de modelo; registre separadamente eventuais despesas de ambiente/API
+- Tempo não entra no total de créditos; registre-o como esforço e retrabalho, não como consumo de IA
 
 ### Orientações para o desenho da tarefa
 
@@ -81,7 +81,11 @@ Todas as equipes criam o mesmo painel meteorológico, uma aplicação somente fr
 - As pesquisas recentes (últimas cinco) persistem após atualizar a página
 - O código passa no linting e na verificação de tipos
 - Captura de tela do painel funcionando e uso final de créditos enviados
+- Estados de carregamento, cidade inexistente e falha de rede são claros
+- Fonte meteorológica real identificada e unidades legíveis, sem expor chaves privadas
 ```
+
+Use a rubrica do [Desafio 06](../Student/Desafio-06.md#avaliação-comum): funcionalidade obrigatória, UI com cinco itens de 0–2 e custo real com fonte. Não anuncie vencedor financeiro se o custo não for comparável/verificável.
 
 ### Opções de formato da competição
 
@@ -94,6 +98,8 @@ Todas as equipes criam o mesmo painel meteorológico, uma aplicação somente fr
 - Forneça 2–3 tarefas de complexidade semelhante
 - As equipes escolhem qual implementar
 - Compensa diferenças de habilidade/interesse
+
+Essa opção é uma variação para eventos futuros, não o formato deste Full Workshop: aqui todas as equipes constroem o mesmo painel meteorológico.
 
 **Opção 3: classificação ao vivo (alta energia)**
 - As equipes enviam as pontuações conforme concluem
@@ -111,11 +117,11 @@ Dica: aplique o ciclo pesquisar → planejar → implementar:
 
 **As equipes otimizam a velocidade, não o custo:**
 
-Lembre: isto é Token Golf, não golfe de velocidade. Gastar 2 minutos extras para escrever os testes primeiro pode economizar 20 créditos em tentativa e erro.
+Lembre: isto é Token Golf, não golfe de velocidade. Avalie o planejamento/testes e retrabalho com medidas reais, sem prometer economia fixa.
 
 **As equipes chegam a becos sem saída e queimam créditos na recuperação:**
 
-Incentive `/clear` quando estiverem travadas — recomece em vez de gastar créditos tentando sair de uma abordagem errada.
+Avalie limpar a conversa ou iniciar nova sessão quando o histórico deixar de ajudar, sem garantir economia. Preserve código útil e registre o custo da recuperação.
 
 ### Tempo esperado
 
@@ -126,15 +132,17 @@ Incentive `/clear` quando estiverem travadas — recomece em vez de gastar créd
 
 ### Critérios de avaliação
 
-**Principal:** a solução mais completa (todos os requisitos funcionais atendidos) pelo menor custo em créditos — uma UI básica que tecnicamente atende aos critérios não deve superar uma refinada com custo semelhante
+**Principal:** verifique todos os requisitos funcionais antes de comparar custo. Apresente lado a lado uso real, UI (0–10, pela mesma rubrica) e retrabalho. Não some créditos a notas nem premie uma solução incompleta por ser barata.
+
+Reconheça menor custo entre soluções funcionais e melhor equilíbrio custo/funcionalidade/UI. Justifique ganhos de interface e custo adicional; não declare ROI financeiro não medido.
 
 **Desempates (na ordem):**
-1. Tempo de conclusão (envio mais cedo)
-2. Qualidade do código (avaliação subjetiva do instrutor)
+1. Qualidade da UI pela rubrica comum
+2. Menor retrabalho documentado; persistindo empate, reconheça as equipes, sem privilegiar envio mais rápido
 
 **Desclassificações:**
 - Requisitos funcionais ausentes (busca por cidade, todos os campos obrigatórios, últimas cinco pesquisas, persistência no local storage)
-- Nenhuma captura de tela ou informação de uso de créditos enviada
+- Nenhuma captura de tela ou ficha de uso enviada; dados indisponíveis devem ser explicitados e impedem classificação financeira, não a avaliação qualitativa
 - Ficha de pontuação não documentada (não é possível verificar as técnicas utilizadas)
 
 ### Pontos para a discussão final
@@ -169,12 +177,9 @@ Depois de anunciar o vencedor, discuta:
 
 ### Pontuações par de referência
 
-Pontuações par típicas para tarefas bem projetadas:
-- Tarefa simples (15–20 minutos): 10–15 créditos
-- Tarefa moderada (30–45 minutos): 15–25 créditos
-- Tarefa complexa (60 minutos): 25–40 créditos
+Use somente a execução real do painel meteorológico nas condições do evento, com todos os requisitos funcionais e a mesma avaliação de UI. Não há faixas de créditos validadas por duração.
 
-Se todas as pontuações dos alunos estiverem dentro de 10% do par, a tarefa está bem calibrada. Se a dispersão for grande (algumas com 2x o par, outras abaixo do par), a tarefa pode ter caminhos-armadilha que queimam créditos desnecessariamente.
+Diferenças entre equipes podem vir de modelos, fontes de dados, contexto e retrabalho; não conclua calibração por uma porcentagem arbitrária. Valide previamente acesso meteorológico, CORS e políticas dos parceiros.
 
 ### Acompanhamento após o evento
 
