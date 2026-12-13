@@ -2,14 +2,16 @@
 
 Fonte: API de inferência do GitHub Models. Método: `harness.py`, **n=4 tentativas por
 (modelo, tarefa)**, uma única resposta por tentativa (sem novas tentativas). A contagem exata
-de tokens varia conforme a versão do modelo; o **padrão é estável.**
+de tokens varia conforme a versão do modelo; a amostra não garante um padrão estável em outros ambientes.
 
 **Nota da tradução:** estas são as medições originais com prompts em inglês. Traduzir os
 prompts pode alterar respostas, taxas de acerto e consumo de tokens; os valores abaixo não
 foram medidos novamente em português.
 
+**Limite de uso:** preserve estas tabelas como histórico, não como métricas dos participantes, preços atuais ou resultado de pickleball/Fusion. As conclusões abaixo descrevem a amostra original; afirmações de capacidade, disponibilidade e cobrança precisam de validação atual e não devem orientar um vencedor predefinido.
+
 Modelos usados como par de demonstração:
-- **Base:** `openai/gpt-4.1` (nível incluído, sem multiplicador premium — selecionável no Copilot Chat)
+- **Base:** `openai/gpt-4.1` (rótulo histórico; confira disponibilidade e cobrança atuais)
 - **Premium:** `openai/gpt-5` (nível de fronteira/raciocínio)
 
 ## Resumo
@@ -25,11 +27,10 @@ Modelos usados como par de demonstração:
 
 - **Tarefa fácil (ordenação de versões):** ambos os modelos acertaram 100%. O modelo base
   produziu a mesma resposta usando **~2,8× menos tokens** (106 contra 293). Pagar pelo modelo
-  premium aqui não traz benefício → **use o modelo base.**
+  premium não trouxe benefício nessa amostra; a escolha atual exige tarifas e uso reais.
 - **Tarefa difícil (lava-rápido):** o modelo base recomendou **caminhar** em todas as tentativas —
   fixou-se nos "40 metros" e ignorou que o carro precisa estar *no* lava-rápido. O modelo premium
-  raciocinou sobre o objetivo e respondeu **dirigir** todas as vezes. Repetir a chamada ao
-  modelo base não resolve isso — é um limite de capacidade de raciocínio → **pague pela capacidade.**
+  raciocinou sobre o objetivo e respondeu **dirigir** todas as vezes nessa amostra. Isso não prova que o modelo base nunca possa acertar nem que preço garanta capacidade.
 
 ## Verificação de monotonicidade (por que o lava-rápido, e não a contagem de letras)
 

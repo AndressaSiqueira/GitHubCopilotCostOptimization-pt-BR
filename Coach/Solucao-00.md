@@ -1,6 +1,6 @@
 # Desafio 00 - Pré-requisitos e linha de base - Guia do instrutor
 
-**[Início](./README.md)** - [Próxima solução >](./Solution-01.md)
+**[Início](./README.md)** - [Próxima solução >](./Solucao-01.md)
 
 ## Notas e orientações
 
@@ -9,9 +9,9 @@ Este desafio estabelece a linha de base de medição com a qual todos os desafio
 ### Conceitos principais a explicar
 
 **Fundamentos da cobrança baseada em uso (UBB):**
-- Custo em créditos = (tokens de entrada × tarifa de entrada) + (tokens de saída × tarifa de saída)
-- Modelos diferentes têm tarifas diferentes (a diferença entre a classe Sonnet/GPT-4 e a classe Haiku pode ser de 10x)
-- O painel Output do VS Code mostra o detalhamento dos tokens por interação
+- Calcule estimativas apenas com categorias de tokens medidas e tarifas oficiais vigentes, incluindo cache quando aplicável; não confunda custo monetário com créditos sem a conversão documentada
+- Modelos diferentes têm tarifas diferentes; não fixe proporções ou multiplicadores sem uma fonte atual
+- O painel Saída pode não mostrar uso por interação; verifique também Agent Debug Logs, configurados antes da execução
 - O painel de uso do GitHub Copilot mostra o gasto acumulado
 
 **Objetivo da linha de base:**
@@ -23,14 +23,19 @@ Este desafio estabelece a linha de base de medição com a qual todos os desafio
 ### Obstáculos comuns
 
 **UBB não habilitada:**
-- Algumas organizações ainda podem usar cobrança por assento
+- Algumas contas podem estar em regime legado; confirme a unidade de cobrança da conta
 - Os alunos precisam de acesso de administrador ou devem coordenar com o administrador de cobrança
-- Alternativa: o instrutor pode fornecer dados de exemplo da linha de base se a UBB não estiver disponível
+- Alternativa: faça a comparação qualitativa e marque o custo como indisponível. Dados de demonstração devem ter origem identificada e nunca ser apresentados como uso do aluno
 
 **Problemas de visibilidade dos tokens:**
 - O painel Output do VS Code deve ser configurado para mostrar os logs do GitHub Copilot Chat
-- Alguns alunos podem não ver as contagens de tokens se estiverem usando uma versão antiga da extensão do Copilot
-- Solução: atualize a extensão do GitHub Copilot para a versão mais recente
+- A disponibilidade depende do cliente, harness, modelo e telemetria, não apenas da versão
+- Atualize o cliente e teste o registro antes do evento; siga a [regra de medição do Desafio 00](../Student/Desafio-00.md#regra-de-medição-para-todo-o-workshop) para dados ausentes
+
+**Codespaces e permissões de worktree:**
+- Recomende iniciar o Codespaces antes do evento e aguardar vários minutos na primeira inicialização
+- Não peça `code .` dentro do editor já aberto no Codespaces
+- Se a criação de worktree falhar por permissão, oriente **"Continue in current workspace"**, confira a pasta e preserve alterações. Se o contorno não estiver disponível, trate como validação manual da versão/ambiente, sem alterar permissões indiscriminadamente
 
 **Seleção da tarefa da linha de base:**
 - A tarefa não deve ser trivial (10–20 minutos de desenvolvimento)
@@ -50,7 +55,7 @@ Este desafio estabelece a linha de base de medição com a qual todos os desafio
 ### Validação dos critérios de sucesso
 
 Os alunos devem demonstrar:
-- Captura de tela ou compartilhamento de tela do painel Output do VS Code mostrando as contagens de tokens
+- Evidência da fonte de métricas disponível ou registro explícito de indisponibilidade
 - Captura de tela do painel de uso do GitHub Copilot mostrando o saldo atual de créditos
 - Código da tarefa da linha de base concluído (não precisa ser perfeito)
 - Documentação escrita: total de créditos consumidos, funcionalidades utilizadas e abordagem adotada
@@ -61,16 +66,16 @@ Os alunos devem demonstrar:
 - Documente tudo — esta é a sua fotografia do "antes"
 - Se os créditos parecerem surpreendentemente altos, isso é normal e esperado
 - Acompanhe não apenas o total de créditos, mas também quais interações custaram mais
-- Observação: conclusões inline normalmente são muito mais baratas por interação do que chat/edições
+- A documentação UBB atual não cobra créditos de IA por conclusões inline/next edit suggestions; não as misture ao consumo de chat nem extrapole essa regra para uma conta legada
 
 ### Medições de referência
 
-Medições típicas da linha de base para uma tarefa de programação de 15–20 minutos:
-- Sem otimização: 50–80 créditos (usando um modelo da classe GPT-4, chat prolixo e referências amplas)
-- Esperado após a otimização: 10–20 créditos (instruções direcionadas, modelo eficiente e anexos fixados)
+Não há pontuação típica validada para esta revisão. Obtenha a linha de base com uma execução real, registrando modelo, fonte, intervalo, tarefas e intervenções. Não anuncie economia esperada nem preencha lacunas com exemplos numéricos.
 
 ### Recursos adicionais para o instrutor
 
-- Garanta que Resources.zip contenha `baseline-task.md` com requisitos claros
+- Defina a tarefa de referência com requisitos claros antes do evento; `baseline-task.md` não está incluído no repositório
 - Considere fornecer uma implementação de referência para equipes que ficarem travadas
 - Tenha exemplos de detalhamento de tokens prontos para compartilhar caso os alunos não consigam ver os próprios
+- [Cobrança UBB oficial](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing)
+- [Diagnósticos e métricas no VS Code](https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view)

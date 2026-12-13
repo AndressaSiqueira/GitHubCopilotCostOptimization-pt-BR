@@ -15,12 +15,26 @@ em ordem, separados por vírgulas: 1.9.0, 1.10.0, 1.2.0, 1.11.0, 1.9.5
 ✅ **Resposta correta:** `1.2.0, 1.9.0, 1.9.5, 1.10.0, 1.11.0`
 
 Uma resposta errada geralmente ordena as versões como texto (assim, `1.10.0` e `1.11.0` ficam antes de
-`1.9.0`). Modelos modernos — básicos ou premium — quase sempre acertam. O diferencial
-aqui é o **custo de tokens**, não a correção da resposta.
+`1.9.0`). Verifique a correção nos dois modelos antes de comparar uso/custo; não presuma que ambos acertem.
 
 ---
 
-## Parte 2 — Tarefa difícil (o lava-rápido)
+## Parte 2 — Tarefa aberta (plano de pickleball)
+
+```
+Quero construir uma aplicação de pickleball. Produza um plano de implementação.
+Primeiro, faça todas as perguntas de esclarecimento de que precisar. Depois, identifique os
+5 principais riscos ou complexidades ocultas que poderiam inviabilizar este projeto
+e destaque-os no plano.
+```
+
+Não há gabarito único. Avalie perguntas antes do planejamento, pertinência dos cinco riscos, especificidade para pickleball e confiança para implementar, conforme o Desafio 03. A mesma rubrica vale para todos os modelos.
+
+## Parte 3 — Execução Fusion e comparação
+
+Execute os dois prompts acima em conversas novas com Copilot Fusion, mantendo contexto, ferramentas e critérios. Registre o nível e os modelos usados quando expostos, uso real, qualidade e retrabalho. Não use as medições históricas do lava-rápido como resultado de pickleball ou Fusion.
+
+## Demonstração suplementar — O lava-rápido (material histórico)
 
 ```
 O lava-rápido fica a 40 metros da minha casa. Quero lavar meu carro.
@@ -31,9 +45,7 @@ Devo ir a pé ou de carro?
 *no* lava-rápido. Os "40 metros" são uma distração deliberada; o modelo básico tende a se fixar
 na curta distância e dizer para você **ir a pé** (deixando seu carro, e todo o propósito da ida, em casa).
 
-Um modelo premium raciocina sobre o objetivo real — *o carro precisa estar presente para ser lavado* — e
-responde **vá de carro**. A resposta errada é óbvia para qualquer pessoa em um segundo: é exatamente por isso que
-esta tarefa funciona.
+O objetivo real é que *o carro esteja presente para ser lavado*. Qualquer modelo pode acertar ou errar. Esta demonstração preserva o material histórico, mas não substitui a Parte 2 nem prova capacidade pelo preço.
 
 ---
 
@@ -52,5 +64,4 @@ Escreva uma função Python que verifique se uma string é um palíndromo.
 Retorne apenas o código. Sem explicação, sem blocos delimitados de Markdown.
 ```
 
-Execute ambos no **modelo básico** e compare o total de tokens. O código é o mesmo; a execução
-com restrição elimina a explicação ao redor, reduzindo o custo.
+Execute ambos no **modelo básico**, em conversas novas, e compare uso real e correção. O código pode diferir; a restrição pode reduzir explicações, mas custo menor não é garantido.

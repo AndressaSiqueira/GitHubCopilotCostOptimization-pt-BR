@@ -31,5 +31,7 @@ Padrão reutilizável para implementação de endpoints
 
 ## ✅ O que demonstrar
 
-❌ #Codebase → enxerga TUDO (eventos + restaurantes + bairros)
-✅ Arquivos fixados → enxerga APENAS eventos
+❌ Contexto amplo pode recuperar informações de vários domínios
+✅ Arquivos fixados direcionam o contexto para eventos
+
+Não são garantias de inclusão/exclusão. Confira os logs e a completude da resposta. A skill pode ser descoberta por relevância ou chamada explicitamente; não presuma carregamento exclusivamente manual. Os arquivos desta pasta são referência para revisão humana, não prova de economia.

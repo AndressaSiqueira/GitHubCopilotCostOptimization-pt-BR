@@ -1,6 +1,6 @@
-# Desafio 01 - Desenvolvimento orientado por especificações com Spec Kit - Guia do instrutor
+# Desafio 01 - Prompt direto e desenvolvimento orientado por especificações - Guia do instrutor
 
-[< Solução anterior](./Solution-00.md) - **[Início](./README.md)** - [Próxima solução >](./Solution-02.md)
+[< Solução anterior](./Solucao-00.md) - **[Início](./README.md)** - [Próxima solução >](./Solucao-02.md)
 
 # Guia do instrutor: prompt direto versus desenvolvimento orientado por especificações
 
@@ -12,6 +12,8 @@ Este guia ajuda os instrutores a conduzir um experimento que compara duas maneir
 2. Uma especificação estruturada em Markdown usando desenvolvimento orientado por especificações (SDD).
 
 O objetivo não é provar que uma abordagem é universalmente melhor. Os participantes devem observar como o contexto influencia o tempo de implementação, o consumo de créditos, as interrupções, as intervenções, o retrabalho e a aplicação entregue.
+
+Use [HVE Core](https://github.com/microsoft/hve-core) e [GitHub Spec Kit](https://github.com/github/spec-kit) como referências oficiais, não como instalações obrigatórias. O arquivo Markdown permite revisão, versionamento e reutilização; não garante melhor qualidade, menos tokens ou menor custo na primeira execução ou no total.
 
 ## Resultados de aprendizagem
 
@@ -44,10 +46,13 @@ Antes da sessão:
 - Mantenha disponível o conteúdo fornecido de `sdd.md`.
 - Prepare um cronômetro e uma planilha de medição.
 - Garanta que os participantes possam consultar o consumo de créditos do Copilot.
+- Verifique as fontes reais e dados ausentes conforme o Desafio 00; o Copilot pode formatar as tabelas, não inventar uso ou tarifas.
 - Peça aos participantes que fechem conversas e projetos não relacionados.
 - Explique que arquivos gerados não podem ser reutilizados entre as execuções.
 
 As pastas devem começar vazias. Estruturas iniciais, modelos ou arquivos existentes podem afetar a comparação e devem ser registrados caso sejam utilizados.
+
+Crie somente as duas pastas de execução pelo editor. No Codespaces, não exija `code .` ou hierarquias extras para a especificação.
 
 ## Regras de equidade
 
@@ -148,6 +153,8 @@ Se a especificação foi fornecida pronta, registre separadamente seu custo conh
 
 ## Planilha de resultados
 
+Preencha também as tabelas concisas ao final das Partes 1 e 2 do guia do aluno, com modelo, uso/fonte, custo estimado mensurável, qualidade e retrabalho. Não trate dados ausentes como zero.
+
 | Aspecto | Prompt direto | SDD com especificação pronta |
 |---|---:|---:|
 | Modelo utilizado | | |
@@ -187,6 +194,8 @@ C_{\mathrm{especificação}}
 +
 C_{\mathrm{implementação}}
 $$
+
+Analise primeira execução e repetições separadamente: inclua preparação, revisão humana e manutenção da especificação. A reutilização pode amortizar preparação, mas não prova economia; só apresente economia observada para repetições realmente medidas e rotule projeções.
 
 ## Orientações qualitativas de UX
 
