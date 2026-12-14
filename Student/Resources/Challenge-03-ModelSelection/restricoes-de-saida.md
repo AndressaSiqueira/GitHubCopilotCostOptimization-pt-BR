@@ -9,7 +9,7 @@ Restrição de saída é indicar **como a resposta deve ser apresentada e quanto
 | Específica | "Retorne apenas a lista, sem explicações." | Evitar explicações quando basta conferir a ordem das versões |
 | Aberta | "3 funcionalidades", "2 cuidados" e "Não escreva código." | Manter o plano simples e evitar uma implementação que não foi solicitada |
 
-Essas instruções devem ser **iguais no low e no high**. Não há exercício separado nem execução adicional.
+Essas instruções devem ser **iguais em todos os modelos e no Fusion**. Não há exercício separado nem execução adicional.
 
 ## O que observar
 

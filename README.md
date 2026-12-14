@@ -4,7 +4,7 @@
 
 O GitHub Copilot transforma a produtividade de quem desenvolve software. Nas funcionalidades sujeitas à cobrança baseada em uso (UBB), o consumo de tokens contribui para os créditos de IA; modelos, categorias de tokens e recursos têm custos diferentes. Este What The Hack ensina equipes de engenharia a avaliar qualidade e uso com medições reais.
 
-Você aprenderá a controlar três fatores de custo: o que entra no contexto (instruções, anexos e ferramentas MCP), o que o modelo produz (seleção do modelo e restrições de saída) e a eficiência no uso da sessão (gerenciamento de cache, organização da janela de contexto e ciclos de feedback determinísticos). Ao final, você entenderá que otimizar custos do Copilot não significa, em geral, restringir o uso, mas preparar entradas e fluxos de trabalho melhores. Economia e qualidade devem ser avaliadas com execuções reais, não presumidas.
+Você aprenderá a controlar três fatores de custo: o que entra no contexto (instruções, anexos e ferramentas MCP), o que o modelo produz (seleção do modelo e restrições de saída) e a eficiência no uso da sessão (organização da janela de contexto e ciclos de feedback determinísticos). Ao final, você entenderá que otimizar custos do Copilot não significa, em geral, restringir o uso, mas preparar entradas e fluxos de trabalho melhores. Economia e qualidade devem ser avaliadas com execuções reais, não presumidas.
 
 Esta é a versão **Full Workshop**, destinada à Thoughtworks e a outros parceiros, com os desafios 00–06 e a experiência prática completa. Consulte a [agenda de dia inteiro](Coach/README.md#formato-de-dia-inteiro-67-horas). As fontes de medição, limitações do produto e dados indisponíveis devem ser registrados conforme o [Desafio 00](Student/Desafio-00.md#regra-de-medição-para-todo-o-workshop).
 
@@ -14,7 +14,7 @@ Neste workshop, você aprenderá técnicas práticas para otimizar os custos de 
 
 - Reduzir a sobrecarga de instruções persistentes usando arquivos de configuração com escopo definido por caminho
 - Escolher modelos adequados e aplicar restrições de saída para controlar os custos de geração
-- Gerenciar ferramentas MCP e investigar evidências de reutilização de cache, conforme o modelo e o cliente
+- Selecionar ferramentas MCP relevantes e comparar seus efeitos nas chamadas, na qualidade e no uso de recursos
 - Gerenciar a janela de contexto e comparar seus efeitos na qualidade e no uso, sem presumir economia
 - Usar ciclos de feedback determinísticos (testes, linters e verificações de tipos) para controlar o consumo de tokens
 - Medir e comparar o consumo de créditos em diferentes fluxos de desenvolvimento
@@ -28,9 +28,9 @@ Neste workshop, você aprenderá técnicas práticas para otimizar os custos de 
 - Desafio 02: **[Engenharia de contexto](Student/Desafio-02.md)**
    - Reorganizar instruções do repositório com revisão humana e comparar contexto amplo com anexos focados
 - Desafio 03: **[Seleção de modelos e restrições de saída](Student/Desafio-03.md)**
-   - Comparar dois modelos em uma tarefa verificável e um plano simples, avaliando qualidade, uso e custo
-- Desafio 04: **[Configuração da sessão (ferramentas e cache)](Student/Desafio-04.md)**
-   - Comparar configurações MCP e investigar cache sem pressupor economia ou invalidação
+   - Comparar dois modelos de preços diferentes e o Copilot Fusion em uma tarefa verificável e um plano simples, avaliando qualidade, iterações, uso e custo
+- Desafio 04: **[Configuração da sessão (ferramentas)](Student/Desafio-04.md)**
+   - Comparar configurações MCP com mais e menos ferramentas, sem pressupor economia
 - Desafio 05: **[Gerenciamento da janela de contexto](Student/Desafio-05.md)**
    - Comparar estratégias de contexto com as mesmas alterações e arquivos originais
 - Desafio 06: **[Competição de Token Golf](Student/Desafio-06.md)**

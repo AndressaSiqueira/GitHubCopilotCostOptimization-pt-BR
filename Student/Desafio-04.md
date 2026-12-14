@@ -1,4 +1,4 @@
-# Desafio 04 - Configuração da sessão (ferramentas + cache)
+# Desafio 04 - Configuração da sessão (ferramentas)
 
 [< Desafio anterior](./Desafio-03.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-05.md)
 
@@ -8,20 +8,18 @@ O MCP permite conectar o Copilot a ferramentas externas, como as do GitHub. Nest
 
 As descrições das ferramentas e seus resultados podem ocupar contexto. Mas há uma diferença: uma ferramenta pode estar **disponível**, ter suas instruções **carregadas** ou ser **usada em uma chamada**. Nem tudo que está disponível é carregado ou usado.
 
-Você também vai observar o **cache**, que pode permitir reutilizar partes do contexto já processadas. Esse recurso depende do modelo e do serviço que o executa. Não é preciso ativar ou limpar um cache manualmente. Uma resposta mais rápida ou barata, sozinha, não prova que houve reutilização.
-
 ## Descrição
 
-São duas comparações: **mais ou menos ferramentas disponíveis** e **configuração estável ou alterada no meio da sessão**. Não há economia garantida. Siga a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-para-todo-o-workshop) e use apenas os dados que conseguir consultar.
+Compare duas configurações: **mais ou menos ferramentas disponíveis** para executar a mesma tarefa. Não há economia garantida. Siga a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-para-todo-o-workshop) e use apenas os dados que conseguir consultar.
 
-### Preparação comum
+### Preparação
 
 1. Abra o Copilot Chat no VS Code e selecione a sessão que usará no exercício. Registre versão do VS Code e da extensão, modelo, esforço de raciocínio e ambiente de execução (local ou Codespaces).
 2. Confira com o instrutor se o servidor MCP do GitHub está autorizado e autenticado. Se precisar adicioná-lo, use **Chat: Open Customizations > MCP Servers > Add Server** ou **MCP: Add Server** pela Paleta de Comandos, seguindo a [configuração documentada](https://code.visualstudio.com/docs/agent-customization/mcp-servers) e as instruções do instrutor. Não coloque credenciais no chat.
 3. Use o mesmo modelo, permissões, anexos e instruções em todas as execuções. Não altere as skills; anote quais foram carregadas, se essa informação aparecer.
 4. Peça ao instrutor o SHA completo, o identificador do commit de `microsoft/TypeScript` que todos vão analisar. Substitua `[SHA]` no segundo prompt uma única vez e use esse mesmo texto em todas as execuções.
 
-**Use sempre os mesmos dois prompts, nesta ordem.** O primeiro consulta informações básicas do repositório, também chamadas de metadados. O segundo lista arquivos e dependências. Nas duas partes, cada conversa deve receber os dois prompts, sem alterações no texto.
+**Use sempre os mesmos dois prompts, nesta ordem.** O primeiro consulta informações básicas do repositório, também chamadas de metadados. O segundo lista arquivos e dependências. Em cada configuração, a conversa deve receber os dois prompts, sem alterações no texto.
 
 **Prompt 1 — Consulta pronta para usar:**
 
@@ -58,11 +56,11 @@ Os controles mudam conforme a versão do VS Code, a extensão e o tipo de sessã
 
 - Habilite os [Agent Debug Logs](https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view) **antes** do teste; eles não recuperam o que aconteceu antes da ativação. O recurso está em Preview. Confira com o instrutor qual configuração usar: `chat.agentHost.agentDebugLog.enabled` para Agent Host ou `github.copilot.chat.agentDebugLog.fileLogging.enabled` para Local.
 - Abra **Developer: Open Agent Debug Logs** pela Paleta de Comandos ou **Show Agent Debug Logs** no menu do Chat. Clique na descrição da sessão, na barra de navegação no alto do painel, para abrir **Summary**. Use **Logs** para ver chamadas e erros. Você também pode expandir as chamadas no próprio chat.
-- Após cada prompt, anote duração, ferramentas usadas, número de chamadas, tokens de entrada/saída/cache disponíveis e créditos/custo. Informe de onde vêm os dados. Registre erros, etapas extras, esperas por aprovação e novas tentativas. Se usar cronômetro, conte do envio à resposta final, incluindo essas esperas.
+- Após cada prompt, anote duração, ferramentas usadas, número de chamadas, tokens de entrada/saída disponíveis e créditos/custo. Informe de onde vêm os dados. Registre erros, etapas extras, esperas por aprovação e novas tentativas. Se usar cronômetro, conte do envio à resposta final, incluindo essas esperas.
 - Se um dado não aparecer, escreva **"Not visible" (não visível)**, não zero nem uma estimativa. O espaço ocupado na janela não é o consumo cobrado. Um relatório que reúne várias sessões também pode não mostrar o custo exato deste teste.
 - Confira se os metadados estão corretos e se a lista de arquivos está completa ou informa o que faltou verificar. Antes de compartilhar logs, revise prompts, caminhos, resultados e possíveis dados sensíveis.
 
-### Parte 1: Compare a sessão com mais e menos ferramentas
+### Compare a sessão com mais e menos ferramentas
 
 **Objetivo:** verificar se a lista de ferramentas muda as ações do Copilot, o tempo gasto e o uso de recursos para a mesma tarefa.
 
@@ -79,38 +77,12 @@ Os controles mudam conforme a versão do VS Code, a extensão e o tipo de sessã
 
 **Menos ferramentas não garante menos tokens.** O cliente pode carregar uma ferramenta só quando ela for necessária. Além disso, uma lista menor pode mudar a estratégia e exigir mais buscas ou tentativas. Se nada mudar, anote isso. Se não for possível reduzir a lista, registre o motivo e acompanhe uma comparação ao vivo do instrutor, sem inventar medidas.
 
-### Parte 2: Observe a reutilização e possíveis mudanças no cache
-
-**Objetivo:** repetir os dois pedidos em uma sessão sem mudanças e em outra com uma única alteração. Confira os dados de cache, sem atribuir a ele toda diferença de tempo ou custo.
-
-1. Restaure a configuração inicial da Parte 1. Escolha com o instrutor **uma ferramenta opcional não utilizada**, que possa ser desabilitada sem impedir nenhum dos dois prompts.
-2. **Sessão limpa (sem mudanças):** abra uma conversa nova. Envie o Prompt 1 e depois o Prompt 2, sem alterar a configuração. Registre os dados de cada pedido.
-3. **Sessão desorganizada (com uma mudança):** abra outra conversa nova com a mesma configuração inicial. Envie o Prompt 1. Antes do Prompt 2, desabilite apenas a ferramenta escolhida e anote o que mudou e onde a mudança vale. Envie o mesmo Prompt 2 e registre os dados. Confira nos controles/logs se a alteração já vale nesse pedido. Se só valer em conversas novas, esse controle não serve para testar uma mudança no meio da sessão.
-4. Se a alteração da ferramenta não for possível, o instrutor pode orientar uma mudança em **uma instrução local de teste, não compartilhada**, entre os prompts. Guarde o texto antes/depois e confira se ele foi carregado. Se nenhuma das opções funcionar, registre o bloqueio e acompanhe a demonstração do instrutor; não invente uma mudança.
-5. Mantenha modelo, esforço, SHA, anexos, permissões e critérios iguais. Não troque de modelo para testar cache: você mudaria outro fator, e **não há garantia de que a troca apague ou preserve o cache**.
-6. Abra **Summary** de cada sessão e compare, principalmente, os dados do segundo pedido: cache informado, duração, tokens de entrada e qualidade. Se aparecer pouca reutilização de cache junto de tempo ou uso inesperado, abra **Cache Explorer** pela Summary. Veja em que ponto as solicitações consecutivas **da mesma sessão** começam a diferir.
-7. Uma mensagem sua pode gerar várias chamadas ao modelo. Confira quais chamadas os logs estão comparando, em vez de tratar cada chamada como a execução inteira. Ao terminar, restaure a ferramenta ou instrução.
-
-| Sessão / pedido | Configuração ou mudança aplicada | Ferramentas usadas / tentativas | Duração | Tokens / créditos e fonte | Cache informado / primeira diferença | Qualidade / limites |
-|---|---|---|---|---|---|---|
-| Limpa / Prompt 1 | | | | | | |
-| Limpa / Prompt 2 | | | | | | |
-| Desorganizada / Prompt 1 | | | | | | |
-| Desorganizada / Prompt 2 | | | | | | |
-
-**Como interpretar:** dependendo do modelo e do serviço, o cache pode reaproveitar o início de uma solicitação que não mudou, chamado de *prefixo*. Isso pode ser gerenciado automaticamente pelo Copilot e pelo serviço; você não está ativando um cache manual. Uma conversa nova não garante cache vazio. Uma alteração pode reduzir só parte da reutilização ou não produzir diferença visível.
-
-O Cache Explorer mostra diferenças entre solicitações e os dados de cache disponíveis. Ele não comprova como a chamada foi processada ou cobrada. Partes do pedido montadas pelo cliente e os resultados das ferramentas também podem variar. Uma resposta mais rápida não prova uso de cache; uma diferença entre pedidos não prova que todo o cache foi descartado.
-
-**Validação manual:** se Summary não mostrar dados de cache ou Cache Explorer não estiver disponível, preencha o campo com **"Not visible"** e conclua **"cache não verificável"**. Compare o que conseguiu medir, sem atribuir as diferenças ao cache. Como a tarefa é curta, pode não haver reutilização mensurável. Esse também é um resultado válido; não tente provocar um pico de custo.
-
 ### Discussão dos resultados
 
 1. Como retirar ferramentas desnecessárias da seleção pode facilitar a escolha de ações pelo Copilot?
 2. A lista de ferramentas mudou as ações, as chamadas ou as tentativas necessárias?
 3. Por que menos ferramentas habilitadas não significa necessariamente menos tokens?
-4. Como o cache pode afetar pedidos repetidos? O que você conseguiu medir e o que ainda é uma hipótese?
-5. Por que tempo e uso podem variar mesmo com o mesmo prompt? Pense na rede, nas aprovações, nas escolhas do agente, nos resultados das ferramentas, no histórico e no cache informado.
+4. Por que tempo e uso podem variar mesmo com o mesmo prompt? Pense na rede, nas aprovações, nas escolhas do agente, nos resultados das ferramentas e no histórico. O que você conseguiu medir e o que ainda é uma hipótese?
 
 ## Critérios de sucesso
 
@@ -120,10 +92,8 @@ Ao terminar, confira se você consegue:
 - Obter e conferir descrição, branch padrão e URL de TypeScript, e concluir o inventário de caminhos e dependências ou declarar seus limites
 - Identificar no chat ou nos logs quais ferramentas foram usadas
 - Comparar tempo, créditos/tokens disponíveis, ferramentas usadas, qualidade das respostas e etapas extras nas configurações inicial e reduzida, sem exigir economia
-- Comparar as sessões limpa e desorganizada, com registros por solicitação e uma única mudança controlada
-- Separar os dados de cache que conseguiu observar das explicações que ainda são hipóteses
 - Registrar ferramentas antes/depois, medidas e fontes; calcular diferenças apenas com dados comparáveis e usar "Not visible" nos campos indisponíveis
-- Explicar os cinco pontos da discussão, deixando claro o que foi medido
+- Explicar os quatro pontos da discussão, deixando claro o que foi medido
 
 ## Recursos de aprendizagem
 
@@ -132,15 +102,13 @@ Ao terminar, confira se você consegue:
 - [Controles e solução de problemas de MCP](https://code.visualstudio.com/docs/agents/run/manage-mcp-servers)
 - [Agent Debug Logs e métricas](https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view)
 - [Especificação de ferramentas MCP](https://modelcontextprotocol.io/specification/latest/server/tools)
-- [Cache Explorer no VS Code](https://code.visualstudio.com/docs/agents/agent-troubleshooting/cache-explorer)
 - [Modelos e preços do GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
 
-Referências de interface e cache consultadas em 13/12/2026. **Validação manual antes do workshop:** o instrutor deve testar controles, login no MCP, permissões, logs e dados de cache no ambiente dos participantes. A documentação não substitui esse teste em cada versão usada.
+Referências de interface consultadas em 13/12/2026. **Validação manual antes do workshop:** o instrutor deve testar controles de ferramentas, login no MCP, permissões, logs e métricas disponíveis no ambiente dos participantes. A documentação não substitui esse teste em cada versão usada.
 
 ## Dicas
 
 - Confira as chamadas no chat e os logs. O painel Saída pode não mostrar todas as métricas
 - Diferencie ferramentas disponíveis, carregadas e usadas
-- Alterar o início de um pedido pode reduzir sua reutilização, dependendo do serviço. Um pico de custo não prova isso
 - Use as ferramentas de busca/leitura disponíveis; os nomes e a quantidade variam conforme o servidor
 - Não habilite ferramentas de escrita nem remova contexto necessário apenas para produzir uma diferença de custo

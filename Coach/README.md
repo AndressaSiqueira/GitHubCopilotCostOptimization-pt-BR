@@ -17,9 +17,9 @@ Este hack ensina as equipes a avaliar a qualidade do código e o uso medido do G
 - Desafio 02: **[Engenharia de contexto](./Solucao-02.md)**
    - Organize instruções com revisão humana e avalie a precisão dos anexos
 - Desafio 03: **[Seleção de modelos e restrições de saída](./Solucao-03.md)**
-   - Execute as duas tarefas no low e depois no high, compare qualidade e custo e demonstre Fusion como complemento do coach
-- Desafio 04: **[Configuração da sessão (ferramentas + cache)](./Solucao-04.md)**
-   - Compare ferramentas MCP e investigue evidências de reutilização de cache
+   - Compare dois modelos de preços diferentes e o Copilot Fusion, medindo qualidade, iterações e custo por execução e por resultado útil
+- Desafio 04: **[Configuração da sessão (ferramentas)](./Solucao-04.md)**
+   - Compare configurações MCP com mais e menos ferramentas, medindo chamadas, qualidade e uso
 - Desafio 05: **[Gerenciamento da janela de contexto](./Solucao-05.md)**
    - Compare estratégias de contexto partindo de arquivos originais idênticos
 - Desafio 06: **[Competição de Token Golf](./Solucao-06.md)**
@@ -68,8 +68,8 @@ Sempre encaminhe os alunos ao [site do What The Hack](https://aka.ms/wth) para a
 
 - Inicie um Codespaces com antecedência; confira permissões, quota, extensões e o contorno **"Continue in current workspace"** quando a criação de worktree falhar. Confirme como usar o contêiner aninhado em `Student/Resources/.devcontainer/devcontainer.json`
 - Os recursos NYC são trechos de rotas/dados, sem `package.json`, servidor ou scripts de execução. Teste previamente o projeto executável fornecido pelo instrutor e os casos de data dos eventos, sem presumir que o pacote inicia sozinho
-- Confirme dois modelos de tarifas diferentes para o roteiro dos alunos. Prepare **Fusion** no ambiente do coach para a demonstração complementar, sem exigir acesso dos participantes; os dados históricos do GitHub Models não são medições do Copilot/Fusion
-- Valide `Chat: Open Customizations` > **Tools/MCP Servers**, Agent Debug Logs e Cache Explorer no cliente/harness dos parceiros. Sem telemetria, sinalize cache/uso não verificáveis
+- Confirme que os alunos terão pelo menos dois modelos de preços diferentes disponíveis no seletor, a partir da tabela oficial (sem exigir modelos específicos). Confirme também o acesso dos alunos ao **Fusion**, os níveis disponíveis e as políticas da organização; os dados históricos do GitHub Models não são medições do Copilot/Fusion
+- Valide `Chat: Open Customizations` > **Tools/MCP Servers** e Agent Debug Logs no cliente/harness dos parceiros. Sem telemetria, sinalize uso não verificável
 - Prepare cópias idênticas e limpas de CityScout para A/B no Desafio 05, sem exigir a conclusão do Desafio 02
 - Execute o painel meteorológico do Desafio 06, valide a fonte de clima e registre um par real com a mesma rubrica funcional/UI
 - Revise os slides antes de apresentar: são um modelo com espaços reservados, não uma aula validada para esta revisão. O slide de preparação menciona WSL, CLI/cmdlets Azure, ARM Tools e Bicep; esses requisitos não pertencem a este workshop e não devem ser passados aos participantes

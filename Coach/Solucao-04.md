@@ -1,12 +1,12 @@
-# Desafio 04 - Configuração da sessão (ferramentas + cache) - Guia do instrutor
+# Desafio 04 - Configuração da sessão (ferramentas) - Guia do instrutor
 
 [< Solução anterior](./Solucao-03.md) - **[Início](./README.md)** - [Próxima solução >](./Solucao-05.md)
 
 ## Notas e orientações
 
-Este desafio investiga como as ferramentas disponíveis podem mudar a execução e o uso de recursos, e como observar possíveis efeitos de cache. Preserve as duas partes e os exercícios de aprofundamento do Full workshop. Não exija economia nem confunda disponibilidade de ferramentas com definições completas enviadas em todas as chamadas.
+Este desafio investiga como as ferramentas disponíveis podem mudar a execução e o uso de recursos. Compare a configuração inicial com uma seleção reduzida, mantendo a mesma tarefa. Não exija economia nem confunda disponibilidade de ferramentas com definições completas enviadas em todas as chamadas.
 
-Use os [dois prompts do aluno](../Student/Desafio-04.md#preparação-comum), sempre na mesma ordem e sem reformulá-los entre condições. O primeiro consulta metadados; o segundo mantém o inventário de arquivos e dependências. Preserve modelo, esforço, contexto inicial, permissões e critérios.
+Use os [dois prompts do aluno](../Student/Desafio-04.md#preparação), sempre na mesma ordem e sem reformulá-los entre condições. O primeiro consulta metadados; o segundo mantém o inventário de arquivos e dependências. Preserve modelo, esforço, contexto inicial, permissões e critérios.
 
 ### Conceitos principais a explicar
 
@@ -17,18 +17,6 @@ Use os [dois prompts do aluno](../Student/Desafio-04.md#preparação-comum), sem
 - Preserve busca/leitura necessárias, com os nomes disponíveis no ambiente
 - Remova apenas ferramentas opcionais não usadas; qualidade e permissões têm prioridade
 
-**Reutilização e possíveis mudanças no cache:**
-- Cache depende de provedor e modelo; o exercício não pressupõe Claude ou CLI
-- Cliente/provedor podem gerenciar cache automaticamente; não peça aos alunos para ativar, esvaziar ou forçar cache
-- Uma mudança no início do prefixo pode reduzir reutilização; confira a primeira divergência entre solicitações
-- Compare uma única alteração controlada, como ferramenta opcional ou instrução local de teste
-- Mantenha o modelo constante; configuração estável não garante economia
-- Trocar de modelo não garante invalidar nem preservar cache; isso muda outro fator e não isola o efeito investigado
-- Créditos ou latência isolados não demonstram invalidação
-
-**Observação importante sobre a documentação:**
-A documentação atual do [Cache Explorer](https://code.visualstudio.com/docs/agents/agent-troubleshooting/cache-explorer) permite inspecionar divergências e cache reportado, mas não prova processamento ou faturamento do provedor. A orientação é investigar quando Summary reportar baixa reutilização junto de duração ou uso inesperado. Sem métricas, registre **"Not visible"**; sem evidência de cache, conclua **"cache não verificável"**. Não aplique regras de um provedor a todos os modelos.
-
 ### O cenário
 
 Os alunos usam o GitHub Copilot no VS Code, sem alterar o repositório público `microsoft/TypeScript`:
@@ -38,29 +26,25 @@ Os alunos usam o GitHub Copilot no VS Code, sem alterar o repositório público 
 
 O primeiro prompt é pronto para colar. No segundo, forneça o mesmo SHA completo a todos antes do exercício; os participantes o substituem uma vez e preservam o texto. Os metadados do repositório podem mudar independentemente do commit: registre data/hora e confira o resultado ao executar.
 
-**Parte 1:** duas conversas novas, uma com configuração inicial e outra reduzida. Em cada conversa, execute Prompt 1 → registre → Prompt 2 → registre. Reduza apenas ferramentas não necessárias e mantenha skills constantes.
+**Comparação de ferramentas:** duas conversas novas, uma com configuração inicial e outra reduzida. Em cada conversa, execute Prompt 1 → registre → Prompt 2 → registre. Reduza apenas ferramentas não necessárias e mantenha skills constantes.
 
-**Parte 2:** mais duas conversas novas, com a mesma configuração inicial. Repita Prompt 1 → Prompt 2 na sessão limpa, sem alterações. Na desorganizada, desabilite uma ferramenta opcional não usada **entre os dois prompts**. A alternativa é uma única instrução local de teste não compartilhada. Não altere o esforço ou o modelo junto da ferramenta.
-
-Registre cada solicitação e quantas chamadas ela gerou. Compare principalmente o segundo pedido de cada sessão e inspecione divergências apenas entre chamadas consecutivas da mesma sessão. Uma nova conversa não garante cache vazio nem condições internas idênticas.
+Registre cada solicitação e quantas chamadas ela gerou. Compare os pedidos equivalentes nas duas configurações, sem alterar a seleção de ferramentas entre os dois prompts da mesma conversa.
 
 ### Validação manual antes do evento
 
 - Teste os dois prompts no MCP autorizado dos parceiros: autenticação, metadados, acesso ao SHA, inventário, paginação e leitura das dependências. O pacote do workshop não configura o servidor automaticamente.
 - Confira como reduzir ferramentas sem remover as de consulta/leitura. Se houver apenas ferramentas essenciais ou controles bloqueados, prepare uma comparação ao vivo autorizada e documente a limitação; não adicione integrações desnecessárias para criar diferença.
 - Confirme o alcance das seleções no host local/Codespaces e como restaurá-las. Não edite configurações compartilhadas nem habilite ferramentas de escrita para o teste.
-- Verifique se a mudança de ferramenta/instrução é aplicada ao próximo pedido da sessão atual. Se exigir uma conversa nova, não a apresente como mudança entre turnos; use uma alternativa testada ou declare o experimento bloqueado nesse ambiente.
 - Habilite a captura compatível com a sessão antes de executar. Os [Agent Debug Logs](https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view) estão em Preview: a documentação distingue `chat.agentHost.agentDebugLog.enabled` (Agent Host) e `github.copilot.chat.agentDebugLog.fileLogging.enabled` (Local).
-- Confirme se Summary expõe tokens/cache e se Cache Explorer está disponível para o modelo escolhido. Tarefas curtas podem não gerar cache observável; isso não invalida a atividade.
+- Confirme quais métricas Summary expõe para o modelo escolhido. Sem uma métrica, registre **"Not visible"** e compare as chamadas e a qualidade observadas.
 - Registre versão, mecanismo da sessão e limitações. Os caminhos abaixo foram conferidos na documentação, não testados em todas as instalações dos participantes.
 
 ### Tempo esperado
 
-60 minutos:
+45 minutos:
 - 15 minutos: consulta e inventário com a configuração inicial e registro da linha de base
 - 10 minutos: identificação de ferramentas usadas/não utilizadas nas chamadas do chat e nos logs
 - 15 minutos: redução de ferramentas, repetição dos mesmos prompts e comparação das medidas
-- 15 minutos: comparação entre sessões organizadas e desorganizadas
 - 5 minutos: documentação das descobertas
 
 ### Registro de medições
@@ -68,7 +52,7 @@ Registre cada solicitação e quantas chamadas ela gerou. Compare principalmente
 **Comparação de ferramentas:**
 - Linha de base: lista/quantidade habilitada, ferramentas invocadas e número de chamadas
 - Reduzida: mesmos prompts na mesma ordem, com menos ferramentas opcionais e o restante igual
-- Por prompt: duração, tokens de entrada/saída/cache e créditos/custo quando expostos, fonte, exatidão/completude e etapas extras/erros/tentativas
+- Por prompt: duração, tokens de entrada/saída e créditos/custo quando expostos, fonte, exatidão/completude e etapas extras/erros/tentativas
 - Use o mesmo método para tempo e inclua esperas por aprovações se usar cronômetro
 - Diferença: calcule somente com medidas disponíveis, atribuíveis e comparáveis. Sem métrica, use **"Not visible"**, não zero nem valores estimados pelo tamanho do texto
 - Não há economia esperada nem conversão fixa de tokens para créditos
@@ -78,14 +62,9 @@ Os resultados podem variar conforme:
 - O número de ferramentas inicialmente habilitadas
 - A complexidade dos schemas das ferramentas
 - O número de etapas executadas pelo agente
-- Rede, aprovações, respostas das ferramentas, histórico e cache reportado
+- Rede, aprovações, respostas das ferramentas e histórico
 
 Menos ferramentas habilitadas não implica menos tokens. Descoberta sob demanda pode limitar o que chega ao modelo, e uma seleção diferente pode exigir mais buscas ou tentativas. Não interprete diferenças de custo se as respostas deixarem de cumprir os mesmos critérios.
-
-**Investigação de cache:**
-- Sessão organizada: mesma configuração nas duas solicitações
-- Sessão desorganizada: uma mudança entre as solicitações, com configuração inicial idêntica
-- Registre cada solicitação, a ferramenta ou instrução alterada, cache reportado, primeira divergência quando investigável, duração, uso disponível e qualidade; não há percentual esperado
 
 A diferença pode ser pequena, inexistente ou não verificável. Registre isso sem forçar uma conclusão.
 
@@ -111,23 +90,12 @@ A diferença pode ser pequena, inexistente ou não verificável. Registre isso s
 - Incentive os alunos a registrar: nome da tarefa, data/hora, fonte e créditos disponíveis
 - Sem atribuição por execução, escreva **"Not visible"**. Não apresente o delta do painel agregado como custo exato se ele incluir outras sessões
 
-**Os efeitos do cache são sutis ou não aparecem:**
-- Tarefas curtas podem não mostrar diferenças acentuadas
-- Compare uma mudança por rodada; não altere instruções compartilhadas para produzir picos artificiais
-- Sem dados de cache, descreva apenas a variação observada e marque atribuição ao cache como não verificável
-- Não force um pico nem retire contexto necessário. O objetivo é distinguir comportamento observado de hipótese, não atingir números específicos
-
 ### Dicas para compartilhar
 
 **Se os alunos tiverem dificuldade em identificar ferramentas não utilizadas:**
 - "Procure ferramentas que não aparecem nas chamadas do chat ou nos logs desta análise"
 - "Pergunte a si mesmo: criei alguma issue? Pesquisei usuários? Se não, você não precisa dessas ferramentas"
 - "Preserve consulta de repositórios e busca/leitura de arquivos; os nomes variam conforme o servidor"
-
-**Se os alunos não conseguirem ver os efeitos da invalidação do cache:**
-- "Confira se Summary expõe cache; se não, registre a limitação"
-- "Inspecione a primeira divergência em solicitações consecutivas da mesma sessão"
-- "Não exija que a sessão desorganizada custe mais"
 
 **Se os alunos questionarem por que isso importa:**
 - "Em produção, os desenvolvedores realizam centenas de interações com o Copilot por dia"
@@ -163,17 +131,6 @@ Esse schema descreve uma ferramenta MCP, mas sua presença completa em cada soli
 
 Não atribua contagem de tokens a esse exemplo sem uma medição real da solicitação.
 
-**Por que ocorre a invalidação do cache:**
-
-Provedores que suportam prompt caching podem reutilizar um prefixo inalterado. Comportamento, métricas e tarifas variam por modelo/provedor e podem ser gerenciados automaticamente. Não há procedimento universal de ativação, limpeza ou preservação de cache no exercício.
-
-Mudanças podem reduzir o prefixo reutilizável, não necessariamente invalidar tudo. Investigue:
-- Alteração de definições de ferramentas e a primeira divergência exposta
-- Alteração de instruções, mantendo a tarefa constante
-- Comparações com o mesmo modelo; troca de modelo é outro experimento e não isola cache
-
-Referência: [Cache Explorer do VS Code](https://code.visualstudio.com/docs/agents/agent-troubleshooting/cache-explorer), consultada em 13/12/2026.
-
 ### Validação dos critérios de sucesso
 
 Os alunos concluem com sucesso quando conseguem mostrar:
@@ -189,37 +146,23 @@ Os alunos concluem com sucesso quando conseguem mostrar:
    - Metadados verificados e inventário com dependências, links no SHA e limitações explícitas
    - Diferença calculada quando houver dados equivalentes, incluindo ausência de economia; **"Not visible"** nos campos indisponíveis
 
-3. ✅ **Investigação de cache:**
-   - Registros dos dois pedidos da sessão organizada
-   - Registros dos mesmos dois pedidos da sessão desorganizada
-   - Descrição das alterações realizadas no meio da sessão
-   - Evidências de cache reportado ou declaração de comportamento não verificável, sem exigir custo maior
-
-4. ✅ **Explicação do aprendizado:**
+3. ✅ **Explicação do aprendizado:**
    - Distingue disponibilidade, carregamento e invocação de ferramentas
    - Explica como limitar ferramentas desnecessárias pode simplificar a sessão e mudar o caminho da execução
    - Explica por que menos ferramentas não garante menos tokens
-   - Explica como cache pode influenciar interações repetidas, distinguindo métricas e hipóteses
-   - Explica a variabilidade entre execuções sem prometer invalidação ou economia universal
-   - Prioriza qualidade e contexto necessário sobre uma métrica isolada de cache
+   - Explica a variabilidade entre execuções, distinguindo métricas e hipóteses, sem prometer economia universal
+   - Prioriza qualidade e contexto necessário sobre uma métrica isolada de uso
 
 ### Desafios adicionais
 
 Para equipes que terminarem cedo:
 
 **Auditoria avançada de ferramentas:**
-- Configure 3–4 servidores MCP diferentes (GitHub, sistema de arquivos, HTTP, banco de dados)
+- Se houver outros servidores MCP já autorizados e habilitados, registre quais não são necessários para a tarefa
 - Conclua uma tarefa usando apenas um servidor
-- Meça a sobrecarga de todos os servidores adicionais não utilizados
-
-**Comparação de modelos:**
-- Conclua a varredura com modelos de maior/menor tarifa disponíveis e configurações distintas
-- Registre que isso muda dois fatores: não use o resultado para isolar o efeito de ferramentas ou cache
-
-**Teste de sessão longa:**
-- Use o Copilot CLI por mais de 30 minutos em tarefas variadas
-- Observe a compactação reportada pelo cliente; não transplante o limiar do CLI para o VS Code
-- Meça se alterações frequentes de configuração acionam mais compactações
+- Compare com os servidores opcionais desabilitados, mantendo prompts e modelo iguais
+- Registre chamadas, qualidade e métricas disponíveis; não presuma sobrecarga dos servidores não usados
+- Restaure a configuração pessoal ao terminar
 
 ### Recursos adicionais para os alunos
 
