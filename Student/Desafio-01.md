@@ -9,47 +9,47 @@ Neste desafio, você construirá a mesma aplicação duas vezes com o GitHub Cop
 1. Usando apenas um prompt direto
 2. Usando uma especificação estruturada em um arquivo Markdown
 
-O objetivo não é provar antecipadamente que uma abordagem é sempre melhor. O objetivo é observar como o nível de detalhamento do contexto afeta o tempo, o consumo de créditos, o número de interrupções e o resultado entregue.
+Você vai comparar o tempo, o consumo de créditos, as vezes em que precisou intervir e o resultado das duas abordagens. Não há um vencedor definido de antemão.
 
-Esta atividade usa **desenvolvimento orientado por especificação (Spec-Driven Development, SDD)**. A especificação será fornecida em um único arquivo `sdd.md`, sem uma constituição, comandos especiais, um plano separado ou uma lista de tarefas.
+Na segunda abordagem, você usará **desenvolvimento orientado por especificação (Spec-Driven Development, SDD)**: registrar os requisitos antes de pedir a implementação. Neste exercício, basta um arquivo `sdd.md`. Não é preciso criar documentos de regras gerais, planos ou listas de tarefas adicionais, nem usar comandos especiais.
 
-> **Conceito-chave:** no SDD, a especificação se torna a fonte de contexto para a implementação.
+> **Conceito-chave:** no SDD, o Copilot usa os requisitos da especificação para orientar a implementação.
 
-Um arquivo de especificação pode ser preferível a um prompt longo porque permite revisar requisitos e critérios de aceitação separadamente, versionar decisões e reutilizar a mesma entrada em novas execuções. Ele não elimina ambiguidades sozinho: a preparação e a revisão humana também exigem esforço.
+Com os requisitos em um arquivo, você pode revisá-los, manter um histórico das decisões e reutilizá-los. Isso não resolve todas as dúvidas: preparar e revisar a especificação também dá trabalho e deve entrar na comparação.
 
-**SDD não garante** melhor resultado, menos tokens ou menor custo na primeira execução, nem menor custo total em todos os cenários. Uma aplicação pequena pode ser resolvida melhor com um prompt direto; possíveis benefícios da especificação devem ser medidos também em execuções repetidas.
+**SDD não garante** uma resposta melhor ou um custo menor. Para uma aplicação pequena, o prompt direto pode ser suficiente. Avalie o custo de preparar a especificação e, se repetir o experimento, o que muda ao reutilizá-la.
 
-Como referências oficiais, consulte [High Velocity Engineering (HVE, apresentado atualmente como Hypervelocity Engineering no HVE Core)](https://github.com/microsoft/hve-core) e [GitHub Spec Kit](https://github.com/github/spec-kit). Este exercício usa apenas um arquivo Markdown: não exige instalar essas ferramentas nem acrescentar seus fluxos.
+Para saber mais, consulte [HVE Core](https://github.com/microsoft/hve-core) e [GitHub Spec Kit](https://github.com/github/spec-kit). Não é necessário instalar essas ferramentas ou seguir seus processos neste exercício.
 
 ## Objetivo do experimento
 
-Ambas as abordagens devem construir a mesma aplicação com a mesma tecnologia, modelo e escopo.
+Nas duas execuções, use a mesma tecnologia e o mesmo modelo para construir uma aplicação com os mesmos requisitos.
 
 ### Aplicação
 
-Uma aplicação simples de notas construída com React e TypeScript.
+Você vai criar uma aplicação simples de notas com React e TypeScript.
 
 Requisitos:
 
 1. Criar, ler, atualizar e excluir notas (CRUD)
 2. Cada nota deve ter um título obrigatório e conteúdo opcional
-3. As notas devem existir apenas no estado em memória da aplicação
+3. Manter as notas apenas na memória da aplicação
 4. Não usar backend, banco de dados, armazenamento persistente ou testes automatizados
 5. A aplicação deve ser implementada e executada localmente
 
 ## Preparação
 
-Para tornar a comparação mais consistente:
+Para comparar as duas abordagens nas mesmas condições:
 
 - Use o mesmo computador e ambiente
 - Use as mesmas versões do VS Code e do GitHub Copilot
 - Use o mesmo modelo em ambas as execuções
 - Inicie cada abordagem em uma pasta vazia e em uma nova conversa
 - Não reutilize em uma abordagem os arquivos gerados pela outra
-- Comece a medir quando enviar a instrução de implementação
-- Pare de medir quando a aplicação estiver em execução e as operações CRUD tiverem sido verificadas manualmente
+- Comece a medir quando enviar o pedido de implementação
+- Pare quando a aplicação estiver funcionando e você tiver conferido manualmente as operações de criar, ler, atualizar e excluir notas
 
-Registre também o tempo e o custo necessários para preparar a especificação. Eles serão analisados separadamente do tempo de implementação.
+Anote também o tempo e o custo de preparar a especificação. Primeiro, registre essa etapa separadamente; depois, inclua-a no total.
 
 Use a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-para-todo-o-workshop). O Copilot pode ajudar a formatar as tabelas ou transcrever dados fornecidos por você, mas os números devem vir de execuções reais ou fontes oficiais de uso.
 
@@ -59,7 +59,7 @@ Use a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-para
 
 ### Etapa 1 - Abra uma pasta vazia
 
-Crie apenas a pasta `notes-app-prompt` pelo Explorer e abra-a no VS Code. Não crie subpastas ou uma estrutura de projeto antecipadamente; deixe a implementação gerá-las. No Codespaces, abra a pasta pelo editor já disponível, sem executar `code .`.
+Crie uma pasta vazia chamada `notes-app-prompt` e abra-a no VS Code. Deixe o Copilot criar os arquivos e as subpastas do projeto. No Codespaces, use o editor que já está aberto; não é necessário executar `code .`.
 
 ### Etapa 2 - Inicie uma nova conversa
 
@@ -80,9 +80,9 @@ Implemente a aplicação completa na máquina local.
 
 ### Etapa 3 - Registre a execução
 
-Registre os horários de início e término, os créditos consumidos, as perguntas feitas pelo Copilot, as decisões sobre dependências solicitadas, as intervenções necessárias e quaisquer erros ou retrabalho.
+Anote início, término e créditos consumidos, quando disponíveis. Registre também as perguntas do Copilot, as escolhas de dependências que ele pediu para você fazer, suas intervenções e os erros ou correções necessários.
 
-Responda às perguntas necessárias para permitir que o processo continue, mas registre cada interrupção.
+Responda ao que for necessário para continuar, mas anote cada interrupção.
 
 ### Etapa 4 - Verifique manualmente
 
@@ -100,19 +100,19 @@ Mantenha o projeto para a comparação final.
 
 ### Métricas da Parte 1
 
-| Modelo usado | Uso real disponível (créditos) | Qualidade da saída (CRUD/UX) | Retrabalho requerido (correções/tempo) |
-|---|---|---|---|
-| A preencher | A preencher| A preencher | A preencher | A preencher |
+| Modelo usado | Uso medido (tokens/créditos e fonte) | Custo estimado (unidade, tarifa e data) | Funcionamento e facilidade de uso (CRUD/UX) | Correções necessárias e tempo gasto |
+|---|---|---|---|---|
+| A preencher | A preencher ou não disponível | A preencher ou não mensurável | A preencher | A preencher |
 
 ---
 
 ## Parte 2 - Implementação com SDD
 
-Nesta parte, a mesma aplicação será construída a partir de uma especificação preparada anteriormente.
+Agora, você vai construir a mesma aplicação usando os requisitos de um arquivo.
 
 ### Etapa 1 - Abra outra pasta vazia
 
-Crie apenas a pasta `notes-app-sdd` e abra-a no editor, como na Parte 1. Não copie o projeto anterior nem crie uma hierarquia adicional de pastas para a especificação.
+Crie uma pasta vazia chamada `notes-app-sdd` e abra-a no editor. Não copie os arquivos da Parte 1 nem crie subpastas para a especificação.
 
 ### Etapa 2 - Crie o arquivo de especificação
 
@@ -204,13 +204,15 @@ fora do escopo definido.
 
 ### Etapa 4 - Registre e verifique
 
-Registre as mesmas medições da Parte 1 e use exatamente a mesma lista de verificação manual. Não dê vantagem ao SDD por funcionalidades que não foram incluídas na especificação.
+Anote os mesmos dados da Parte 1 e repita a mesma verificação manual. Funcionalidades extras não contam como vantagem se não foram pedidas na especificação.
 
 ### Métricas da Parte 2
 
-| Modelo usado | Uso real disponível (créditos) | Qualidade da saída (CRUD/UX) | Retrabalho requerido (correções/tempo) |
-|---|---|---|---|
-| A preencher | A preencher| A preencher | A preencher | A preencher |
+| Modelo usado | Uso medido (tokens/créditos e fonte) | Custo estimado (unidade, tarifa e data) | Funcionamento e facilidade de uso (CRUD/UX) | Correções necessárias e tempo gasto |
+|---|---|---|---|---|
+| A preencher | A preencher ou não disponível | A preencher ou não mensurável | A preencher | A preencher |
+
+Anote separadamente o tempo, as revisões e o uso de IA na **preparação de `sdd.md`**, mesmo se o Copilot tiver ajudado. Se você recebeu o arquivo pronto e não sabe quanto custou prepará-lo, registre "não medido", não zero.
 
 ---
 
@@ -226,13 +228,13 @@ Preencha a tabela com os dados de ambas as execuções:
 | Intervenções do usuário | | |
 | Requisitos atendidos | | |
 | Erros ou retrabalho | | |
-| Avaliação qualitativa da UX | | |
+| Facilidade de uso da aplicação (UX) | | |
 
 ### Três dimensões de análise
 
-1. **Eficácia:** ambas as aplicações atenderam aos mesmos requisitos?
-2. **Eficiência de implementação:** qual abordagem exigiu menos tempo, menos créditos e menos intervenções depois que sua entrada estava pronta?
-3. **Eficiência do ciclo completo:** o resultado muda quando o custo de preparar a especificação é incluído?
+1. **Resultado:** as duas aplicações atenderam aos mesmos requisitos?
+2. **Implementação:** com o prompt ou a especificação prontos, qual abordagem exigiu menos tempo, créditos e intervenções?
+3. **Processo completo:** a conclusão muda quando você inclui o custo de preparar a especificação?
 
 O tempo e o custo totais do SDD devem ser calculados como:
 
@@ -244,30 +246,30 @@ $$
 C_{SDD\ total} = C_{specification} + C_{implementation}
 $$
 
-Não misture essas duas perspectivas. Uma especificação pronta pode acelerar a implementação, mas prepará-la também tem um custo.
+As fórmulas somam preparação e implementação, tanto para tempo quanto para custo. Uma especificação pronta pode acelerar a implementação, mas o esforço de prepará-la não deve ficar de fora.
 
-Separe custo monetário/consumo de IA do esforço humano de preparação, revisão e retrabalho. Some apenas medidas com a mesma unidade; não some minutos a créditos.
+Registre o tempo de trabalho humano separado do consumo de IA e do custo em dinheiro. Some apenas medidas da mesma unidade: minutos com minutos, créditos com créditos.
 
-Para discutir reutilização, compare o custo da **primeira execução completa** com o acumulado de **execuções repetidas**. O custo inicial de preparação pode ser amortizado, mas inclua manutenção da especificação, novas revisões e cada implementação. Use apenas repetições medidas; projeções devem ser identificadas e não constituem economia observada.
+Se repetir o exercício para avaliar a reutilização, compare o custo da **primeira execução completa** com o **total acumulado após várias execuções**. Reutilizar o arquivo pode compensar o trabalho inicial, mas inclua a preparação, as atualizações da especificação, as revisões e cada implementação. Diferencie o que foi medido do que é apenas uma projeção.
 
 
 ## Critérios de sucesso
 
-Após concluir o desafio, você deve ser capaz de:
+Ao terminar, confira se você consegue:
 
 - Construir a mesma aplicação com um prompt direto e uma especificação Markdown
 - Manter a tecnologia, o modelo e o escopo equivalentes em ambas as execuções
 - Verificar manualmente as operações CRUD e as restrições
 - Comparar tempo, créditos, perguntas e intervenções
 - Separar o custo de implementação do custo de preparação
-- Explicar por que um empate funcional ainda pode mostrar diferenças de eficiência
-- Reconhecer que uma única execução é uma observação, não uma prova universal
+- Explicar por que duas aplicações que funcionam igualmente podem ter exigido tempos e custos diferentes
+- Reconhecer que uma única execução não prova qual abordagem será melhor em todos os casos
 
 ## Perguntas para reflexão
 
 1. Ambas as abordagens atenderam aos mesmos requisitos funcionais?
 2. Qual abordagem exigiu mais decisões durante a implementação?
-3. A especificação reduziu a ambiguidade ou apenas transferiu as decisões para uma etapa anterior?
+3. A especificação deixou os requisitos mais claros ou só fez você tomar as decisões antes?
 4. Quanto tempo e quantos créditos foram usados para preparar a especificação?
 5. O resultado muda quando esse custo é incluído?
 6. Em quais situações a especificação poderia ser reutilizada e compensar seu custo inicial?
@@ -275,8 +277,8 @@ Após concluir o desafio, você deve ser capaz de:
 
 ## Limitações do experimento
 
-- Uma única execução não controla a variação natural nas respostas dos modelos
-- A aplicação é pequena e pode favorecer o prompt direto em relação ao ciclo completo
-- A avaliação visual é subjetiva sem critérios predefinidos
-- O tempo pode ser afetado por instalações, condições de rede e familiaridade com as ferramentas
+- Os modelos podem responder de formas diferentes a cada execução
+- Como a aplicação é pequena, o prompt direto pode levar vantagem quando se considera todo o processo
+- Sem critérios definidos antes, a avaliação visual depende da opinião de quem avalia
+- Instalações, rede e experiência com as ferramentas também afetam o tempo
 - Os resultados não demonstram que o SDD é sempre melhor ou pior

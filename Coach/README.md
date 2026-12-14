@@ -17,7 +17,7 @@ Este hack ensina as equipes a avaliar a qualidade do código e o uso medido do G
 - Desafio 02: **[Engenharia de contexto](./Solucao-02.md)**
    - Organize instruções com revisão humana e avalie a precisão dos anexos
 - Desafio 03: **[Seleção de modelos e restrições de saída](./Solucao-03.md)**
-   - Compare seleção manual e Fusion, distinguindo custo por execução e por resultado útil
+   - Execute as duas tarefas no low e depois no high, compare qualidade e custo e demonstre Fusion como complemento do coach
 - Desafio 04: **[Configuração da sessão (ferramentas + cache)](./Solucao-04.md)**
    - Compare ferramentas MCP e investigue evidências de reutilização de cache
 - Desafio 05: **[Gerenciamento da janela de contexto](./Solucao-05.md)**
@@ -68,7 +68,7 @@ Sempre encaminhe os alunos ao [site do What The Hack](https://aka.ms/wth) para a
 
 - Inicie um Codespaces com antecedência; confira permissões, quota, extensões e o contorno **"Continue in current workspace"** quando a criação de worktree falhar. Confirme como usar o contêiner aninhado em `Student/Resources/.devcontainer/devcontainer.json`
 - Os recursos NYC são trechos de rotas/dados, sem `package.json`, servidor ou scripts de execução. Teste previamente o projeto executável fornecido pelo instrutor e os casos de data dos eventos, sem presumir que o pacote inicia sozinho
-- Confirme modelos de menor/maior tarifa e **Fusion**, níveis disponíveis e políticas da organização. Execute o roteiro atual dos alunos; os dados históricos do GitHub Models não são medições do Copilot/Fusion
+- Confirme dois modelos de tarifas diferentes para o roteiro dos alunos. Prepare **Fusion** no ambiente do coach para a demonstração complementar, sem exigir acesso dos participantes; os dados históricos do GitHub Models não são medições do Copilot/Fusion
 - Valide `Chat: Open Customizations` > **Tools/MCP Servers**, Agent Debug Logs e Cache Explorer no cliente/harness dos parceiros. Sem telemetria, sinalize cache/uso não verificáveis
 - Prepare cópias idênticas e limpas de CityScout para A/B no Desafio 05, sem exigir a conclusão do Desafio 02
 - Execute o painel meteorológico do Desafio 06, valide a fonte de clima e registre um par real com a mesma rubrica funcional/UI

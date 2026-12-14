@@ -8,7 +8,7 @@ de tokens varia conforme a versão do modelo; a amostra não garante um padrão 
 prompts pode alterar respostas, taxas de acerto e consumo de tokens; os valores abaixo não
 foram medidos novamente em português.
 
-**Limite de uso:** preserve estas tabelas como histórico, não como métricas dos participantes, preços atuais ou resultado de pickleball/Fusion. As conclusões abaixo descrevem a amostra original; afirmações de capacidade, disponibilidade e cobrança precisam de validação atual e não devem orientar um vencedor predefinido.
+**Limite de uso:** preserve estas tabelas como histórico, não como métricas dos participantes, preços atuais ou resultado do plano de lista de tarefas/Fusion. As conclusões abaixo descrevem a amostra original; afirmações de capacidade, disponibilidade e cobrança precisam de validação atual e não devem orientar um vencedor predefinido.
 
 Modelos usados como par de demonstração:
 - **Base:** `openai/gpt-4.1` (rótulo histórico; confira disponibilidade e cobrança atuais)

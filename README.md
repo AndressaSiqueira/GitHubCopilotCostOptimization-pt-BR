@@ -28,7 +28,7 @@ Neste workshop, você aprenderá técnicas práticas para otimizar os custos de 
 - Desafio 02: **[Engenharia de contexto](Student/Desafio-02.md)**
    - Reorganizar instruções do repositório com revisão humana e comparar contexto amplo com anexos focados
 - Desafio 03: **[Seleção de modelos e restrições de saída](Student/Desafio-03.md)**
-   - Comparar seleção manual, níveis disponíveis e Fusion, distinguindo custo por execução e por resultado útil
+   - Comparar dois modelos em uma tarefa verificável e um plano simples, avaliando qualidade, uso e custo
 - Desafio 04: **[Configuração da sessão (ferramentas e cache)](Student/Desafio-04.md)**
    - Comparar configurações MCP e investigar cache sem pressupor economia ou invalidação
 - Desafio 05: **[Gerenciamento da janela de contexto](Student/Desafio-05.md)**
