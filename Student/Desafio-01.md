@@ -225,7 +225,6 @@ Preencha a tabela com os dados de ambas as execuções:
 | Modelo utilizado | | |
 | Tempo de implementação | | |
 | Créditos consumidos durante a implementação | | |
-| Perguntas durante a execução | | |
 | Intervenções do usuário | | |
 | Requisitos atendidos | | |
 | Erros ou retrabalho | | |
