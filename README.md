@@ -31,9 +31,7 @@ Neste workshop, você aprenderá técnicas práticas para otimizar os custos de 
    - Comparar dois modelos de preços diferentes e o Copilot Fusion em uma tarefa verificável e um plano simples, avaliando qualidade, iterações, uso e custo
 - Desafio 04: **[Configuração da sessão (ferramentas)](Student/Desafio-04.md)**
    - Comparar configurações MCP com mais e menos ferramentas, sem pressupor economia
-- Desafio 05: **[Gerenciamento da janela de contexto](Student/Desafio-05.md)**
-   - Comparar estratégias de contexto com as mesmas alterações e arquivos originais
-- Desafio 06: **[Competição de Token Golf](Student/Desafio-06.md)**
+- Desafio 05: **[Competição de Token Golf](Student/Desafio-06.md)**
    - Comparar custo medido, funcionalidade e qualidade da interface do painel meteorológico
 
 ## Pré-requisitos
