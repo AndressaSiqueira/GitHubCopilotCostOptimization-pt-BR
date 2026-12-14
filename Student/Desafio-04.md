@@ -32,8 +32,8 @@ Não altere arquivos, não crie issues e não faça commits.
 2. Expanda as chamadas de ferramentas no chat. Anote quais foram usadas e quantas chamadas ocorreram. Se não houver chamada ao MCP do GitHub, registre a falha: uma resposta plausível não comprova o uso do servidor.
 3. Preencha a linha **Antes** da tabela. Registre tempo, erros e tokens/créditos quando disponíveis, com a fonte. Para medir o tempo, conte do envio à resposta final, incluindo aprovações e novas tentativas.
 
-| Execução | MCPs habilitados | Ferramentas usadas / nº de chamadas | Tempo | Tokens / créditos e fonte | Resposta correta e completa? | Erros / tentativas extras |
-|---|---|---|---|---|---|---|---|
+| Execução | MCPs habilitados | Ferramentas usadas / nº de chamadas | Tempo |Créditos | Resposta correta e completa? | Erros / tentativas extras |
+|---|---|---|---|---|---|---|
 | Antes | | | | | | |
 | Depois | | | | | | |
 
