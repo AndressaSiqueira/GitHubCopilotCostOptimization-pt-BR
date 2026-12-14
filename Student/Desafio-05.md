@@ -1,4 +1,4 @@
-# Desafio 05 - Gerenciamento da janela de contexto
+# Desafio 05 - Gerenciamento da janela de contexto (REMOVER)
 
 [< Desafio anterior](./Desafio-04.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-06.md)
 
