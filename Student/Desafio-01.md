@@ -100,9 +100,9 @@ Mantenha o projeto para a comparação final.
 
 ### Métricas da Parte 1
 
-| Modelo usado | Uso real disponível (tokens/créditos e fonte) | Custo estimado (unidade, tarifa e data) | Qualidade da saída (CRUD/UX) | Retrabalho requerido (correções/tempo) |
-|---|---|---|---|---|
-| A preencher | A preencher ou não disponível | A preencher ou não mensurável | A preencher | A preencher |
+| Modelo usado | Uso real disponível (créditos) | Qualidade da saída (CRUD/UX) | Retrabalho requerido (correções/tempo) |
+|---|---|---|---|
+| A preencher | A preencher| A preencher | A preencher | A preencher |
 
 ---
 
@@ -208,11 +208,9 @@ Registre as mesmas medições da Parte 1 e use exatamente a mesma lista de verif
 
 ### Métricas da Parte 2
 
-| Modelo usado | Uso real disponível (tokens/créditos e fonte) | Custo estimado (unidade, tarifa e data) | Qualidade da saída (CRUD/UX) | Retrabalho requerido (correções/tempo) |
-|---|---|---|---|---|
-| A preencher | A preencher ou não disponível | A preencher ou não mensurável | A preencher | A preencher |
-
-Registre à parte o tempo, as revisões e o uso medido na **preparação de `sdd.md`**, inclusive se o Copilot ajudou. Se a especificação foi entregue pronta e seu custo de preparação não é conhecido, marque-o como não medido, não como zero.
+| Modelo usado | Uso real disponível (créditos) | Qualidade da saída (CRUD/UX) | Retrabalho requerido (correções/tempo) |
+|---|---|---|---|
+| A preencher | A preencher| A preencher | A preencher | A preencher |
 
 ---
 
@@ -225,7 +223,6 @@ Preencha a tabela com os dados de ambas as execuções:
 | Modelo utilizado | | |
 | Tempo de implementação | | |
 | Créditos consumidos durante a implementação | | |
-| Perguntas durante a execução | | |
 | Intervenções do usuário | | |
 | Requisitos atendidos | | |
 | Erros ou retrabalho | | |
