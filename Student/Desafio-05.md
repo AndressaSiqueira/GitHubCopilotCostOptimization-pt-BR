@@ -1,4 +1,4 @@
-# Desafio 06 - Competição de Token Golf 🏌️
+# Desafio 05 - Competição de Token Golf 🏌️
 
 [< Desafio anterior](./Desafio-05.md) - **[Início](../README.md)**
 
