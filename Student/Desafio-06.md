@@ -1,41 +1,41 @@
-# Desafio 06 - Competição de golfe de tokens 🏌️
+# Desafio 06 - Competição de Token Golf 🏌️
 
 [< Desafio anterior](./Desafio-05.md) - **[Início](../README.md)**
 
 ## Introdução
 
-Golfe de tokens é a arte de obter código de alta qualidade com o mínimo gasto de créditos. Neste desafio final, as equipes competem para concluir a mesma tarefa de programação com o menor consumo de créditos, atendendo a todos os critérios de aceitação. É aqui que você aplica tudo o que aprendeu: engenharia de contexto, seleção de modelos, higiene da sessão e desenvolvimento orientado por especificação.
+O objetivo do **Token Golf** é entregar uma solução que funcione bem, gastando o mínimo possível de créditos. Todas as equipes vão construir a mesma aplicação. Para competir, ela precisa atender aos requisitos; não basta gastar pouco e entregar algo incompleto.
 
-Seu instrutor deve concluir esta tarefa antes do evento e estabelecer uma pontuação "par" com uso **medido** de uma solução que passe nos mesmos critérios. Se não houver medição verificável, o par fica indisponível; não crie um valor de referência.
+Use o que aprendeu sobre contexto, escolha de modelos, organização da sessão e especificações. Antes do evento, o instrutor deve construir uma solução que cumpra os mesmos requisitos e medir seu custo. Esse será o custo de referência, chamado de **"par"**, como no golfe. Se não for possível medir, a competição fica sem esse valor de referência.
 
 ## Descrição
 
-Cada equipe constrói a mesma aplicação do zero: um painel de condições meteorológicas. Não há uma base de código inicial nem uma especificação pronta entregue a você — você decide a estrutura do projeto, a abordagem dos prompts, a escolha do modelo e quaisquer instruções do Copilot ou arquivos de contexto que configurar. Compare **custo, funcionalidade e qualidade da interface**, não apenas tokens.
+Cada equipe vai criar um **painel de clima**, começando do zero. Não há projeto inicial nem especificação pronta. Você escolhe as tecnologias, como organizar o projeto, quais modelos usar e como preparar prompts, instruções e arquivos de contexto. A avaliação considera **custo, funcionamento e qualidade da interface**, não apenas tokens.
 
-Mantenha o formato completo: 60 minutos (5 para regras, 45 para implementação/medição, 10 para discussão). Não reduza requisitos para alcançar uma pontuação menor.
+Você terá **60 minutos**: 5 para entender as regras, 45 para implementar e medir, e 10 para discutir os resultados. Não retire requisitos para gastar menos.
 
 ### Requisitos da aplicação
 
-Construa um painel de condições meteorológicas. Um usuário deve ser capaz de pesquisar uma cidade e ver suas condições meteorológicas atuais, e o painel também deve mostrar as últimas cinco cidades pesquisadas pelo usuário.
+O painel deve permitir buscar uma cidade, consultar o clima atual e ver as últimas cinco cidades pesquisadas.
 
-- Permita que um usuário pesquise uma cidade e exiba suas condições meteorológicas: nome da cidade, temperatura, condição do tempo, umidade e velocidade do vento
-- Mostre as últimas cinco cidades pesquisadas pelo usuário
-- Use a stack de frontend, a fonte de dados meteorológicos, a abordagem de estilização e a estrutura de componentes que você considerar mais econômicas para construir
-- Use dados reais de uma fonte identificada; informe unidades e trate cidade não encontrada, carregamento e falha de rede sem apresentar dados inventados como atuais
+- Ao buscar uma cidade, mostre seu nome, temperatura, condição do tempo, umidade e velocidade do vento
+- Exiba as últimas cinco cidades pesquisadas
+- Escolha as tecnologias de frontend, a fonte de dados, o estilo visual e a organização dos componentes que considerar mais econômicos para implementar
+- Use dados reais e identifique a fonte e as unidades. Mostre mensagens de carregamento, cidade não encontrada e falha de rede; não apresente dados inventados como se fossem atuais
 
 ### Avaliação comum
 
-Antes de começar, todas as equipes devem conhecer a mesma rubrica:
+Todas as equipes serão avaliadas pelos mesmos critérios:
 
-| Dimensão | Critérios e evidência |
+| O que será avaliado | Critérios e como demonstrar |
 |---|---|
-| Funcionalidade (obrigatória) | Busca de cidade válida exibe os cinco campos; seis buscas deixam apenas as cinco últimas; histórico persiste após recarregar; cidade inválida e falha de rede têm feedback claro; somente frontend |
-| Qualidade da UI (0–2 por item) | Legibilidade/unidades; clareza da busca e do histórico; feedback de carregamento/erro; layout em tela estreita; rótulos e navegação por teclado. 0 = ausente, 1 = parcial, 2 = consistente, com demonstração |
-| Custo | Uso real de todas as interações desde preparação dos prompts/especificação até a validação final, inclusive revisões, correções e novas sessões; fonte, unidade, modelo e data |
+| Funcionamento (obrigatório) | Uma cidade válida mostra os cinco campos; após seis buscas, ficam só as cinco últimas; o histórico continua após recarregar a página; cidade inválida e falha de rede geram mensagens claras; não há backend |
+| Interface (UI, 0–2 por item) | Texto legível e unidades claras; busca e histórico fáceis de usar; indicação de carregamento/erro; organização em tela estreita; rótulos e uso por teclado. 0 = ausente, 1 = parcial, 2 = consistente, com demonstração |
+| Custo | Consumo de todas as interações, da preparação dos prompts/especificação à verificação final, incluindo revisões, correções e novas sessões. Informe fonte, unidade, modelo e data |
 
-Primeiro verifique funcionalidade. Entre soluções aprovadas, compare o custo ao lado da pontuação de UI (0–10), sem somar créditos a notas. Uma solução incompleta não vence por ser barata. Uma UI melhor com custo maior pode representar melhor retorno; explique o ganho observado e o custo adicional, sem declarar um ROI financeiro não medido.
+Primeiro, confira se a aplicação funciona como pedido. Depois, compare custo e nota da interface (0–10) **separadamente**, sem somar créditos a pontos. Uma solução incompleta não vence por ser barata. Se uma interface melhor custar mais, explique o ganho e o custo adicional; não apresente isso como retorno financeiro sem medir.
 
-Podem ser reconhecidos **menor custo entre soluções funcionais** e **melhor equilíbrio custo/funcionalidade/UI**, com justificativa pela rubrica. Sem custos comparáveis verificáveis, avalie qualidade, mas não anuncie vencedor financeiro.
+Podem ser reconhecidos o **menor custo entre aplicações que atendem aos requisitos** e o **melhor equilíbrio entre custo, funcionamento e interface**, com base nos critérios acima. Se não houver custos medidos e comparáveis, avalie a qualidade, mas não anuncie uma equipe vencedora por economia.
 
 ### Registro obrigatório de uso
 
@@ -47,19 +47,19 @@ Siga a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-par
 | Implementação e correções | | | | | | |
 | Validação e total | | | | | | |
 
-Registre dados ausentes como "não disponível", nunca zero. Diferencie custo de uso de IA, despesas da API/Codespaces e esforço humano. Não exponha chaves privadas no frontend; confirme acesso, CORS e limites da fonte antes da competição.
+Se um dado não estiver disponível, registre isso em vez de preencher zero. Separe consumo de IA, despesas com API/Codespaces e tempo de trabalho humano. Não coloque chaves privadas no frontend. Antes da competição, confira se o navegador consegue consultar a fonte de dados, se ela permite esse acesso (CORS) e quais são seus limites de uso.
 
 
 ## Critérios de sucesso
 
-Para concluir este desafio com sucesso, você deve ser capaz de:
+Ao terminar, confira se você consegue:
 
-- Demonstrar um painel de condições meteorológicas funcional, sem backend
+- Demonstrar um painel de clima funcional, sem backend
 - Verificar que a pesquisa de uma cidade exibe seu nome, temperatura, condição do tempo, umidade e velocidade do vento
-- Mostrar que as últimas cinco cidades pesquisadas são exibidas e persistem após a atualização da página usando armazenamento local
-- Demonstrar as técnicas utilizadas para alcançar sua pontuação final de uso de créditos
-- Mostrar uma captura de tela do painel funcionando junto com seu uso final de créditos
-- Entregar a ficha de uso com fontes reais (ou indisponibilidade explícita), checklist funcional e pontuação de UI justificada
+- Mostrar as últimas cinco cidades pesquisadas e manter esse histórico após recarregar a página, usando armazenamento local
+- Explicar quais técnicas usou para controlar o consumo de créditos
+- Apresentar uma captura do painel funcionando e o consumo final de créditos, se disponível
+- Entregar o registro de uso e suas fontes, a verificação dos requisitos e a nota justificada da interface. Indicar os dados que não estavam disponíveis
 
 ## Recursos de aprendizagem
 
@@ -69,9 +69,9 @@ Para concluir este desafio com sucesso, você deve ser capaz de:
 
 ## Dicas
 
-- Comece pela especificação, não pelo código — quais são os critérios de aceitação?
-- Escreva primeiro testes que falhem para estabelecer seu ciclo determinístico de feedback
-- Escolha seu modelo com base na complexidade de cada subtarefa
+- Antes de pedir código, descreva o que a aplicação precisa fazer e como você vai conferir o resultado
+- Escreva primeiro testes para comportamentos ainda não implementados. Use os resultados para orientar e verificar as alterações
+- Escolha o modelo conforme a complexidade de cada parte da tarefa
 - Acompanhe os créditos ao longo do processo, não apenas no final
-- Se ficar preso em um ciclo de alto custo, avalie limpar a conversa ou iniciar outra sessão com contexto relevante; registre o custo da recuperação
-- O caminho mais rápido nem sempre é o mais barato; avalie o esforço de planejamento junto do resultado e do uso medidos, sem prometer uma economia fixa
+- Se o Copilot repetir tentativas sem resolver o problema, avalie limpar a conversa ou abrir outra com o contexto necessário. Inclua esse trabalho no registro de uso
+- O caminho mais rápido nem sempre é o mais barato. Considere também o trabalho de planejamento, o resultado e o uso medido, sem prometer uma economia fixa

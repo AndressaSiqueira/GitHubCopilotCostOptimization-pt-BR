@@ -27,7 +27,7 @@ Siga as três partes do [guia do aluno](../Student/Desafio-02.md), incluindo o e
    - Exemplo: `#file:src/api/routes.ts` só é carregado quando você o anexa
    - `#Codebase` pode trazer milhares de tokens desnecessários
 
-### Parte A: estratégia de definição de escopo das instruções
+### Parte 1: estratégia de definição de escopo das instruções
 
 **Processo de auditoria:**
 
@@ -58,7 +58,15 @@ Ajude os alunos a categorizar suas instruções inchadas:
 - Peça ao Copilot uma proposta, revise regras movidas, duplicações e conflitos antes de aceitar os diffs
 - Compare relevância, manutenção e completude junto do uso real; instruções menores podem perder contexto necessário
 
-### Parte B: precisão dos anexos
+### Parte 2: implementação da rota de referência
+
+Os participantes podem usar o GitHub Copilot para editar os arquivos, inclusive no modo agente. Oriente-os a invocar a skill criada na Parte 1 e a completar a rota existente de eventos gratuitos, sem modificar as rotas de restaurantes e bairros.
+
+Exija revisão humana do diff: filtros de preço e data, ordenação, formato `{ count, events }` e respeito ao escopo das alterações. Essa implementação ocorre depois da medição antes/depois das instruções e antes da comparação de anexos.
+
+### Parte 3: precisão dos anexos
+
+Mantenha esta comparação separada da Parte 1: código, instruções e modelo iguais, conversas novas e variação apenas dos anexos. Registre tokens de entrada e saída e a fonte do uso real quando disponíveis, distinguindo-os da ocupação da janela de contexto.
 
 **Antipadrão comum:**
 
@@ -82,8 +90,8 @@ Anexos focados podem reduzir ruído; confirme que não faltam dependências impo
 **Exercício de demonstração:**
 
 Peça aos alunos que concluam a mesma refatoração duas vezes:
-1. Com `#Codebase` (registre a contagem de tokens do painel Output)
-2. Com arquivos fixados (registre a contagem de tokens)
+1. Com `#Codebase` (registre o uso de tokens disponível e sua fonte)
+2. Com arquivos fixados (registre as mesmas métricas disponíveis)
 
 Esse exemplo de refatoração é suplementar. No desafio NYC, preserve a consulta e o endpoint do aluno. Registre uso real e dados ausentes, sem resultados típicos presumidos.
 

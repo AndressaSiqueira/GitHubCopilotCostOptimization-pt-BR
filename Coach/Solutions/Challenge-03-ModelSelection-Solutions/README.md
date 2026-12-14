@@ -8,12 +8,12 @@ eles usam o seletor de modelos do Copilot Chat no VS Code e o painel Output (Sa�
 | Arquivo | Finalidade |
 |---|---|
 | `harness.py` | Ferramenta de medição: executa N tentativas por (modelo, tarefa), conta acertos/erros e calcula a média de tokens, com espera em caso de limite de requisições |
-| `resultados-historicos.md` | Medições históricas do original em inglês; não são gabarito de pickleball/Fusion |
+| `resultados-historicos.md` | Medições históricas do original em inglês; não são gabarito da tarefa aberta nem da demonstração Fusion |
 | `pendencias-de-autoria.md` | Pendências de autoria e melhorias adiadas do material original |
 
 ## Executando a ferramenta de medição
 
-O roteiro atual do aluno usa versões, pickleball e execução Fusion. Este harness preserva apenas a demonstração histórica `sort`/`carwash`; não mede uso ou faturamento do Copilot. Confirme disponibilidade atual de API/modelos antes de executá-lo.
+O roteiro atual do aluno compara versões e um plano simples de lista de tarefas em dois modelos. Fusion é demonstrado pelo coach. Este harness preserva apenas a demonstração histórica `sort`/`carwash`; não mede uso ou faturamento do Copilot. Confirme disponibilidade atual de API/modelos antes de executá-lo.
 
 A ferramenta chama a **API de inferência do GitHub Models** e autentica usando seu
 `gh auth token`.

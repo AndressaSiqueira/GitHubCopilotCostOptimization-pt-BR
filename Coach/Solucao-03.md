@@ -4,24 +4,31 @@
 
 ## Notas e orientações
 
-Este desafio ensina uma ideia duradoura: **custo total = soma dos custos das chamadas e tentativas, por categoria de tokens**, portanto
-*um custo menor por requisição não significa um custo menor por resultado.* Os alunos comprovam isso executando o mesmo
-prompt em um **modelo base** e em um **modelo premium** para uma tarefa **fácil** e uma tarefa **difícil**,
-medindo resultado e uso disponível. Não exija vencedores opostos nem classifique capacidade apenas pelo preço.
+O objetivo é escolher um modelo pela **qualidade da resposta e pelo custo observado**, não pelo preço ou pela fama. O aluno executa uma tarefa específica e uma aberta no modelo **low**, anota e depois repete as duas no **high**. São somente quatro execuções; elas não provam que um modelo sempre será melhor.
 
 ### Roteiro atual do Full Workshop
 
-As Partes 1–3 do aluno usam **ordenação de versões**, **plano de pickleball** e **comparação/execução Fusion**. Preserve também a Parte 4 (tarefas próprias) e a prática opcional de restrições de saída. Os recursos de prompts e medição seguem esse roteiro; o lava-rápido abaixo permanece como demonstração histórica suplementar.
+Na Parte 1, o aluno executa **ordenação de versões** e **plano simples de uma lista de tarefas** no low, registrando cada resultado. Na Parte 2, repete os mesmos prompts no high em conversas novas e anota. Low e high são rótulos de menor/maior tarifa do par escolhido, não garantias de capacidade.
 
-- Escolha modelos de menor/maior tarifa real disponível, com mesmo prompt, contexto inicial, critérios, ferramentas, ambiente e conversas novas
-- Preserve a primeira tentativa; repetições adicionais devem ser pareadas e registradas, não escolhidas para produzir um vencedor
-- Execute os dois prompts com Fusion e registre nível, modelos expostos, uso real e qualidade. Confirme acesso antes do evento; se indisponível, mantenha uma demonstração ao vivo autorizada e registre a limitação
+Não há tarefas próprias nem exercícios adicionais de restrição de saída. As restrições já estão nos prompts: lista sem explicações na tarefa específica; 3 funcionalidades, 2 cuidados e ausência de código na aberta. Explique seu objetivo, sem pedir uma comparação com e sem restrições. Fusion fica em uma demonstração do coach; não é uma atividade nem um critério de sucesso do aluno. O lava-rápido abaixo é apenas referência histórica do instrutor.
+
+- Escolha dois modelos de tarifas diferentes, mantendo prompt, contexto inicial, critérios, ferramentas e ambiente equivalentes, em conversas novas
+- Preserve a primeira tentativa, inclusive erros, sem rodadas de correção
 - Use a [regra de medição do Desafio 00](../Student/Desafio-00.md#regra-de-medição-para-todo-o-workshop). Não converta comprimento da resposta em tokens nem dados da API GitHub Models em custo do Copilot
-- Compare custo por execução com custo acumulado até um resultado aceito, registrando retrabalho humano separadamente. Não invente custo de correções não realizadas
+- Compare qualidade e custo disponível. Anote os ajustes necessários, mas não invente custo de correções não realizadas
 
 Consulte [Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) e [tarifas atuais](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing); ofertas podem mudar.
 
-> **Terminologia histórica:** base/premium e multiplicadores abaixo refletem o material original. No roteiro atual, são apenas rótulos didáticos de menor/maior tarifa; confirme modelos disponíveis e regime de cobrança.
+### Demonstração complementar do coach — Copilot Fusion
+
+Depois da comparação manual dos alunos, demonstre Fusion em seu próprio ambiente autorizado. Os participantes apenas acompanham; não precisam executá-lo nem preencher medições adicionais.
+
+1. Confirme o acesso antes do evento. Se indisponível, informe a limitação, sem simular uma execução.
+2. Escolha um dos dois prompts do exercício e execute-o em uma conversa nova com Fusion, mantendo contexto, ferramentas e critérios equivalentes à execução manual. Registre o nível disponível escolhido.
+3. Compare a qualidade e o uso/custo disponível com a execução manual da mesma tarefa. Mostre os modelos usados quando a interface os expuser.
+4. Explique que Fusion é um roteador/orquestrador, não um modelo fixo. Não deduza chamadas internas, tokens ou custo pela resposta final e não use os dados históricos do GitHub Models como medição de Fusion.
+
+> **Terminologia histórica:** base/premium e multiplicadores abaixo refletem o material original. O roteiro atual usa low/high como rótulos didáticos de menor/maior tarifa do par escolhido; confirme modelos disponíveis e regime de cobrança.
 
 ### Demonstração histórica: lava-rápido
 
@@ -35,7 +42,7 @@ Consulte [Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fus
 
 Medido pela API de inferência do GitHub Models, em uma única tentativa, **n=4 por célula** (consulte
 [`Solutions/Challenge-03-ModelSelection-Solutions/`](./Solutions/Challenge-03-ModelSelection-Solutions/)). Os números exatos variam conforme o modelo/versão; o
-resultado vale apenas para essa amostra histórica, não garante comportamento atual ou em português. Os dados não medem pickleball, Fusion ou faturamento do Copilot.
+resultado vale apenas para essa amostra histórica, não garante comportamento atual ou em português. Os dados não medem o plano de lista de tarefas, Fusion ou faturamento do Copilot.
 
 | Modelo | Fácil: taxa de acerto | Fácil: média de tokens | Difícil: taxa de acerto | Difícil: média de tokens |
 |---|---|---|---|---|
@@ -47,42 +54,19 @@ Conclusões a destacar:
 - Tarefa difícil: o modelo base errou **todas** as vezes (recomenda ir a pé, deixando o carro em
   casa) nessa amostra. O modelo premium foi a única opção correta **nesses dados**; não conclua impossibilidade universal de correção ou equivalência com custo atual.
 
-### Por que estas tarefas específicas
+### As duas tarefas do roteiro atual
 
-- **Ordenação de versões (fácil):** real, prática, e ambos os níveis acertam — portanto o único
-  diferencial é o custo em tokens. Demonstração clara de que "o modelo base vence".
-- **O lava-rápido (difícil):** uma armadilha de raciocínio pragmático. A isca dos "40 metros" faz os modelos base
-  se fixarem na distância ("vá a pé, é mais ecológico") e ignorarem que *o carro precisa estar presente para ser
-  lavado.* A resposta certa (**vá de carro**) é verificável. Essa amostra não prova relação monotônica entre preço e capacidade.
-- **Rejeitadas — tarefas de contagem de letras / "pegadinhas"** (por exemplo, "conte os 'l'"): elas são
-  **artefatos da tokenização, não testes de raciocínio.** Nós as medimos, e os resultados **não** acompanham
-  o preço — um modelo base pode acertar enquanto um premium erra (observamos Claude Haiku acertar
-  e Claude Opus errar na mesma contagem de letras). Isso ensinaria o *oposto* da
-  lição. Não substitua as tarefas atuais por contagens de letras, comparações de decimais ou armadilhas do tipo "strawberry".
-- **Rejeitada — "armadilha do algoritmo guloso" no problema do troco:** modelos pequenos modernos acertam; ela já não diferencia os modelos.
+- **Específica — versões:** confira o gabarito e o formato de lista sem explicações antes de comparar custo. Qualquer modelo pode acertar ou errar.
+- **Aberta — lista de tarefas:** avalie as 3 funcionalidades, a ordem de implementação justificada, os 2 cuidados e a clareza, sem exigir uma resposta única.
 
-### A regra de primeira tentativa e a reflexão sobre novas tentativas
-
-Diga explicitamente aos alunos: quando o modelo base falhar na Parte 2, **não o oriente nem repita a tentativa** para a
-medição. Depois, peça que raciocinem sobre novas tentativas:
-- *Quantas tentativas do modelo base custariam mais do que uma chamada premium?* Calcule apenas com custos medidos comparáveis; sem eles, responda qualitativamente.
-- *Novas tentativas chegariam à resposta certa de forma confiável?* A amostra não permite garantir. Repetições reais, separadas da rodada inicial e iguais por modelo, podem investigar essa hipótese.
-
-### Parte 4 — classifique suas próprias tarefas
-
-É aqui que a habilidade se torna transferível. Os alunos escrevem duas tarefas reais do seu trabalho,
-preveem o nível, executam ambos os modelos e verificam. Incentive-os a explicar *por que* uma tarefa pertence ao nível base ou
-premium (bem definida/baixa ambiguidade versus raciocínio em várias etapas/julgamento) — essa regra
-prática de previsão é a verdadeira entrega.
+Se qualquer modelo não atender aos critérios, preserve a resposta e anote os ajustes necessários. Não peça novas tentativas nem acrescente tarefas para obter um vencedor.
 
 ## Como os alunos executam
 
-Sem base de código. Os alunos usam o **seletor de modelos do Copilot Chat no VS Code** para alternar entre um
-modelo de nível base e um premium, colam os dois prompts de
+Sem base de código. Os alunos usam o **seletor de modelos do Copilot Chat no VS Code** para executar os dois prompts primeiro no low e depois no high, conforme
 [`Student/Resources/Challenge-03-ModelSelection/prompts-do-exercicio.md`](../Student/Resources/Challenge-03-ModelSelection/prompts-do-exercicio.md) e consultam as métricas disponíveis. Eles preenchem [`modelo-de-medicao.md`](../Student/Resources/Challenge-03-ModelSelection/modelo-de-medicao.md).
 
-> Organizações disponibilizam modelos diferentes. Oriente os alunos a escolher *qualquer* par de nível base e premium
-> oferecido pelo seletor. Se houver apenas um modelo, registre a limitação e use uma demonstração ao vivo autorizada; não trate o gabarito histórico como execução atual.
+> Organizações disponibilizam modelos diferentes. Oriente os alunos a escolher dois modelos de tarifas diferentes oferecidos pelo seletor. Se houver apenas um modelo, registre a limitação e use uma demonstração ao vivo autorizada; não trate o gabarito histórico como execução atual.
 
 > **Ressalva sobre a visibilidade dos tokens:** dependendo da versão/organização do Copilot, o painel Output pode não mostrar uma
 > contagem clara de tokens por requisição. Nesse caso, registre indisponibilidade e compare qualidade. O harness informa uso **da API GitHub Models**, uma demonstração separada que não mede a sessão do aluno nem Fusion. Consulte [`pendencias-de-autoria.md`](./Solutions/Challenge-03-ModelSelection-Solutions/pendencias-de-autoria.md).
@@ -90,34 +74,31 @@ modelo de nível base e um premium, colam os dois prompts de
 ## Tempo esperado
 
 ~45 minutos:
-- 10 minutos: Parte 1 (fácil) em ambos os modelos
-- 10 minutos: Parte 2 (pickleball) em ambos os modelos + avaliação de qualidade
-- 10 minutos: Parte 3, Fusion + comparação/discussão
-- 10 minutos: Parte 4, classificação das próprias tarefas
-- 5 minutos: execução opcional com restrição de saída
+- 10 minutos: Parte 1, duas tarefas no low e registro de cada resultado
+- 10 minutos: Parte 2, mesmas tarefas no high e registro de cada resultado
+- 10 minutos: comparação de qualidade e custo disponível
+- 5 minutos: explicação das restrições de saída já presentes nos prompts
+- 10 minutos: demonstração de Fusion pelo coach
 
 ## Validação dos critérios de sucesso
 
-Os alunos devem registrar as execuções manuais e Fusion com fontes reais ou indisponibilidade explícita, avaliar a mesma rubrica e explicar custo por resultado útil. Preserve tarefas próprias e restrição de saída. Não exija vitória de um nível, economia nem uma falha específica.
+Os alunos devem registrar as quatro execuções na ordem low/específica, low/aberta, high/específica e high/aberta, com fontes reais ou indisponibilidade explícita. Devem justificar qual modelo escolheriam para cada tarefa e identificar as restrições de saída dos prompts. Fusion é uma demonstração do coach, não uma entrega do aluno. Não exija vitória de um modelo, economia nem uma falha específica.
 
 ## Obstáculos comuns
 
-- **O aluno repete o modelo base até ele acertar.** Interrompa-o — isso contraria a lição.
-  Redirecione para o raciocínio sobre o custo de novas tentativas.
+- **O aluno repete um modelo até ele acertar.** Preserve a primeira resposta e registre os ajustes necessários, sem novas execuções.
 - **O resultado difere da amostra histórica.** Registre-o; não troque de modelo nem repita seletivamente até obter a falha desejada.
-- **A organização disponibiliza apenas um nível de modelos.** Recorra ao gabarito ou use o harness do instrutor.
+- **A organização disponibiliza apenas um modelo.** Registre a limitação e use uma demonstração ao vivo autorizada; o harness histórico não substitui a comparação atual.
 - **As contagens não estão visíveis.** Registre indisponibilidade; texto não substitui dados. O harness é uma demonstração da API, não a medição do Copilot.
 - **As contagens de tokens do modelo premium variam muito.** Modelos de raciocínio têm uso variável de tokens ocultos;
   enfatize a proporção/o padrão em vez dos números absolutos.
 
 ## Dicas para compartilhar
 
-- "Base" versus "premium" diz respeito ao custo *total*, não ao preço por requisição. Uma resposta errada que você precisa
-  refazer é o resultado mais custoso.
-- Adeque o modelo à tarefa: base para trabalho bem definido/de baixa ambiguidade, premium para qualquer coisa
-  que exija raciocínio ou julgamento real.
-- Restrições de saída reduzem o custo em qualquer modelo — mas não fazem um modelo errado acertar.
-- Na demonstração suplementar, a distância até o lava-rápido é uma isca; não substitua o planejamento de pickleball.
+- Low/high são rótulos de tarifa. Avalie a adequação da resposta antes de comparar custo; menos tokens não significa necessariamente menor custo.
+- Um modelo de maior tarifa pode ou não agregar valor à tarefa aberta. Peça evidências da resposta, sem presumir um vencedor.
+- Restrições de saída podem reduzir texto desnecessário, mas não garantem correção nem economia. Este exercício não mede seu efeito isolado.
+- Na demonstração suplementar, a distância até o lava-rápido é uma isca; não substitua o plano simples de lista de tarefas.
 
 ## Dados de referência e reprodução
 

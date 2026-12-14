@@ -2,7 +2,7 @@
 
 Notas históricas para instrutores/autores, preservadas do material original.
 
-**Estado desta revisão Full Workshop:** os alunos usam versões/pickleball, comparação Fusion e fontes reais de medição. As listas abaixo documentam decisões antigas, não pendências que autorizam substituir o roteiro atual. Ainda exigem validação no ambiente dos parceiros: telemetria por sessão, acesso a Fusion/modelos e disponibilidade do harness GitHub Models. Os valores históricos não medem uso atual do Copilot.
+**Estado desta revisão Full Workshop:** os alunos comparam versões e um plano simples de lista de tarefas em dois modelos, com fontes reais de medição. Fusion é uma demonstração complementar do coach. As listas abaixo documentam decisões antigas, não pendências que autorizam substituir o roteiro atual. Ainda exigem validação no ambiente dos parceiros: telemetria por sessão, acesso aos modelos dos alunos, Fusion no ambiente do coach e disponibilidade do harness GitHub Models. Os valores históricos não medem uso atual do Copilot.
 
 ## Concluído (nesta revisão)
 - [x] **Substituímos a tarefa difícil** de contagem de letras → **lava-rápido** ("caminhar

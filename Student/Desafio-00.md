@@ -4,60 +4,63 @@
 
 ## Introdução
 
-Obrigado por participar do What The Hack de Otimização de Custos do GitHub Copilot. Antes de começar a otimizar, você precisa configurar seu ambiente para medir com precisão os custos de uso do GitHub Copilot. Este desafio estabelece sua linha de base — a medição do "antes" com a qual todos os desafios seguintes serão comparados.
+Antes de começar, prepare o ambiente e confira quais dados de uso do GitHub Copilot você consegue consultar. Neste desafio, você fará a primeira medição: o registro do "antes", também chamado de **linha de base**, que servirá de referência ao longo do workshop.
 
-Entender para onde vão os créditos é essencial para a otimização. Neste desafio, você verificará o regime de cobrança da sua conta, aprenderá a consultar as métricas disponíveis no VS Code e concluirá uma tarefa de programação de referência para registrar seu gasto inicial. Não confunda créditos de IA com solicitações premium de planos legados.
+Você vai conferir como sua conta é cobrada, localizar as métricas disponíveis no VS Code e realizar uma tarefa de programação para registrar o uso inicial. Créditos de IA e solicitações premium de planos antigos são unidades diferentes; não compare uma com a outra.
 
 ## Descrição
 
-Seu instrutor fornecerá um arquivo Resources.zip que contém uma base de código inicial para este hack. A base de código está intencionalmente configurada com configurações pouco otimizadas do GitHub Copilot — você as otimizará nos próximos desafios.
+Os projetos iniciais estão na [pasta de recursos do estudante](./Resources/). Eles trazem, de propósito, configurações pouco otimizadas do Copilot para você ajustar nos próximos desafios. Use esses arquivos tanto no Codespaces quanto no editor local, sem começar pelas soluções da pasta `Coach`.
 
-Conclua as seguintes etapas de configuração:
+Prepare o ambiente:
 
-1. Extraia o arquivo Resources.zip para sua estação de trabalho local
-2. Abra o Visual Studio Code e instale/atualize a extensão GitHub Copilot para a versão mais recente
-3. Verifique se sua assinatura do GitHub Copilot tem a cobrança baseada em uso (UBB) habilitada, consultando suas configurações de cobrança
-4. Verifique a visibilidade do uso de tokens no VS Code:
+1. Obtenha os recursos iniciais conforme seu ambiente:
+   - **IDE local:** clone o [repositório do workshop](https://github.com/AndressaSiqueira/GitHubCopilotCostOptimization-pt-BR) ou use **Code > Download ZIP** e extraia o conteúdo. Os projetos estão em `Student/Resources`
+   - **Codespaces:** use os recursos da cópia do repositório disponível no ambiente; não é necessário baixá-los novamente
+   - **Pacote do instrutor:** se o instrutor fornecer `Resources.zip`, extraia-o e confira se as subpastas `.github` dos projetos foram incluídas
+2. Abra o Visual Studio Code e instale ou atualize a extensão GitHub Copilot para a versão mais recente
+3. Consulte as configurações de cobrança da sua conta e confira se a assinatura usa cobrança baseada em uso (UBB)
+4. Confira quais dados de uso aparecem no VS Code:
    - Abra o painel Saída (Exibir > Saída; View > Output na interface em inglês)
    - Selecione "GitHub Copilot Chat" na lista suspensa
-   - Verifique quais métricas sua versão realmente expõe; o painel Saída não garante contagens de tokens ou créditos por interação
-   - Nas versões compatíveis, habilite os Agent Debug Logs antes da execução e use `Developer: Open Agent Debug Logs`, visualização **Summary**, para consultar tokens e chamadas. A documentação abaixo distingue a configuração para Copilot e para o harness Local
-5. Confirme que você consegue acessar o painel de uso do GitHub Copilot para visualizar o gasto acumulado de créditos
-6. Abra a base de código inicial no VS Code e familiarize-se com sua estrutura
-7. Execute a tarefa de programação de referência definida pelo instrutor, com os mesmos critérios para todas as equipes. Registre início, término, modelo, intervenções, resultado e uso disponível, sem otimizar ainda
+   - Anote quais métricas aparecem. O painel Saída pode não mostrar tokens ou créditos por interação
+   - Se sua versão permitir, habilite os Agent Debug Logs antes de executar a tarefa. Abra `Developer: Open Agent Debug Logs` e consulte **Summary** para ver tokens e chamadas. A documentação nos recursos de aprendizagem explica as configurações para cada tipo de sessão, como Copilot e Local
+5. Acesse o painel de uso do GitHub Copilot e confira o consumo acumulado de créditos
+6. Abra os [recursos iniciais](./Resources/) no VS Code. Cada desafio informa qual pasta de projeto você deve abrir como pasta principal do editor (raiz do workspace), tanto localmente quanto no Codespaces
+7. Faça a tarefa de programação definida pelo instrutor, seguindo os mesmos critérios das outras equipes. Anote início, término, modelo, respostas ou correções que você precisou fazer, resultado e uso disponível. Não tente otimizar ainda
 
 ### Inicialização do ambiente e Codespaces
 
-- Você pode seguir o fluxo local acima ou usar o GitHub Codespaces autorizado pelo instrutor. Na primeira abertura, a criação do contêiner e a instalação das extensões podem levar **vários minutos**. Inicie o Codespaces **antes do workshop** e aguarde o término da configuração
-- Dentro do Codespaces, o editor já está aberto: executar `code .` é **desnecessário**. Use o Explorer ou **Arquivo > Abrir Pasta** para abrir a pasta do exercício
-- Ao iniciar uma sessão do Copilot, a criação de um worktree pode falhar por falta de permissão de escrita. Se aparecer essa mensagem, escolha **"Continue in current workspace"** para continuar na pasta atual sem criar outro worktree. Confira a pasta aberta e preserve suas alterações; não altere permissões indiscriminadamente
-- Se a opção não aparecer ou o erro persistir, registre a mensagem e peça ajuda ao instrutor. Esse contorno não resolve falhas de autenticação, quota ou criação do contêiner
-- **Validação manual antes do evento:** confirme a inicialização no ambiente dos parceiros. A configuração existente está em `Resources/.devcontainer/devcontainer.json`; um Codespaces criado na raiz do repositório não deve ser presumido como configurado por esse arquivo aninhado
+- Você pode trabalhar localmente ou usar o Codespaces autorizado pelo instrutor. A criação do contêiner e a instalação das extensões podem levar **vários minutos** na primeira abertura. Faça isso **antes do workshop** e aguarde a configuração terminar
+- No Codespaces, o editor já está aberto: não é necessário executar `code .`. Use o Explorer (lista de arquivos) ou **Arquivo > Abrir Pasta** para abrir o exercício
+- Ao iniciar uma sessão, o Copilot pode tentar criar um *worktree*, uma cópia de trabalho separada. Se aparecer um erro de permissão de escrita, escolha **"Continue in current workspace"** para continuar na pasta atual. Confira a pasta aberta e preserve suas alterações; não mude permissões sem orientação
+- Se a opção não aparecer ou o erro continuar, anote a mensagem e peça ajuda ao instrutor. Essa alternativa não resolve problemas de login, limite de uso ou criação do contêiner
+- **Conferência antes do evento:** o instrutor deve testar a abertura do ambiente. A configuração está em [Resources/.devcontainer/devcontainer.json](./Resources/.devcontainer/devcontainer.json), dentro de uma subpasta. Não presuma que criar um Codespaces na raiz do repositório use essa configuração
 
 ### Regra de medição para todo o workshop
 
-Registre modelo, versão do cliente, data/hora, sessão e fonte de cada medida. Use dados das **execuções reais**, logs que exponham uso ou relatórios oficiais da conta. Não use o Copilot para adivinhar tokens ou custos.
+Em cada medição, anote modelo, versão do editor/extensão, data e hora, sessão e onde encontrou os dados. Use informações das **execuções reais**, dos logs ou dos relatórios oficiais da conta. Não peça ao Copilot para adivinhar tokens ou custos.
 
-- Separe tokens de entrada, saída e cache quando a fonte os distinguir; ocupação da janela de contexto **não é** total de tokens faturados
-- Para estimar custo, use apenas categorias de uso medidas e tarifas oficiais vigentes, com unidade, fonte e data. Registre estimativa separadamente do consumo faturado e inclua todas as chamadas e correções da execução
-- Se faltarem dados, escreva **"não disponível"** ou **"não mensurável"**, nunca zero. Texto mais longo não permite inferir tokens, custo nem raciocínio oculto
-- Relatórios agregados podem ter atraso ou incluir outras sessões. Isole o intervalo e o usuário quando possível; sem atribuição confiável, não apresente o delta como custo exato do exercício
-- Se a conta estiver no regime legado, registre a unidade realmente disponível sem convertê-la em tokens ou créditos por suposição. A discussão qualitativa continua válida, mas a comparação financeira fica limitada
+- Separe tokens de entrada, saída e cache quando esses dados aparecerem. O espaço ocupado na janela de contexto **não é** o total de tokens cobrados
+- Para estimar custo, use apenas o uso medido e as tarifas oficiais atuais. Informe unidade, fonte e data. Identifique a estimativa separadamente do valor cobrado e inclua todas as chamadas e correções
+- Se faltarem dados, escreva **"não disponível"** ou **"não mensurável"**, nunca zero. O tamanho da resposta não revela a quantidade de tokens, o custo ou o processamento interno do modelo
+- Relatórios da conta podem demorar a atualizar ou reunir várias sessões. Filtre o período e o usuário quando possível. Se não conseguir separar o exercício, não apresente a diferença do relatório como seu custo exato
+- Se sua conta usar o modelo de cobrança antigo, registre a unidade disponível, sem convertê-la por suposição. Ainda é possível comparar a qualidade, mas talvez não o custo
 
 ## Critérios de sucesso
 
-Para concluir este desafio com sucesso, você deve ser capaz de:
+Ao terminar, confira se você consegue:
 
-- Identificar o regime de cobrança da sua assinatura do GitHub Copilot
-- Mostrar uma fonte real de métricas ou documentar explicitamente a indisponibilidade do detalhamento de tokens
-- Mostrar que você consegue acessar o painel de uso do GitHub Copilot e visualizar seu consumo atual de créditos
-- Verificar que a base de código inicial de Resources.zip está aberta no VS Code
-- Demonstrar que você concluiu a tarefa de programação de referência e registrou o gasto de créditos
-- Mostrar suas medições documentadas de linha de base, incluindo o uso disponível, sua fonte e a abordagem utilizada
+- Identificar como sua assinatura do GitHub Copilot é cobrada
+- Mostrar de onde vêm as métricas ou registrar que o detalhamento de tokens não está disponível
+- Acessar o painel de uso do GitHub Copilot e consultar o consumo atual de créditos
+- Verificar que os [recursos iniciais](./Resources/) estão disponíveis e que a pasta do exercício está aberta no VS Code, localmente ou no Codespaces
+- Concluir a tarefa de programação e registrar os créditos consumidos, quando disponíveis
+- Apresentar sua primeira medição, explicando o que conseguiu medir, onde encontrou os dados e como fez o registro
 
 ## Recursos de aprendizagem
 
-Os links externos abaixo solicitam abertura em nova janela/aba quando o renderizador permitir. O GitHub pode ignorar `target`; nesse caso, use Ctrl/Cmd+clique ou o menu do navegador.
+Para abrir os links em outra aba, use Ctrl/Cmd+clique ou o menu do navegador se eles não abrirem assim automaticamente.
 
 - <a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing" target="_blank" rel="noopener noreferrer">Cobrança baseada em uso para organizações e empresas</a>
 - <a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing" target="_blank" rel="noopener noreferrer">Modelos e preços do GitHub Copilot</a>
