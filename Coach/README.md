@@ -4,26 +4,26 @@
 
 Boas-vindas ao guia do instrutor do What The Hack sobre otimização de custos do GitHub Copilot. Aqui você encontrará links para orientações específicas para instrutores em cada desafio.
 
-Este hack ensina as equipes a maximizar a qualidade do código enquanto minimizam o gasto de créditos do GitHub Copilot na cobrança baseada em uso (UBB). O foco são técnicas práticas de engenharia: engenharia de contexto, seleção de modelos, higiene de sessões e desenvolvimento orientado por especificações.
+Este hack ensina as equipes a avaliar a qualidade do código e o uso medido do GitHub Copilot em contextos de cobrança baseada em uso (UBB). O foco são técnicas práticas de engenharia: engenharia de contexto, seleção de modelos, higiene de sessões e desenvolvimento orientado por especificações. Não prometa redução de custos sem medições comparáveis.
 
 **OBSERVAÇÃO:** Se você participa do hackathon, este é o guia de respostas. Não prejudique seu aprendizado consultando estas respostas durante o hack! Vá aprender algo. :)
 
 ## Guias do instrutor
 
 - Desafio 00: **[Pré-requisitos e linha de base](./Solucao-00.md)**
-   - Configure o ambiente do hack e estabeleça medições do gasto de créditos da linha de base
+   - Configure o ambiente e estabeleça a linha de base usando as fontes de uso disponíveis
 - Desafio 01: **[Desenvolvimento orientado por especificações](./Solucao-01.md)**
-   - Aproveite controles determinísticos como controles de tokens
+   - Compare prompt direto e especificação, contabilizando preparação, qualidade e retrabalho
 - Desafio 02: **[Engenharia de contexto](./Solucao-02.md)**
-   - Otimize a arquitetura de instruções e a precisão dos anexos
+   - Organize instruções com revisão humana e avalie a precisão dos anexos
 - Desafio 03: **[Seleção de modelos e restrições de saída](./Solucao-03.md)**
-   - Compare modelos e aplique restrições de saída para reduzir custos
+   - Compare seleção manual e Fusion, distinguindo custo por execução e por resultado útil
 - Desafio 04: **[Configuração da sessão (ferramentas + cache)](./Solucao-04.md)**
-   - Gerencie a proliferação de ferramentas MCP e entenda a invalidação do cache
+   - Compare ferramentas MCP e investigue evidências de reutilização de cache
 - Desafio 05: **[Gerenciamento da janela de contexto](./Solucao-05.md)**
-   - Use /compact proativamente para manter a qualidade e controlar custos
+   - Compare estratégias de contexto partindo de arquivos originais idênticos
 - Desafio 06: **[Competição de Token Golf](./Solucao-06.md)**
-   - Desafio competitivo de programação que busca o menor gasto de créditos
+   - Compare uso medido, funcionalidade e qualidade da interface do painel meteorológico
 
 ## Pré-requisitos do instrutor
 
@@ -52,11 +52,11 @@ Sempre encaminhe os alunos ao [site do What The Hack](https://aka.ms/wth) para a
 
 ### Pré-requisitos adicionais do instrutor
 
-**O instrutor deve concluir o Desafio 06 (Token Golf) antes do hack:**
+**O instrutor deve preparar o Desafio 06 (Token Golf) antes do hack:**
 
-- Conclua você mesmo a tarefa de programação do Token Golf para estabelecer a pontuação "par"
-- Documente seu gasto de créditos e as técnicas utilizadas
-- Esse "par" se torna a referência que as equipes tentarão superar
+- Conclua você mesmo a tarefa do painel meteorológico usando os critérios funcionais e de UI dos alunos
+- Registre uso real, fonte, modelo, unidade e condições; anuncie um "par" financeiro somente se a medição for verificável
+- Se o uso não puder ser atribuído ou medido, informe que não há pontuação par financeira; não substitua por valores típicos
 
 **Prepare as ferramentas de medição:**
 
@@ -85,6 +85,8 @@ Este hack não exige recursos do Azure. Todo o trabalho é feito localmente com 
 Este hack pode ser realizado como um evento de meio dia ou de um dia inteiro:
 
 ### Formato de meio dia (4 horas)
+
+Esta é uma seleção parcial de desafios, não o Full Workshop: não inclui o Desafio 05.
 - Desafio 00: Pré-requisitos e linha de base (30 minutos)
 - Desafio 01: Desenvolvimento orientado por especificações (45 minutos)
 - Desafio 02: Engenharia de contexto (45 minutos)
@@ -113,33 +115,4 @@ Este hack pode ser realizado como um evento de meio dia ou de um dia inteiro:
 - `./Student`
   - Guia de desafios do aluno
 - `./Student/Resources`
-  - Trechos de código inicial e recursos de seleção de modelos (devem ser empacotados pelo instrutor). A tarefa de linha de base é definida pelo instrutor; os requisitos do Token Golf estão no Desafio 06
-
-- Recursos do Azure que serão consumidos por um aluno ao implementar os desafios do hack
-- Permissões do Azure necessárias para que um aluno conclua os desafios do hack.
-
-## Agenda sugerida para o hack (opcional)
-
-_Esta seção é opcional. Você pode fornecer uma estimativa de quanto tempo cada desafio deve levar para um grupo médio de alunos concluir e/ou uma proposta de quantos desafios um instrutor deve incluir em cada sessão de um evento de hack com várias sessões. Por exemplo:_
-
-- Exemplo de dia 1
-  - Desafio 1 (1 hora)
-  - Desafio 2 (30 minutos)
-  - Desafio 3 (2 horas)
-- Exemplo de dia 2
-  - Desafio 4 (45 minutos)
-  - Desafio 5 (1 hora)
-  - Desafio 6 (45 minutos)
-
-## Conteúdo do repositório
-
-_Os arquivos e pastas padrão estão listados abaixo. Você pode ampliar esta lista se quiser especificar o conteúdo de subpastas adicionais que criar._
-
-- `./Coach`
-  - Guia do instrutor e arquivos relacionados
-- `./Coach/Solutions`
-  - Arquivos de solução com exemplos completos de respostas a um desafio
-- `./Student`
-  - Guia de desafios do aluno
-- `./Student/Resources`
-  - Arquivos de recursos, código de exemplo, scripts etc. destinados aos alunos. (Devem ser empacotados pelo instrutor e fornecidos aos alunos no início do evento)
+  - Trechos de código inicial e recursos de seleção de modelos, para empacotar. O instrutor define a tarefa da linha de base; os requisitos do Token Golf estão no Desafio 06.
