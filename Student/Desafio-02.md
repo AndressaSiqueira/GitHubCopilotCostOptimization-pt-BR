@@ -19,7 +19,7 @@ Neste desafio, você vai **medir, reorganizar e medir novamente** o contexto for
 
 ## Preparação
 
-Abra **`Student/Resources/Challenge-02-NYCApp` como raiz do workspace** no VS Code.
+Abra **`Student/Resources/Challenge-02-NYCApp`
 
 - **Codespaces:** use **Arquivo > Abrir Pasta** e selecione essa pasta dentro da cópia do repositório. Se já estiver em `Resources`, abra `Challenge-02-NYCApp`.
 - **Local:** clone ou baixe o repositório (veja o Desafio 00) e abra a mesma pasta.
