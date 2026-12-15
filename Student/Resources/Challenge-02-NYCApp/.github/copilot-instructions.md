@@ -35,7 +35,8 @@
 - Sempre inclua códigos de status HTTP
 - Valide todos os parâmetros de consulta e corpos de solicitação
 - Use middleware para validação e tratamento de erros
-- Retorne as respostas no formato:
+- Respeite o contrato de resposta definido para cada endpoint.
+- Quando não houver um contrato específico, utilize o formato:
   {
     "count": number,
     "data": []
