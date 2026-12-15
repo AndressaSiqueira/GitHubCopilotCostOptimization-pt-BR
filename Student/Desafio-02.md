@@ -138,7 +138,7 @@ Anote o tempo e os créditos (se disponíveis) gastos para **analisar, reorganiz
 2. Envie **exatamente o mesmo prompt da Parte 1**, sem anexos manuais.
 3. Confira se as instruções específicas foram aplicadas quando relevantes.
 4. Registre o consumo e avalie a resposta com os mesmos critérios.
-   ### Registre o resultado — Depois da otimização
+### Registre o resultado — Depois da otimização
 
 Preencha a tabela assim que terminar a segunda consulta.
 
@@ -159,17 +159,6 @@ Agora utilize os resultados registrados nas Partes 1 e 3.
 | Tempo total | | |
 | AI Credits consumidos | | |
 | Requisitos atendidos (de 5) | | |
-
-
-### Comparação
-
-| Métrica | Antes | Depois |
-|---|---|---|
-| Modelo utilizado | | |
-| Tempo da consulta (início ao fim) | | |
-| Créditos consumidos (se disponíveis) | | |
-| Requisitos atendidos (de 5) | | |
-
 
 ### Reflexão
 
