@@ -59,9 +59,19 @@ Não modifique nenhum arquivo.
 ```
 
 4. Registre o consumo informado e confira se a resposta cobriu os quatro requisitos.
+### Registre o resultado — Antes da otimização
 
-**Ponto de atenção:** o arquivo original pede `{ count, data }` para APIs, mas esta rota precisa de `{ count, events }`. Veja se o Copilot identifica a diferença.
+Antes de continuar, preencha a tabela com os dados desta execução.
 
+| Métrica | Resultado |
+|---|---|
+| Modelo utilizado | |
+| Tempo total (início ao fim) | |
+| AI Credits consumidos | |
+| Requisitos atendidos (de 5) | |
+
+**Importante:** registre os dados agora, antes de iniciar
+a reorganização das instruções.
 ---
 
 ## Parte 2 - Otimize as instruções
@@ -128,14 +138,28 @@ Anote o tempo e os créditos (se disponíveis) gastos para **analisar, reorganiz
 2. Envie **exatamente o mesmo prompt da Parte 1**, sem anexos manuais.
 3. Confira se as instruções específicas foram aplicadas quando relevantes.
 4. Registre o consumo e avalie a resposta com os mesmos critérios.
+   ### Registre o resultado — Depois da otimização
 
-### Checklist de qualidade (para as duas respostas)
+Preencha a tabela assim que terminar a segunda consulta.
 
-- [ ] Identifica `price === 0` como filtro de eventos gratuitos.
-- [ ] Considera somente os próximos 7 dias.
-- [ ] Prevê ordenação crescente por data.
-- [ ] Respeita o formato `{ count, events }`.
-- [ ] Não sugere alterações nas rotas de restaurantes ou bairros.
+| Métrica | Resultado |
+|---|---|
+| Modelo utilizado | |
+| Tempo total (início ao fim) | |
+| AI Credits consumidos | |
+| Requisitos atendidos (de 5) | |
+
+### Comparação final
+
+Agora utilize os resultados registrados nas Partes 1 e 3.
+
+| Métrica | Antes | Depois |
+|---|---|---|
+| Modelo utilizado | | |
+| Tempo total | | |
+| AI Credits consumidos | | |
+| Requisitos atendidos (de 5) | | |
+
 
 ### Comparação
 
@@ -146,9 +170,6 @@ Anote o tempo e os créditos (se disponíveis) gastos para **analisar, reorganiz
 | Créditos consumidos (se disponíveis) | | |
 | Requisitos atendidos (de 5) | | |
 
-**Investimento na reorganização:** ______ minutos; ______ créditos (ou `não disponível`).
-
-Se os créditos estiverem disponíveis nas duas medições, calcule a diferença: **Antes − Depois**. Uma diferença positiva significa menor consumo observado na segunda consulta, **não economia garantida em futuras consultas**.
 
 ### Reflexão
 
