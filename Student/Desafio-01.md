@@ -363,4 +363,5 @@ O objetivo não é utilizar sempre a abordagem mais elaborada, mas **escolher o 
 - A especificação foi fornecida pronta, portanto seu custo original de elaboração não está incluído.
 - O tempo de execução pode variar conforme o ambiente, as instalações e a experiência do participante.
 - Uma única execução não comprova que uma abordagem será sempre mais econômica.
+  
 [< Desafio anterior](./Desafio-00.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-02.md)
