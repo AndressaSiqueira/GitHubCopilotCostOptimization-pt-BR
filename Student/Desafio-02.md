@@ -214,5 +214,4 @@ Referência: [GitHub — Otimizar o uso de IA](https://docs.github.com/pt/enterp
 Engenharia de contexto não significa remover informações indiscriminadamente. Significa **fornecer as instruções certas para a tarefa certa**, verificar a qualidade do resultado e medir o custo quando os dados estiverem disponíveis. Skills e scripts determinísticos são estratégias complementares para evitar repetição e trabalho desnecessário do modelo.
 
 [< Desafio anterior](./Desafio-01.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-03.md)
-< Desafio anterior - **Início** - Próximo desafio >
 
