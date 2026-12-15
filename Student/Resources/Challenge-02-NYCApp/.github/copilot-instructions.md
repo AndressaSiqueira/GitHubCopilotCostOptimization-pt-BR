@@ -1,5 +1,5 @@
 <!--
-# Instruções do Copilot (INTENCIONALMENTE EXCESSIVAS)
+# Instruções do Copilot
 
 - Sempre valide as entradas
 - Sempre trate os erros
@@ -13,8 +13,8 @@
 - Bairros devem incluir transit e vibe
 - Eventos devem incluir filtragem por preço e data
 
-# GRANDE DEMAIS DE PROPÓSITO -->
-# Instruções do Copilot (INTENCIONALMENTE EXCESSIVAS)
+# -->
+# Instruções do Copilot 
 
 ## Regras gerais de engenharia
 - Sempre escreva código limpo, de fácil manutenção, escalável e pronto para produção
@@ -42,7 +42,7 @@
   }
 - Nunca exponha detalhes internos de implementação nas respostas
 
-## Regras de frontend (NÃO RELEVANTES, MAS INCLUÍDAS)
+## Regras de frontend 
 - Use apenas componentes funcionais do React
 - Prefira hooks a componentes de classe
 - Use useEffect e useState adequadamente
@@ -61,7 +61,7 @@
 - Evite valores null quando possível
 - Garanta a compatibilidade retroativa das alterações de schema
 
-## Regras do domínio de restaurantes (NÃO NECESSÁRIAS PARA EVENTOS)
+## Regras do domínio de restaurantes 
 - Restaurantes devem incluir:
   - name
   - borough
@@ -73,7 +73,7 @@
 - Inclua descrições da atmosfera (por exemplo, aconchegante, animada, romântica)
 - Inclua estimativas de tempo de espera para locais populares
 
-## Regras do domínio de bairros (NÃO NECESSÁRIAS PARA EVENTOS)
+## Regras do domínio de bairros 
 - Bairros devem incluir:
   - borough
   - vibe
@@ -85,7 +85,7 @@
 - Inclua considerações sobre segurança
 - Use uma linguagem envolvente e descritiva
 
-## Regras do domínio de eventos (REALMENTE RELEVANTES)
+## Regras do domínio de eventos
 - Eventos devem incluir:
   - name
   - date
@@ -98,7 +98,7 @@
 - Exclua eventos passados
 - Garanta que os dados dos eventos estejam completos e válidos
 
-## Regras de testes (NÃO UTILIZADAS NESTA TAREFA)
+## Regras de testes 
 - Escreva testes unitários para a lógica de negócio
 - Escreva testes de integração para os endpoints
 - Simule dependências quando necessário
@@ -136,11 +136,5 @@
 
 ---
 
-# ⚠️ ESTE ARQUIVO ESTÁ INTENCIONALMENTE SOBRECARREGADO
-
-Ele inclui:
-- ✅ regras relevantes (eventos)
-- ❌ domínios irrelevantes (restaurantes, bairros)
-- ❌ camadas não relacionadas (frontend, segurança, registro de logs, testes)
 
 👉 Os alunos devem REDUZIR este arquivo drasticamente.
