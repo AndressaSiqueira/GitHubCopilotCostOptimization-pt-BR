@@ -53,7 +53,7 @@ Se apenas o GitHub estiver habilitado ou não for possível desabilitar os demai
 
 1. Abra **outra conversa nova**, para não aproveitar a resposta anterior.
 2. Use **exatamente o mesmo prompt do Passo 1**. Mantenha modelo, esforço de raciocínio, permissões, anexos e instruções iguais; não altere as skills.
-3. Confira a resposta e preencha a linha **Depois**, usando o mesmo método de medição. Se o commit consultado mudou, registre essa diferença como uma limitação da comparação.
+3. Confira a resposta e preencha a linha **Depois** (tabela acima), usando o mesmo método de medição. Se o commit consultado mudou, registre essa diferença como uma limitação da comparação.
 
 ### Passo 5: Compare
 
