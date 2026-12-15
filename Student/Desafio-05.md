@@ -1,75 +1,172 @@
-# Desafio 05 - Competição de Token Golf 🏌️
+# Desafio 05 - Token Golf: painel de clima
 
-[< Desafio anterior](./Desafio-05.md) - **[Início](../README.md)**
+< Desafio anterior - **Início** >
 
 ## Introdução
 
-O objetivo do **Token Golf** é entregar uma solução que funcione bem, gastando o mínimo possível de créditos. Todas as equipes vão construir a mesma aplicação. Para competir, ela precisa atender aos requisitos; não basta gastar pouco e entregar algo incompleto.
+Chegou a hora de colocar em prática as técnicas de otimização do GitHub Copilot!
 
-Use o que aprendeu sobre contexto, escolha de modelos, organização da sessão e especificações. Antes do evento, o instrutor deve construir uma solução que cumpra os mesmos requisitos e medir seu custo. Esse será o custo de referência, chamado de **"par"**, como no golfe. Se não for possível medir, a competição fica sem esse valor de referência.
+No **Token Golf**, todas as equipes vão construir a mesma aplicação: um **painel de clima**. O desafio é entregar uma solução funcional, com uma boa experiência, utilizando o menor consumo possível de **AI Credits**.
 
-## Descrição
+**Regra principal:** não adianta gastar pouco se a aplicação não funcionar. Primeiro validamos os requisitos; depois comparamos consumo e interface.
 
-Cada equipe vai criar um **painel de clima**, começando do zero. Não há projeto inicial nem especificação pronta. Você escolhe as tecnologias, como organizar o projeto, quais modelos usar e como preparar prompts, instruções e arquivos de contexto. A avaliação considera **custo, funcionamento e qualidade da interface**, não apenas tokens.
+### Reconhecimentos
 
-### Requisitos da aplicação
+- **Token Golf Champion:** menor consumo total de AI Credits entre as equipes que atenderem a todos os requisitos obrigatórios e tiverem medições comparáveis.
+- **Best Experience:** melhor nota de interface (0–10) entre as aplicações que atenderem aos requisitos obrigatórios.
 
-O painel deve permitir buscar uma cidade, consultar o clima atual e ver as últimas cinco cidades pesquisadas.
+Não misture pontos de interface com créditos. Em caso de empate em uma categoria, use o menor tempo total como desempate, desde que as medições sejam comparáveis.
 
-- Ao buscar uma cidade, mostre seu nome, temperatura, condição do tempo, umidade e velocidade do vento
-- Exiba as últimas cinco cidades pesquisadas
-- Escolha as tecnologias de frontend, a fonte de dados, o estilo visual e a organização dos componentes que considerar mais econômicos para implementar
-- Use dados reais e identifique a fonte e as unidades. Mostre mensagens de carregamento, cidade não encontrada e falha de rede; não apresente dados inventados como se fossem atuais
+---
 
-### Avaliação comum
+## O desafio
 
-Todas as equipes serão avaliadas pelos mesmos critérios:
+Construa do zero um painel de clima que permita:
 
-| O que será avaliado | Critérios e como demonstrar |
+1. Pesquisar uma cidade.
+2. Consultar o clima atual usando **dados reais**.
+3. Visualizar as últimas cinco cidades pesquisadas, mesmo após recarregar a página.
+
+Você pode escolher o framework de frontend, a interface, os modelos do Copilot e sua estratégia de prompts, instruções e contexto.
+
+**Regras técnicas:**
+
+- A aplicação deve funcionar no navegador, **sem backend próprio**.
+- Mostre nome da cidade, temperatura, condição do tempo, umidade e velocidade do vento, com unidades.
+- Identifique a fonte dos dados meteorológicos. Não apresente valores inventados como se fossem atuais.
+- Use armazenamento local do navegador para preservar o histórico das últimas cinco cidades.
+- Trate cidade inválida, falha de rede e estado de carregamento.
+- Não exponha chaves privadas no frontend.
+
+**Fonte de dados sugerida:** [Open-Meteo](https://open-meteo.com/), com geocodificação de cidades e consulta de condições atuais. Confira as condições de uso, CORS e limites aplicáveis antes de começar. Outras fontes públicas são permitidas, desde que os mesmos requisitos sejam atendidos.
+
+---
+
+## Parte 1 - Planeje e implemente
+
+1. Abra uma pasta vazia e inicie uma nova conversa com o GitHub Copilot.
+2. Defina rapidamente sua estratégia: modelo(s), prompt, tecnologia e fonte de dados.
+3. Comece a contar o tempo **quando iniciar a preparação da solução**.
+4. Implemente o painel e teste-o no navegador.
+5. Registre o consumo de **todas** as interações: planejamento, geração, correções, novas sessões e validação assistida por IA.
+6. Pare o cronômetro após concluir a validação manual.
+
+**Dica:** use o que aprendeu nos desafios anteriores. Um modelo mais caro pode exigir menos correções; instruções bem direcionadas e ferramentas relevantes podem evitar trabalho desnecessário. Meça o resultado, não presuma economia.
+
+---
+
+## Parte 2 - Valide os requisitos obrigatórios
+
+Marque cada item somente depois de demonstrá-lo funcionando.
+
+- [ ] **Busca por cidade:** uma cidade válida retorna informações do clima atual.
+- [ ] **Informações completas:** exibe nome, temperatura, condição, umidade e velocidade do vento, com unidades.
+- [ ] **Dados reais:** informa a fonte utilizada e não inventa valores atuais.
+- [ ] **Histórico:** após pesquisar seis cidades diferentes, exibe somente as cinco últimas.
+- [ ] **Persistência:** o histórico continua disponível após recarregar a página.
+- [ ] **Erros:** exibe mensagens claras para cidade não encontrada e falha de rede; também indica carregamento.
+- [ ] **Sem backend próprio:** funciona diretamente no navegador, sem servidor de aplicação criado pela equipe.
+
+**Resultado:** _____ / 7 requisitos atendidos.
+
+Somente equipes com **7/7** entram na disputa pelo menor consumo e pela melhor interface. Se um item falhar, corrija-o e inclua o consumo adicional no total.
+
+---
+
+## Parte 3 - Avalie a experiência (UI)
+
+Para cada critério, atribua **0 = ausente**, **1 = parcial** ou **2 = consistente e demonstrado**.
+
+| Critério | Pontos (0–2) |
+|---|---:|
+| Legibilidade e unidades claras | |
+| Busca e histórico fáceis de usar | |
+| Feedback de carregamento e erros | |
+| Interface adaptada a telas estreitas | |
+| Rótulos claros e navegação por teclado | |
+| **Total (0–10)** | |
+
+A nota deve refletir o que foi demonstrado, não apenas a aparência de uma captura de tela.
+
+---
+
+## Parte 4 - Registre o resultado da equipe
+
+Preencha esta tabela **assim que terminar**, antes de encerrar a sessão do Copilot.
+
+| Métrica | Resultado |
 |---|---|
-| Funcionamento (obrigatório) | Uma cidade válida mostra os cinco campos; após seis buscas, ficam só as cinco últimas; o histórico continua após recarregar a página; cidade inválida e falha de rede geram mensagens claras; não há backend |
-| Interface (UI, 0–2 por item) | Texto legível e unidades claras; busca e histórico fáceis de usar; indicação de carregamento/erro; organização em tela estreita; rótulos e uso por teclado. 0 = ausente, 1 = parcial, 2 = consistente, com demonstração |
-| Custo | Consumo de todas as interações, da preparação dos prompts/especificação à verificação final, incluindo revisões, correções e novas sessões. Informe fonte, unidade, modelo e data |
+| **Nome da equipe** | |
+| Modelo(s) utilizado(s) | |
+| Tempo total (início ao fim) | |
+| **AI Credits totais** | |
+| Fonte da medição (ex.: Agent Debug Logs) | |
+| Requisitos atendidos (de 7) | |
+| Nota de UI (de 10) | |
 
-Primeiro, confira se a aplicação funciona como pedido. Depois, compare custo e nota da interface (0–10) **separadamente**, sem somar créditos a pontos. Uma solução incompleta não vence por ser barata. Se uma interface melhor custar mais, explique o ganho e o custo adicional; não apresente isso como retorno financeiro sem medir.
+Registre **“não disponível”** se o consumo não puder ser medido. Não use zero como substituto. Se houver vários modelos ou sessões, some somente valores de mesma unidade e mesma fonte comparável. Não confunda AI Credits com custo de API meteorológica, Codespaces ou tempo humano.
 
-Podem ser reconhecidos o **menor custo entre aplicações que atendem aos requisitos** e o **melhor equilíbrio entre custo, funcionamento e interface**, com base nos critérios acima. Se não houver custos medidos e comparáveis, avalie a qualidade, mas não anuncie uma equipe vencedora por economia.
+### Entrega da equipe
 
-### Registro obrigatório de uso
+Apresente ao instrutor:
 
-Siga a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-para-todo-o-workshop). O Copilot pode organizar registros, não inventar números.
+1. O painel funcionando no navegador (ou uma demonstração curta).
+2. Uma captura de tela da interface.
+3. A tabela preenchida com o consumo total e a fonte.
+4. O checklist de requisitos e a nota de UI.
 
-| Etapa/sessão | Modelo | Uso real (entrada/saída/cache/créditos disponíveis) | Fonte e intervalo | Custo estimado, se mensurável | Funcionalidade/UI | Retrabalho |
-|---|---|---|---|---|---|---|
-| Preparação | | | | | | |
-| Implementação e correções | | | | | | |
-| Validação e total | | | | | | |
+---
 
-Se um dado não estiver disponível, registre isso em vez de preencher zero. Separe consumo de IA, despesas com API/Codespaces e tempo de trabalho humano. Não coloque chaves privadas no frontend. Antes da competição, confira se o navegador consegue consultar a fonte de dados, se ela permite esse acesso (CORS) e quais são seus limites de uso.
+## Placar do instrutor
 
+O instrutor pode consolidar os resultados nesta tabela durante as apresentações.
+
+| Equipe | AI Credits | Requisitos /7 | UI /10 | Elegível (7/7)? |
+|---|---:|---:|---:|---|
+| Equipe 1 | | | | |
+| Equipe 2 | | | | |
+| Equipe 3 | | | | |
+| Equipe 4 | | | | |
+| Equipe 5 | | | | |
+| Equipe 6 | | | | |
+| Equipe 7 | | | | |
+| Equipe 8 | | | | |
+
+**Como escolher:**
+
+- **Token Golf Champion:** entre as equipes elegíveis e com créditos medidos de forma comparável, vence a de menor consumo total.
+- **Best Experience:** entre as equipes elegíveis, vence a de maior nota de UI.
+- **Desempate:** menor tempo total, desde que registrado nas mesmas condições.
+- **Sem medição comparável:** não anuncie vencedor por economia; ainda é possível reconhecer a melhor experiência.
+
+Se o instrutor tiver preparado uma solução de referência e medido o consumo nas mesmas condições, poderá informar o **par** da competição. Esse valor é opcional e não substitui a comparação entre equipes.
+
+---
+
+## Reflexão final
+
+1. Qual decisão mais ajudou sua equipe a controlar o consumo?
+2. Em que momento foi necessário trocar de estratégia, modelo ou prompt?
+3. A equipe conseguiu equilibrar **custo, funcionamento e experiência**?
+4. O que faria diferente em uma segunda execução?
 
 ## Critérios de sucesso
 
-Ao terminar, confira se você consegue:
-
-- Demonstrar um painel de clima funcional, sem backend
-- Verificar que a pesquisa de uma cidade exibe seu nome, temperatura, condição do tempo, umidade e velocidade do vento
-- Mostrar as últimas cinco cidades pesquisadas e manter esse histórico após recarregar a página, usando armazenamento local
-- Explicar quais técnicas usou para controlar o consumo de créditos
-- Apresentar uma captura do painel funcionando e o consumo final de créditos, se disponível
-- Entregar o registro de uso e suas fontes, a verificação dos requisitos e a nota justificada da interface. Indicar os dados que não estavam disponíveis
+- [ ] Entreguei um painel de clima funcional, com dados reais e sem backend próprio.
+- [ ] Demonstrei os sete requisitos obrigatórios.
+- [ ] Registrei tempo total e AI Credits, ou indiquei dados indisponíveis.
+- [ ] Avaliei a interface pelos cinco critérios comuns.
+- [ ] Compartilhei a demonstração, captura de tela e resultado da equipe.
+- [ ] Consigo explicar as escolhas de otimização feitas durante o desenvolvimento.
 
 ## Recursos de aprendizagem
 
-- [Otimizar o uso de IA no VS Code](https://code.visualstudio.com/docs/agents/guides/optimize-usage)
-- [Guia de engenharia de prompts](https://www.promptingguide.ai/)
-- [Fundamentos do desenvolvimento orientado por testes](https://martinfowler.com/bliki/TestDrivenDevelopment.html)
+- [GitHub Copilot — otimização de uso de IA no VS Code](https://code.visualstudio.com/docs/agents/guides/optimize-usage)
+- [Open-Meteo — documentação da API](https://open-meteo.com/en/docs)
+- [GitHub Copilot — modelos e preços](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
 
-## Dicas
+## Conclusão
 
-- Antes de pedir código, descreva o que a aplicação precisa fazer e como você vai conferir o resultado
-- Escreva primeiro testes para comportamentos ainda não implementados. Use os resultados para orientar e verificar as alterações
-- Escolha o modelo conforme a complexidade de cada parte da tarefa
-- Acompanhe os créditos ao longo do processo, não apenas no final
-- Se o Copilot repetir tentativas sem resolver o problema, avalie limpar a conversa ou abrir outra com o contexto necessário. Inclua esse trabalho no registro de uso
-- O caminho mais rápido nem sempre é o mais barato. Considere também o trabalho de planejamento, o resultado e o uso medido, sem prometer uma economia fixa
+**Token Golf não é apenas consumir menos tokens. É entregar uma aplicação correta e útil com o menor custo total mensurável.**
+
+< Desafio anterior - **Início** >
