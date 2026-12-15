@@ -93,31 +93,17 @@ Nesta primeira parte, você decidirá como orientar o GitHub Copilot para desenv
 ## Etapa 1 - Prepare o ambiente
 
 1. Crie uma pasta vazia chamada `notes-app-prompt`.
-2. Abra a pasta no VS Code.
+2. Abra a pasta.
 3. Inicie uma nova conversa com o GitHub Copilot.
 4. Selecione o modelo escolhido para o experimento.
-
-No Codespaces, utilize o editor já aberto. Não é necessário executar `code .`.
 
 ## Etapa 2 - Crie seu prompt
 
 Com base nos requisitos apresentados na seção **Aplicação**, escreva seu próprio prompt para o Copilot.
 
-Você decide:
-
-- Como organizar as instruções.
-- Quais detalhes incluir.
-- Como comunicar as restrições.
-- Se deseja incluir critérios de aceite.
-- Como solicitar a implementação.
-
 **Não existe um prompt obrigatório.**
 
-O objetivo é utilizar a abordagem que você normalmente adotaria para solicitar essa implementação ao Copilot.
-
-Você pode consultar os requisitos enquanto prepara seu prompt.
-
-Antes de executar, registre o prompt utilizado para poder consultá-lo durante a comparação final.
+O objetivo é utilizar a abordagem que você normalmente adotaria para solicitar essa implementação ao Copilot. Você pode consultar os requisitos enquanto prepara seu prompt. Antes de executar, registre o prompt utilizado para poder consultá-lo durante a comparação final.
 
 ## Etapa 3 - Execute a implementação
 
@@ -174,7 +160,7 @@ A principal diferença é que os requisitos estarão registrados em um arquivo q
 ## Etapa 1 - Prepare o ambiente
 
 1. Crie uma pasta vazia chamada `notes-app-sdd`.
-2. Abra a pasta no VS Code.
+2. Abra a pasta.
 3. Selecione o mesmo modelo utilizado na Parte 1.
 4. Inicie uma nova conversa com o GitHub Copilot.
 
@@ -260,9 +246,7 @@ A implementação estará concluída quando:
 5. Todas as restrições técnicas forem respeitadas.
 ```
 
-**Observação:** neste exercício, a especificação é fornecida pronta para simplificar a atividade.
-
-Em um projeto real, sua criação e revisão também exigiriam tempo e poderiam consumir recursos de IA.
+**Observação:** neste exercício, a especificação é fornecida pronta para simplificar a atividade. Em um projeto real, sua criação e revisão também exigiriam tempo e poderiam consumir recursos de IA.
 
 ## Etapa 3 - Implemente a aplicação
 
