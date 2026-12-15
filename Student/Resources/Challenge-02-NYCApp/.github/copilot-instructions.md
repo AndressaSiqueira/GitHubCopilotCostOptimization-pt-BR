@@ -135,6 +135,3 @@
 - Reduza chamadas de API desnecessárias
 
 ---
-
-
-👉 Os alunos devem REDUZIR este arquivo drasticamente.
