@@ -12,8 +12,6 @@ Use o que aprendeu sobre contexto, escolha de modelos, organização da sessão 
 
 Cada equipe vai criar um **painel de clima**, começando do zero. Não há projeto inicial nem especificação pronta. Você escolhe as tecnologias, como organizar o projeto, quais modelos usar e como preparar prompts, instruções e arquivos de contexto. A avaliação considera **custo, funcionamento e qualidade da interface**, não apenas tokens.
 
-Você terá **60 minutos**: 5 para entender as regras, 45 para implementar e medir, e 10 para discutir os resultados. Não retire requisitos para gastar menos.
-
 ### Requisitos da aplicação
 
 O painel deve permitir buscar uma cidade, consultar o clima atual e ver as últimas cinco cidades pesquisadas.
