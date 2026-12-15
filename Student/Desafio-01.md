@@ -1,284 +1,381 @@
 # Desafio 01 - Prompt direto vs. desenvolvimento orientado por especificação
 
-[< Desafio anterior](./Desafio-00.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-02.md)
+< Desafio anterior - **Início** - Próximo desafio >
 
 ## Introdução
 
-Neste desafio, você construirá a mesma aplicação duas vezes com o GitHub Copilot:
+Neste desafio, você construirá a mesma aplicação duas vezes usando o GitHub Copilot:
 
-1. Usando apenas um prompt direto
-2. Usando uma especificação estruturada em um arquivo Markdown
+1. **Prompt direto:** você criará suas próprias instruções para o Copilot.
+2. **Spec-Driven Development (SDD):** você utilizará uma especificação estruturada em um arquivo Markdown.
 
-Você vai comparar o tempo, o consumo de créditos, as vezes em que precisou intervir e o resultado das duas abordagens. Não há um vencedor definido de antemão.
+O objetivo é comparar o tempo, o consumo de créditos, as perguntas feitas pelo Copilot e o resultado das duas abordagens.
 
-Na segunda abordagem, você usará **desenvolvimento orientado por especificação (Spec-Driven Development, SDD)**: registrar os requisitos antes de pedir a implementação. Neste exercício, basta um arquivo `sdd.md`. Não é preciso criar documentos de regras gerais, planos ou listas de tarefas adicionais, nem usar comandos especiais.
+**Não existe um vencedor definido.** Um prompt bem elaborado pode ser suficiente para tarefas simples, enquanto uma especificação estruturada pode trazer benefícios em projetos mais complexos ou que precisam evoluir.
 
-> **Conceito-chave:** no SDD, o Copilot usa os requisitos da especificação para orientar a implementação.
+### O que é SDD?
 
-Com os requisitos em um arquivo, você pode revisá-los, manter um histórico das decisões e reutilizá-los. Isso não resolve todas as dúvidas: preparar e revisar a especificação também dá trabalho e deve entrar na comparação.
+Spec-Driven Development (SDD) é uma abordagem em que os requisitos são documentados antes da implementação.
 
-**SDD não garante** uma resposta melhor ou um custo menor. Para uma aplicação pequena, o prompt direto pode ser suficiente. Avalie o custo de preparar a especificação e, se repetir o experimento, o que muda ao reutilizá-la.
+Em vez de depender apenas das instruções de uma conversa, o Copilot utiliza uma especificação que pode ser revisada, versionada e reutilizada.
 
-Para saber mais, consulte [HVE Core](https://github.com/microsoft/hve-core) e [GitHub Spec Kit](https://github.com/github/spec-kit). Não é necessário instalar essas ferramentas ou seguir seus processos neste exercício.
+Neste exercício, utilizaremos uma versão simplificada de SDD, com apenas um arquivo `sdd.md`.
+
+Não será necessário instalar ferramentas adicionais ou seguir um processo completo de SDD.
+
+Para conhecer abordagens mais completas:
+
+- [HVE Core](https://github.com/microsoft/hve-core)
+- [GitHub Spec Kit](https://github.com/github/spec-kit)
+
+**Importante:** SDD não garante menor consumo de tokens nem melhores resultados. O objetivo é observar as diferenças e entender quando cada abordagem pode fazer mais sentido.
+
+---
 
 ## Objetivo do experimento
 
-Nas duas execuções, use a mesma tecnologia e o mesmo modelo para construir uma aplicação com os mesmos requisitos.
+Investigar como diferentes formas de orientar o GitHub Copilot influenciam:
 
-### Aplicação
+- O tempo necessário para concluir uma tarefa.
+- O consumo de créditos.
+- A quantidade de perguntas feitas pelo Copilot.
+- O atendimento aos requisitos.
+- A previsibilidade da implementação.
 
-Você vai criar uma aplicação simples de notas com React e TypeScript.
+## Aplicação
 
-Requisitos:
+Você deverá desenvolver uma aplicação simples de notas utilizando **React e TypeScript**.
 
-1. Criar, ler, atualizar e excluir notas (CRUD)
-2. Cada nota deve ter um título obrigatório e conteúdo opcional
-3. Manter as notas apenas na memória da aplicação
-4. Não usar backend, banco de dados, armazenamento persistente ou testes automatizados
-5. A aplicação deve ser implementada e executada localmente
+### Requisitos
+
+1. Permitir criar, visualizar, editar e excluir notas (CRUD).
+2. Cada nota deve possuir um título obrigatório e conteúdo opcional.
+3. Armazenar as notas somente em memória.
+4. Não utilizar backend, banco de dados ou armazenamento persistente.
+5. Não incluir testes automatizados.
+6. Executar localmente.
+
+Esses requisitos serão utilizados para avaliar as duas implementações.
 
 ## Preparação
 
-Para comparar as duas abordagens nas mesmas condições:
+Para tornar a comparação mais justa:
 
-- Use o mesmo computador e ambiente
-- Use as mesmas versões do VS Code e do GitHub Copilot
-- Use o mesmo modelo em ambas as execuções
-- Inicie cada abordagem em uma pasta vazia e em uma nova conversa
-- Não reutilize em uma abordagem os arquivos gerados pela outra
-- Comece a medir quando enviar o pedido de implementação
-- Pare quando a aplicação estiver funcionando e você tiver conferido manualmente as operações de criar, ler, atualizar e excluir notas
+- Utilize o mesmo modelo do GitHub Copilot nas duas partes.
+- Execute as atividades no mesmo ambiente.
+- Inicie cada implementação em uma pasta vazia.
+- Comece uma nova conversa para cada abordagem.
+- Não reutilize arquivos ou código da primeira implementação.
+- Utilize os mesmos critérios de validação nas duas partes.
 
-Anote também o tempo e o custo de preparar a especificação. Primeiro, registre essa etapa separadamente; depois, inclua-a no total.
+### Como medir
 
-Use a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-para-todo-o-workshop). O Copilot pode ajudar a formatar as tabelas ou transcrever dados fornecidos por você, mas os números devem vir de execuções reais ou fontes oficiais de uso.
+Em cada abordagem:
+
+1. Inicie a contagem do tempo quando começar a preparar o prompt ou o arquivo `sdd.md`.
+2. Pare quando a aplicação estiver funcionando e a validação manual estiver concluída.
+3. Registre quantas perguntas o Copilot fez durante a implementação.
+4. Registre os créditos consumidos, quando disponíveis.
+5. Conte quantos critérios do checklist foram atendidos.
+
+Utilize as orientações de medição do Desafio 00.
+
+Se uma métrica não estiver disponível, registre **"não disponível"**. Não invente ou estime valores sem evidência.
+
+**Observação:** a especificação da Parte 2 será fornecida pronta. Portanto, o tempo original de elaboração desse documento não será medido neste exercício.
 
 ---
 
-## Parte 1 - Implementação com um prompt direto
+# Parte 1 - Desenvolva usando seu próprio prompt
 
-### Etapa 1 - Abra uma pasta vazia
+Nesta primeira parte, você decidirá como orientar o GitHub Copilot para desenvolver a aplicação.
 
-Crie uma pasta vazia chamada `notes-app-prompt` e abra-a no VS Code. Deixe o Copilot criar os arquivos e as subpastas do projeto. No Codespaces, use o editor que já está aberto; não é necessário executar `code .`.
+## Etapa 1 - Prepare o ambiente
 
-### Etapa 2 - Inicie uma nova conversa
+1. Crie uma pasta vazia chamada `notes-app-prompt`.
+2. Abra a pasta no VS Code.
+3. Inicie uma nova conversa com o GitHub Copilot.
+4. Selecione o modelo escolhido para o experimento.
 
-Selecione o modelo escolhido para o experimento e envie apenas o prompt abaixo:
+No Codespaces, utilize o editor já aberto. Não é necessário executar `code .`.
 
-```text
-Construa uma aplicação simples de notas usando React e TypeScript.
+## Etapa 2 - Crie seu prompt
 
-Requisitos:
+Com base nos requisitos apresentados na seção **Aplicação**, escreva seu próprio prompt para o Copilot.
 
-1. Crie, leia, atualize e exclua notas.
-2. Cada nota deve ter um título obrigatório e conteúdo opcional.
-3. Armazene as notas apenas no estado em memória da aplicação.
-4. Não use backend, banco de dados, armazenamento persistente ou testes automatizados.
+Você decide:
 
-Implemente a aplicação completa na máquina local.
-```
+- Como organizar as instruções.
+- Quais detalhes incluir.
+- Como comunicar as restrições.
+- Se deseja incluir critérios de aceite.
+- Como solicitar a implementação.
 
-### Etapa 3 - Registre a execução
+**Não existe um prompt obrigatório.**
 
-Anote início, término e créditos consumidos, quando disponíveis. Registre também as perguntas do Copilot, as escolhas de dependências que ele pediu para você fazer, suas intervenções e os erros ou correções necessários.
+O objetivo é utilizar a abordagem que você normalmente adotaria para solicitar essa implementação ao Copilot.
 
-Responda ao que for necessário para continuar, mas anote cada interrupção.
+Você pode consultar os requisitos enquanto prepara seu prompt.
 
-### Etapa 4 - Verifique manualmente
+Antes de executar, registre o prompt utilizado para poder consultá-lo durante a comparação final.
 
-Confirme que você consegue:
+## Etapa 3 - Execute a implementação
 
-- Criar uma nota com título e conteúdo
-- Criar uma nota sem conteúdo
-- Impedir a criação de uma nota sem título
-- Visualizar as notas criadas
-- Atualizar o título e o conteúdo de uma nota
-- Excluir uma nota
-- Recarregar a página e observar que os dados podem ser perdidos
+Envie seu prompt ao GitHub Copilot e permita que ele desenvolva a aplicação.
+
+Se o Copilot solicitar informações adicionais, responda para permitir a continuidade.
+
+Observe:
+
+- Quantas perguntas o Copilot fez.
+- Quais decisões você precisou tomar.
+- Se houve erros ou necessidade de correções.
+
+Continue até que a aplicação esteja funcionando ou até identificar alguma limitação que impeça sua conclusão.
+
+## Etapa 4 - Valide o resultado
+
+Execute a aplicação e utilize o checklist abaixo.
+
+### Checklist de validação
+
+- [ ] É possível criar uma nota com título e conteúdo.
+- [ ] É possível criar uma nota sem conteúdo.
+- [ ] Não é possível criar uma nota sem título.
+- [ ] As notas criadas são exibidas.
+- [ ] É possível editar o título e o conteúdo de uma nota.
+- [ ] É possível excluir uma nota.
+- [ ] As notas são mantidas apenas em memória, sem persistência.
+
+Para verificar o último item, recarregue a página e confirme que as notas não foram recuperadas de armazenamento persistente.
+
+Registre quantos dos sete critérios foram atendidos.
 
 Mantenha o projeto para a comparação final.
 
-### Métricas da Parte 1
+## Métricas da Parte 1
 
-| Modelo usado | Uso medido (tokens/créditos e fonte) | Custo estimado (unidade, tarifa e data) | Funcionamento e facilidade de uso (CRUD/UX) | Correções necessárias e tempo gasto |
-|---|---|---|---|---|
-| A preencher | A preencher ou não disponível | A preencher ou não mensurável | A preencher | A preencher |
+| Métrica | Resultado |
+|---|---|
+| Modelo utilizado | |
+| Tempo total (início ao fim) | |
+| Créditos consumidos | |
+| Perguntas feitas pelo Copilot | |
+| Requisitos atendidos (de 7) | |
 
 ---
 
-## Parte 2 - Implementação com SDD
+# Parte 2 - Desenvolva usando SDD
 
-Agora, você vai construir a mesma aplicação usando os requisitos de um arquivo.
+Agora você desenvolverá a mesma aplicação utilizando uma especificação estruturada.
 
-### Etapa 1 - Abra outra pasta vazia
+A principal diferença é que os requisitos estarão registrados em um arquivo que poderá ser revisado, versionado e reutilizado.
 
-Crie uma pasta vazia chamada `notes-app-sdd` e abra-a no editor. Não copie os arquivos da Parte 1 nem crie subpastas para a especificação.
+## Etapa 1 - Prepare o ambiente
 
-### Etapa 2 - Crie o arquivo de especificação
+1. Crie uma pasta vazia chamada `notes-app-sdd`.
+2. Abra a pasta no VS Code.
+3. Selecione o mesmo modelo utilizado na Parte 1.
+4. Inicie uma nova conversa com o GitHub Copilot.
 
-Na raiz da pasta, crie um arquivo chamado `sdd.md` com o seguinte conteúdo:
+Não reutilize arquivos da implementação anterior.
+
+## Etapa 2 - Crie o arquivo de especificação
+
+Na raiz do projeto, crie um arquivo chamado `sdd.md`.
+
+Adicione o seguinte conteúdo:
 
 ```markdown
-# Especificação: aplicação simples de notas
+# Especificação: aplicação de notas
 
 ## Objetivo
 
-Construa uma aplicação completa de notas usando React e TypeScript que seja executada
-na máquina local. A aplicação deve permitir que os usuários criem, leiam,
-atualizem e excluam notas.
+Desenvolver uma aplicação de notas utilizando React e TypeScript,
+executada localmente.
 
-## Tecnologia
+## Modelo de dados
 
-- React
-- TypeScript
-- Ambiente de desenvolvimento local
+Cada nota deve possuir:
 
-## Modelo de dados da nota
-
-Cada nota deve conter:
-
-| Campo | Tipo | Obrigatório | Descrição |
-|---|---|---|---|
-| id | string ou number | Sim | Identificador único gerado pela aplicação |
-| title | string | Sim | Título da nota |
-| content | string | Não | Conteúdo opcional da nota |
+- id: identificador único
+- title: string obrigatória
+- content: string opcional
 
 ## Requisitos funcionais
 
-### REQ-001: Criar notas
+### REQ-001 - Criar notas
 
-O usuário deve ser capaz de criar uma nota com um título obrigatório e conteúdo
-opcional. Uma nota válida deve ser adicionada ao estado em memória e exibida.
+O usuário deve conseguir criar notas com título obrigatório
+e conteúdo opcional.
 
-### REQ-002: Ler notas
+### REQ-002 - Visualizar notas
 
-A aplicação deve exibir as notas criadas durante a sessão atual,
-incluindo o título de cada nota e seu conteúdo, quando presente.
+O usuário deve conseguir visualizar todas as notas criadas
+durante a sessão.
 
-### REQ-003: Atualizar notas
+### REQ-003 - Editar notas
 
-O usuário deve ser capaz de atualizar o título e o conteúdo de uma nota existente.
-A atualização deve substituir a nota existente sem criar uma duplicata.
+O usuário deve conseguir modificar o título e o conteúdo
+de uma nota existente.
 
-### REQ-004: Excluir notas
+A edição não deve criar uma nota duplicada.
 
-O usuário deve ser capaz de excluir uma nota existente. A nota excluída deve ser
-removida da memória e não ser mais exibida.
+### REQ-004 - Excluir notas
 
-### REQ-005: Título obrigatório
+O usuário deve conseguir excluir uma nota existente.
 
-A aplicação não deve criar nem atualizar uma nota com título vazio. O
-conteúdo pode estar vazio.
+### REQ-005 - Validação
 
-### REQ-006: Estado em memória
+Não deve ser possível criar ou atualizar uma nota
+com título vazio.
 
-As notas devem ser gerenciadas apenas no estado da aplicação do lado do cliente. As notas podem ser
-perdidas quando a página for atualizada ou a aplicação for reiniciada.
+O conteúdo pode permanecer vazio.
 
-## Restrições
+### REQ-006 - Armazenamento
 
-- Use React e TypeScript
-- Execute na máquina local
-- Não use backend
-- Não use banco de dados
-- Não use localStorage, IndexedDB, arquivos ou outro armazenamento persistente
-- Não inclua testes automatizados
+As notas devem permanecer somente no estado em memória
+da aplicação.
 
-## Definição de pronto
+Não deve existir armazenamento persistente.
 
-A aplicação está completa quando é executada localmente e o usuário consegue criar,
-ler, atualizar e excluir notas, respeitando todas as restrições acima.
+## Restrições técnicas
+
+- Utilizar React e TypeScript.
+- Executar localmente.
+- Não utilizar backend.
+- Não utilizar banco de dados.
+- Não utilizar localStorage ou IndexedDB.
+- Não utilizar arquivos para persistência.
+- Não implementar testes automatizados.
+
+## Critérios de aceite
+
+A implementação estará concluída quando:
+
+1. O CRUD estiver funcionando.
+2. O título obrigatório for validado.
+3. O conteúdo opcional for permitido.
+4. As notas permanecerem somente em memória.
+5. Todas as restrições técnicas forem respeitadas.
 ```
 
-### Etapa 3 - Inicie uma nova conversa
+**Observação:** neste exercício, a especificação é fornecida pronta para simplificar a atividade.
 
-Selecione o mesmo modelo usado na Parte 1 e envie:
+Em um projeto real, sua criação e revisão também exigiriam tempo e poderiam consumir recursos de IA.
+
+## Etapa 3 - Implemente a aplicação
+
+Inicie a execução utilizando o seguinte prompt:
 
 ```text
-Leia o arquivo sdd.md deste projeto e implemente a aplicação completa
-descrita nele na máquina local.
+Leia o arquivo sdd.md deste projeto.
 
-Siga a especificação exatamente. Não adicione requisitos ou funcionalidades
-fora do escopo definido.
+Implemente a aplicação React e TypeScript
+seguindo os requisitos e restrições documentados.
+
+Não adicione funcionalidades fora do escopo.
+
+Ao finalizar, verifique se a implementação atende
+aos critérios de aceite da especificação.
 ```
 
-### Etapa 4 - Registre e verifique
+Permita que o Copilot desenvolva a aplicação.
 
-Anote os mesmos dados da Parte 1 e repita a mesma verificação manual. Funcionalidades extras não contam como vantagem se não foram pedidas na especificação.
+Observe:
 
-### Métricas da Parte 2
+- Quantas perguntas o Copilot fez.
+- Quais decisões você precisou tomar.
+- Se houve erros ou necessidade de correções.
 
-| Modelo usado | Uso medido (tokens/créditos e fonte) | Custo estimado (unidade, tarifa e data) | Funcionamento e facilidade de uso (CRUD/UX) | Correções necessárias e tempo gasto |
-|---|---|---|---|---|
-| A preencher | A preencher ou não disponível | A preencher ou não mensurável | A preencher | A preencher |
+## Etapa 4 - Valide o resultado
 
-Anote separadamente o tempo, as revisões e o uso de IA na **preparação de `sdd.md`**, mesmo se o Copilot tiver ajudado. Se você recebeu o arquivo pronto e não sabe quanto custou prepará-lo, registre "não medido", não zero.
+Execute a aplicação e utilize exatamente o mesmo checklist da Parte 1.
+
+Verifique também se a implementação respeitou as restrições documentadas no `sdd.md`.
+
+Funcionalidades extras não contam como vantagem se não foram solicitadas.
+
+## Métricas da Parte 2
+
+| Métrica | Resultado |
+|---|---|
+| Modelo utilizado | |
+| Tempo total (início ao fim) | |
+| Créditos consumidos | |
+| Perguntas feitas pelo Copilot | |
+| Requisitos atendidos (de 7) | |
 
 ---
 
-## Parte 3 - Compare os resultados
+# Parte 3 - Compare os resultados
 
-Preencha a tabela com os dados de ambas as execuções:
+Agora compare as duas experiências.
 
-| Aspecto | Prompt direto | SDD com uma especificação pronta |
-|---|---:|---:|
+| Métrica | Prompt direto | SDD |
+|---|---|---|
 | Modelo utilizado | | |
-| Tempo de implementação | | |
-| Créditos consumidos durante a implementação | | |
-| Intervenções do usuário | | |
-| Requisitos atendidos | | |
-| Erros ou retrabalho | | |
-| Facilidade de uso da aplicação (UX) | | |
+| Tempo total | | |
+| Créditos consumidos | | |
+| Perguntas feitas pelo Copilot | | |
+| Requisitos atendidos (de 7) | | |
 
-### Três dimensões de análise
+## Analise os resultados
 
-1. **Resultado:** as duas aplicações atenderam aos mesmos requisitos?
-2. **Implementação:** com o prompt ou a especificação prontos, qual abordagem exigiu menos tempo, créditos e intervenções?
-3. **Processo completo:** a conclusão muda quando você inclui o custo de preparar a especificação?
+Considere três dimensões:
 
-O tempo e o custo totais do SDD devem ser calculados como:
+### 1. Resultado
 
-$$
-T_{SDD\ total} = T_{specification} + T_{implementation}
-$$
+As duas aplicações atenderam aos mesmos requisitos?
 
-$$
-C_{SDD\ total} = C_{specification} + C_{implementation}
-$$
+### 2. Esforço e consumo
 
-As fórmulas somam preparação e implementação, tanto para tempo quanto para custo. Uma especificação pronta pode acelerar a implementação, mas o esforço de prepará-la não deve ficar de fora.
+Qual abordagem exigiu menos tempo, perguntas e recursos do Copilot durante o exercício?
 
-Registre o tempo de trabalho humano separado do consumo de IA e do custo em dinheiro. Some apenas medidas da mesma unidade: minutos com minutos, créditos com créditos.
+### 3. Reutilização
 
-Se repetir o exercício para avaliar a reutilização, compare o custo da **primeira execução completa** com o **total acumulado após várias execuções**. Reutilizar o arquivo pode compensar o trabalho inicial, mas inclua a preparação, as atualizações da especificação, as revisões e cada implementação. Diferencie o que foi medido do que é apenas uma projeção.
+Se outra pessoa precisasse continuar o desenvolvimento, qual abordagem ofereceria uma referência mais clara dos requisitos?
 
+**Lembre-se:** o tempo gasto copiando uma especificação pronta não representa o esforço necessário para elaborá-la do zero.
 
-## Critérios de sucesso
-
-Ao terminar, confira se você consegue:
-
-- Construir a mesma aplicação com um prompt direto e uma especificação Markdown
-- Manter a tecnologia, o modelo e o escopo equivalentes em ambas as execuções
-- Verificar manualmente as operações CRUD e as restrições
-- Comparar tempo, créditos, perguntas e intervenções
-- Separar o custo de implementação do custo de preparação
-- Explicar por que duas aplicações que funcionam igualmente podem ter exigido tempos e custos diferentes
-- Reconhecer que uma única execução não prova qual abordagem será melhor em todos os casos
+---
 
 ## Perguntas para reflexão
 
-1. Ambas as abordagens atenderam aos mesmos requisitos funcionais?
-2. Qual abordagem exigiu mais decisões durante a implementação?
-3. A especificação deixou os requisitos mais claros ou só fez você tomar as decisões antes?
-4. Quanto tempo e quantos créditos foram usados para preparar a especificação?
-5. O resultado muda quando esse custo é incluído?
-6. Em quais situações a especificação poderia ser reutilizada e compensar seu custo inicial?
-7. Uma aplicação maior ou uma alteração posterior nos requisitos produziria o mesmo resultado?
+1. Como você decidiu estruturar seu prompt na Parte 1?
+2. Seu prompt incluiu todos os requisitos ou deixou decisões para o Copilot?
+3. O Copilot fez perguntas ou tomou decisões inesperadas?
+4. A especificação ajudou a tornar os requisitos mais explícitos?
+5. Qual abordagem consumiu menos recursos durante a implementação?
+6. O resultado justifica o esforço adicional de utilizar uma especificação?
+7. Se a aplicação precisasse evoluir durante vários meses, sua escolha seria diferente?
+
+## Critérios de sucesso
+
+Ao finalizar o desafio, você deverá conseguir:
+
+- [ ] Criar um prompt próprio para orientar o GitHub Copilot.
+- [ ] Desenvolver uma aplicação utilizando esse prompt.
+- [ ] Desenvolver a mesma aplicação utilizando uma especificação Markdown.
+- [ ] Validar as duas implementações.
+- [ ] Registrar tempo, consumo e perguntas feitas pelo Copilot.
+- [ ] Comparar os resultados.
+- [ ] Explicar quando um prompt direto pode ser suficiente e quando uma especificação estruturada pode trazer benefícios.
+
+## Conclusão
+
+**Uma especificação não garante menor consumo de tokens nem melhor resultado na primeira execução.**
+
+Para tarefas pequenas e bem definidas, um prompt direto pode ser mais eficiente.
+
+Já em projetos complexos, com muitos requisitos ou necessidade de manutenção, uma especificação estruturada pode ajudar a reduzir ambiguidades e preservar decisões.
+
+O objetivo não é utilizar sempre a abordagem mais elaborada, mas **escolher o nível de estruturação adequado à tarefa e considerar o custo total para chegar a um resultado útil.**
 
 ## Limitações do experimento
 
-- Os modelos podem responder de formas diferentes a cada execução
-- Como a aplicação é pequena, o prompt direto pode levar vantagem quando se considera todo o processo
-- Sem critérios definidos antes, a avaliação visual depende da opinião de quem avalia
-- Instalações, rede e experiência com as ferramentas também afetam o tempo
-- Os resultados não demonstram que o SDD é sempre melhor ou pior
+- O Copilot pode produzir resultados diferentes mesmo utilizando o mesmo modelo.
+- A aplicação é pequena e pode não demonstrar todos os benefícios do SDD.
+- A especificação foi fornecida pronta, portanto seu custo original de elaboração não está incluído.
+- O tempo de execução pode variar conforme o ambiente, as instalações e a experiência do participante.
+- Uma única execução não comprova que uma abordagem será sempre mais econômica.
