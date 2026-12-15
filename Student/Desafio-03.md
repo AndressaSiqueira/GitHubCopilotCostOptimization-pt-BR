@@ -1,6 +1,6 @@
 # Desafio 03 - Escolha do modelo: custo vs. resultado útil
 
-< Desafio anterior - **Início** - Próximo desafio >
+[< Desafio anterior](./Desafio-02.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-04.md)
 
 ## Introdução
 
@@ -249,4 +249,4 @@ Para tarefas mais complexas, um modelo mais avançado pode compensar o custo adi
 
 **O objetivo não é escolher sempre o modelo mais barato, mas alcançar um resultado útil com o menor custo total possível.**
 
-< Desafio anterior - **Início** - Próximo desafio >
+[< Desafio anterior](./Desafio-02.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-04.md)
