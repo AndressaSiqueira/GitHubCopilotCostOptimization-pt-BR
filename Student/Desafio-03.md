@@ -1,213 +1,279 @@
-d# Desafio 03 - Seleção de modelos e restrições de saída
+# Desafio 03 - Escolha do modelo: custo vs. resultado útil
 
-[< Desafio anterior](./Desafio-02.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-04.md)
+< Desafio anterior - **Início** - Próximo desafio >
 
 ## Introdução
 
-Nem toda tarefa precisa do modelo mais poderoso, mas o modelo mais barato por execução também nem sempre é a escolha mais econômica. Um modelo de menor custo pode exigir vários ajustes; um de maior custo pode entregar um resultado útil em menos tentativas. Cada tentativa consome tokens.
+Nem toda tarefa precisa do modelo mais poderoso.
 
-Neste desafio, você vai executar as mesmas tarefas com dois modelos de preços diferentes e com o Copilot Fusion. Depois, vai comparar:
+Um modelo mais barato pode resolver uma tarefa simples com eficiência. Já um modelo mais avançado pode compensar seu custo quando reduz correções e retrabalho.
 
-- **custo por execução:** quanto cada chamada consumiu
-- **custo por resultado útil:** quanto foi gasto, somando todas as tentativas, até obter uma resposta aceitável
-- **qualidade e completude** da resposta
-- **número de iterações** necessárias
+Neste desafio, você vai executar **duas tarefas com dois modelos diferentes** e comparar:
 
-> **Conceito-chave:** menor custo por execução não é o mesmo que menor custo por *resultado útil*.
+- AI Credits consumidos.
+- Qualidade da resposta.
+- Número de tentativas até chegar ao resultado esperado.
 
-## Como identificar e escolher modelos
+**Conceito-chave:** o modelo mais barato por execução nem sempre tem o menor custo para entregar um resultado útil.
 
-Para comparar modelos, use a tabela oficial [Modelos e preços do GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing). Ela mostra, para cada modelo, a **categoria** e o preço por 1 milhão de tokens (entrada, saída e cache). O consumo é convertido em **créditos de IA**; segundo a documentação, 1 crédito equivale a US$ 0,01.
+## Preparação - Escolha os modelos
 
-Três informações diferentes ajudam na escolha:
+Antes de começar, escolha dois modelos disponíveis no seu GitHub Copilot:
 
-| Informação | O que significa | Onde consultar |
+1. **Modelo de menor custo:** preferencialmente da categoria Lightweight.
+2. **Modelo de maior custo:** preferencialmente da categoria Versatile ou Powerful.
+
+Consulte a documentação oficial:
+
+- [Modelos e preços do GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
+- [Comparação de modelos](https://docs.github.com/en/copilot/reference/ai-models/model-comparison)
+
+Compare os preços de entrada e saída para confirmar que os modelos escolhidos possuem custos diferentes.
+
+**Atenção:** Lightweight, Versatile e Powerful são categorias de modelos. Não confunda essas categorias com as configurações de esforço de raciocínio Low, Medium e High.
+
+### Registre os modelos escolhidos
+
+| | Menor custo | Maior custo |
 |---|---|---|
-| **Categoria** (`Lightweight`, `Versatile` ou `Powerful`) | Descreve a capacidade do modelo. De modo geral, modelos Lightweight atendem tarefas mais simples e rápidas; Versatile, uso geral; Powerful, tarefas mais complexas. A tabela não define cada categoria, então confira a [comparação de modelos](https://docs.github.com/en/copilot/reference/ai-models/model-comparison) | Coluna *Category* da tabela de preços |
-| **Menor ou maior custo** | Compara os **preços** por 1 milhão de tokens. Não é uma categoria oficial | Colunas *Input* e *Output* da tabela de preços |
-| **Esforço de raciocínio** (`Low`, `Medium`, `High`) | Configuração **separada**, oferecida por alguns modelos no seletor do chat. Altera o quanto o modelo raciocina antes de responder | Seletor de modelos do Copilot Chat |
+| Modelo | | |
+| Categoria | | |
+| Preço de entrada (US$/1M tokens) | | |
+| Preço de saída (US$/1M tokens) | | |
 
-Categoria e preço podem apontar na mesma direção, mas são informações distintas. Selecionar esforço de raciocínio **Low** não transforma um modelo avançado em um modelo Lightweight: a categoria e o preço do modelo continuam os mesmos.
+Preencha os preços conforme a documentação oficial.
 
-### Escolha os dois modelos da comparação
+### Regras do experimento
 
-Você não precisa de modelos específicos. Use a [tabela oficial de preços](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) como referência e escolha **dois modelos que estejam disponíveis no seu Copilot Chat**:
+Para manter a comparação justa:
 
-| Papel na comparação | Como escolher |
-|---|---|
-| Modelo de **menor custo** | Um modelo com preços de entrada e saída baixos na tabela, de preferência da categoria **Lightweight** |
-| Modelo de **maior custo** | Um modelo com preços de entrada e saída maiores que os do primeiro, de preferência de uma categoria mais avançada, como **Versatile** |
+- Utilize exatamente o mesmo prompt nos dois modelos.
+- Inicie uma conversa nova para cada execução.
+- Mantenha o mesmo ambiente e configurações.
+- Utilize o mesmo esforço de raciocínio, quando disponível nos dois modelos.
+- Não altere o prompt original entre as execuções.
+- Registre os créditos realmente consumidos.
 
-Os dois modelos devem ter preços e capacidades diferentes. Preços, categorias e disponibilidade mudam; por isso, **antes de começar**:
+**Como contar tentativas:**
 
-1. Abra o seletor de modelos do Copilot Chat e veja quais modelos estão disponíveis. A lista depende do plano e das políticas da sua organização.
-2. Procure esses modelos na tabela oficial e anote a categoria, o preço de entrada e o preço de saída de cada um.
-3. Confirme que o modelo de maior custo tem preços maiores que o de menor custo. Se os preços forem muito próximos, escolha outro par ou registre essa limitação.
-4. Anote os nomes, as categorias, os preços e a data da consulta na tabela de resultados. Copie os valores da tabela oficial; não invente preços nem classificações.
+A primeira resposta conta como uma tentativa.
 
-## Prepare a comparação
+Se o resultado não atender aos critérios, você poderá solicitar até **duas correções adicionais**.
 
-Para comparar de forma justa, mude **apenas o modelo**:
+Some os créditos consumidos em todas as tentativas.
 
-- Use o **mesmo prompt** nos dois modelos, exatamente como está escrito.
-- Comece cada execução em uma **conversa nova**, a partir do mesmo estado do repositório: abra a mesma pasta (de preferência uma pasta vazia), sem anexos e sem alterações entre as execuções.
-- Mantenha o ambiente e as outras configurações iguais: versão do VS Code e da extensão, instruções, ferramentas, permissões e rede.
-- Use o **mesmo esforço de raciocínio** nos dois modelos, quando ambos o oferecerem. Se um deles não oferecer, anote "não disponível".
-- Defina antes de começar o que é um **resultado aceitável** (critérios abaixo, em cada tarefa).
+Se não conseguir medir o consumo, registre "não disponível".
 
-### Como registrar o consumo
+---
 
-Siga a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-para-todo-o-workshop). Anote os tokens e os créditos de IA **realmente exibidos** nos logs de uso (por exemplo, no **Summary** dos Agent Debug Logs) ou nos relatórios oficiais. Se um dado não estiver disponível, escreva **"não disponível"**: não use zero e não estime tokens pelo tamanho do texto.
+# Parte 1 - Tarefa específica: ordenar versões
 
-Se a fonte mostrar apenas tokens, você pode calcular uma **estimativa** com os preços oficiais: `(tokens de entrada ÷ 1.000.000 × preço de entrada) + (tokens de saída ÷ 1.000.000 × preço de saída)`. Identifique-a como estimativa; ela não inclui cache nem outras categorias de uso.
+Nesta primeira parte, vamos avaliar uma tarefa simples, objetiva e com uma única resposta correta.
 
-### Como contar iterações
+## Etapa 1 - Execute com o modelo de menor custo
 
-- A primeira resposta é a **iteração 1**. Preserve-a.
-- Se ela não atender aos critérios, você pode pedir **até 2 ajustes curtos** na mesma conversa. Cada ajuste é mais uma iteração; some tokens e créditos de todas elas.
-- Se, após 3 iterações, a resposta ainda não for aceitável, anote que o resultado útil **não foi alcançado**. Nesse caso, não calcule custo por resultado útil.
+Abra uma conversa nova e envie:
 
-## Parte 1 — Tarefa específica: ordenar versões
+```text
+Ordene estes números de versão de software do mais antigo
+para o mais recente e liste-os em ordem, separados por vírgulas:
 
-Execute este prompt primeiro no modelo de **menor custo** e anote o resultado. Depois, repita no modelo de **maior custo** e anote.
+1.9.0, 1.10.0, 1.2.0, 1.11.0, 1.9.5
 
-```
-Ordene estes números de versão de software do mais antigo para o mais recente e liste-os
-em ordem, separados por vírgulas: 1.9.0, 1.10.0, 1.2.0, 1.11.0, 1.9.5
 Retorne apenas a lista, sem explicações.
 ```
 
-**Resultado aceitável:** a ordem correta, em uma única lista e sem explicações. Confira sem enviar o gabarito ao modelo: `1.2.0, 1.9.0, 1.9.5, 1.10.0, 1.11.0`.
+## Etapa 2 - Verifique o resultado
 
-Registre cada execução na [tabela de resultados](#registro-dos-resultados), incluindo as iterações necessárias.
+A resposta esperada é:
 
-## Parte 2 — Tarefa aberta: planejar uma lista de tarefas
-
-Nesta tarefa não existe uma única resposta correta. Execute o prompt no modelo de **menor custo** e anote. Depois, repita no modelo de **maior custo** e anote.
-
+```text
+1.2.0, 1.9.0, 1.9.5, 1.10.0, 1.11.0
 ```
+
+Verifique:
+
+- [ ] A ordem está correta.
+- [ ] A resposta contém somente a lista.
+- [ ] Não foram necessárias correções.
+
+Se a resposta estiver incorreta, peça uma correção e registre a nova tentativa.
+
+## Etapa 3 - Registre o resultado
+
+| Métrica | Resultado |
+|---|---|
+| Modelo utilizado | |
+| Tempo total (início ao fim) | |
+| AI Credits consumidos (todas as tentativas) | |
+| Número de tentativas | |
+| Resultado correto? | |
+
+## Etapa 4 - Repita com o modelo de maior custo
+
+Abra uma nova conversa, selecione o modelo de maior custo e envie exatamente o mesmo prompt.
+
+Utilize os mesmos critérios de validação.
+
+### Registre o resultado
+
+| Métrica | Resultado |
+|---|---|
+| Modelo utilizado | |
+| Tempo total (início ao fim) | |
+| AI Credits consumidos (todas as tentativas) | |
+| Número de tentativas | |
+| Resultado correto? | |
+
+---
+
+# Parte 2 - Tarefa aberta: planejar uma aplicação
+
+Agora vamos comparar os modelos em uma tarefa que exige mais interpretação e tomada de decisão.
+
+## Etapa 1 - Execute com o modelo de menor custo
+
+Abra uma conversa nova e envie:
+
+```text
 Uma pequena equipe quer acompanhar suas tarefas.
-Sugira 3 funcionalidades essenciais para uma aplicação simples e uma ordem de implementação.
-Explique brevemente suas escolhas e indique 2 cuidados importantes.
+
+Sugira 3 funcionalidades essenciais para uma aplicação
+simples e uma ordem de implementação.
+
+Explique brevemente suas escolhas e indique
+2 cuidados importantes.
+
 Não escreva código.
 ```
 
-**Resultado aceitável:** responda "sim" a todas as perguntas:
+## Etapa 2 - Avalie a resposta
 
-- Foram apresentadas 3 funcionalidades úteis, mantendo o escopo simples?
-- A ordem de implementação faz sentido e está explicada?
-- Os 2 cuidados são relevantes para a equipe?
-- O plano é claro e respeita o pedido de não escrever código?
+Verifique:
 
-Por exemplo, cadastrar tarefas, indicar responsáveis e acompanhar o status são funcionalidades possíveis. Não exija esses exemplos: avalie a utilidade e a coerência das escolhas, não o tamanho do texto.
+- [ ] Apresentou 3 funcionalidades úteis.
+- [ ] Propôs uma ordem de implementação coerente.
+- [ ] Explicou brevemente as escolhas.
+- [ ] Indicou 2 cuidados relevantes.
+- [ ] Não escreveu código.
 
-## Registro dos resultados
+Não existe uma única resposta correta.
 
-Preencha uma linha após cada execução. Escreva o nome do modelo escolhido em cada linha, copie categoria e preços da tabela oficial e anote a data da consulta: `____/____/______`. Preços em US$ por 1 milhão de tokens.
+Avalie se o plano é útil, claro e adequado para uma aplicação simples.
 
-| Modelo | Tarefa | Categoria oficial | Preço de entrada | Preço de saída | Tokens de entrada consumidos | Tokens de saída consumidos | Créditos de IA consumidos | Nº de iterações | Tarefa concluída com sucesso? | Custo total para um resultado útil |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Menor custo: ____________ | Específica | | | | | | | | | |
-| Menor custo: ____________ | Aberta | | | | | | | | | |
-| Maior custo: ____________ | Específica | | | | | | | | | |
-| Maior custo: ____________ | Aberta | | | | | | | | | |
-| Copilot Fusion (nível: ____) | Específica | | | | | | | | | |
-| Copilot Fusion (nível: ____) | Aberta | | | | | | | | | |
+Se necessário, solicite até duas correções adicionais.
 
-Para obter o **custo total para um resultado útil**, some os créditos (ou o custo estimado) de todas as iterações até a resposta aceitável. Se ela não foi alcançada, escreva "não alcançado". As linhas do Fusion são preenchidas na Parte 3. Para o Fusion, escreva "não aplicável" na categoria e nos preços: ele não é um modelo fixo e pode usar modelos diferentes em cada etapa.
+## Etapa 3 - Registre o resultado
 
-Você também pode usar o [modelo de medição](./Resources/Challenge-03-ModelSelection/modelo-de-medicao.md), que contém a mesma tabela.
+| Métrica | Resultado |
+|---|---|
+| Modelo utilizado | |
+| Tempo total (início ao fim) | |
+| AI Credits consumidos (todas as tentativas) | |
+| Número de tentativas | |
+| Requisitos atendidos (de 5) | |
 
-## Parte 3 — Compare os resultados, experimente o Fusion e decida
+## Etapa 4 - Repita com o modelo de maior custo
 
-### Compare as duas escolhas manuais
+Abra uma nova conversa e execute exatamente o mesmo prompt com o segundo modelo.
 
-Reúna as quatro primeiras linhas da tabela e responda:
+Avalie utilizando o mesmo checklist.
 
-1. Na tarefa **específica**, qual modelo ofereceu o melhor *custo-benefício*: resposta aceitável com menor custo mensurável?
-2. Na tarefa **aberta**, o uso adicional do modelo de maior custo trouxe funcionalidades mais úteis, uma ordem mais clara ou cuidados mais relevantes? Esses ganhos justificam o custo adicional?
-3. Qual modelo precisou de **menos iterações** em cada tarefa? Isso mudou o custo total para um resultado útil?
-4. Se você executasse a tarefa **específica** 10.000 vezes por dia, qual modelo escolheria? Só projete custo com dados medidos e preços atuais, e indique as limitações da projeção.
-5. Antes de executar uma tarefa, qual modelo você escolheria e por quê? Trate a escolha como hipótese a verificar, não como garantia de qualidade pelo preço.
+### Registre o resultado
 
-### Custo por execução e custo por resultado útil
+| Métrica | Resultado |
+|---|---|
+| Modelo utilizado | |
+| Tempo total (início ao fim) | |
+| AI Credits consumidos (todas as tentativas) | |
+| Número de tentativas | |
+| Requisitos atendidos (de 5) | |
 
-- **Custo por execução:** soma de todas as chamadas de uma execução, mesmo quando a resposta não é aceitável.
-- **Custo por resultado útil:** custo acumulado de todas as tentativas e correções até cumprir os mesmos critérios de aceitação. Registre também o tempo de revisão e os ajustes que você precisou fazer.
-- **A execução mais barata não é necessariamente a mais econômica.** Um modelo de maior custo pode concluir a tarefa em menos iterações. Um modelo de menor custo pode concluir mais barato quando acerta de primeira. Só os dados medidos mostram qual caso ocorreu.
+---
 
-### Exercício prático: Copilot Fusion
+# Parte 3 - Compare os resultados
 
-Agora repita **as duas tarefas** com o **Copilot Fusion**, em conversas novas, com os mesmos prompts, a mesma pasta e as mesmas condições.
+Agora reúna os resultados das quatro execuções.
 
-**Como o Fusion difere da seleção manual:**
+| Métrica | Tarefa específica: menor custo | Tarefa específica: maior custo | Tarefa aberta: menor custo | Tarefa aberta: maior custo |
+|---|---|---|---|---|
+| Modelo | | | | |
+| Tempo total | | | | |
+| AI Credits totais | | | | |
+| Tentativas | | | | |
+| Resultado aceitável? | | | | |
 
-| | Seleção manual | Copilot Fusion |
-|---|---|---|
-| Quem escolhe o modelo? | Você, no seletor de modelos | O próprio Fusion, a cada solicitação |
-| O que é? | Um modelo específico | Um roteador e orquestrador que usa vários modelos, não um modelo fixo |
-| Como executa? | Uma chamada ao modelo escolhido | Escolhe um padrão de execução: **Single** (um modelo), **Cascade** (um modelo rascunha e outro avalia se aceita ou escala) ou **Critique** (um modelo rascunha, outros o criticam e ele revisa) |
-| Custo | Preços do modelo escolhido | Varia conforme os modelos e as chamadas usadas |
+## Analise os resultados
 
-O Fusion tem níveis de esforço próprios (**Fusion Standard**, **Fusion High** e **Fusion Max**, conforme o seu plano). Eles são diferentes do esforço de raciocínio (Low, Medium, High) de um modelo. Veja a [documentação do Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion).
+Responda:
 
-**Passos:**
+1. Na tarefa específica, qual modelo entregou o resultado correto com menor consumo?
+2. Na tarefa aberta, o modelo de maior custo apresentou vantagens relevantes?
+3. Algum modelo precisou de mais tentativas?
+4. O modelo mais barato por execução também foi o mais econômico até chegar a um resultado aceitável?
+5. Considerando qualidade, tempo e consumo, qual modelo você escolheria para cada tarefa?
 
-1. Abra uma conversa nova, selecione **Copilot Fusion** no seletor de modelos e escolha um nível de esforço. Para o exercício, use o **Fusion Standard**, se disponível, e mantenha o mesmo nível nas duas tarefas.
-2. Envie o prompt da **Parte 1**, avalie o resultado aceitável e anote tokens, créditos e iterações na linha do Fusion.
-3. Abra outra conversa nova e repita com o prompt da **Parte 2**.
-4. Após cada resposta, passe o mouse sobre o nome do nível de esforço abaixo da resposta para ver os modelos usados, quando a interface mostrar essa lista. Anote-os.
-5. Compare com a seleção manual: qualidade, número de iterações, créditos e tempo de resposta.
+### Custo por execução vs. custo por resultado útil
 
-Não deduza chamadas internas, tokens ou custo pela resposta final: use apenas o que os logs e a interface mostrarem. A documentação pode informar descontos temporários no Fusion; se houver, registre-os separadamente e **não presuma desconto**.
+**Custo por execução:** quanto foi consumido em uma execução.
 
-**Se o Fusion não estiver disponível** para o seu plano ou política: anote o bloqueio e acompanhe a demonstração do instrutor em um ambiente autorizado. Não simule uma execução nem use números históricos no lugar dela.
+**Custo por resultado útil:** soma do consumo de todas as tentativas necessárias até obter uma resposta aceitável.
 
-Depois, responda:
+Por exemplo:
 
-1. O Fusion mudou a qualidade da resposta, o custo ou o número de iterações em relação à seleção manual?
-2. Você conseguiu saber quais modelos foram usados? Que informação a interface mostrou?
-3. Em que tipo de tarefa você escolheria selecionar o modelo manualmente e em qual deixaria o Fusion decidir?
+- Modelo A: 2 créditos por tentativa, mas precisou de 3 tentativas = 6 créditos.
+- Modelo B: 4 créditos e acertou na primeira tentativa = 4 créditos.
 
-## O que é restrição de saída neste exercício?
+Nesse exemplo hipotético, o modelo B tem um custo maior por tentativa, mas um custo menor para entregar o resultado esperado.
 
-É indicar **o formato e o limite da resposta**, para evitar conteúdo que você não pediu:
+**Importante:** compare somente resultados que atendam aos critérios de aceite. Se uma resposta não ficou aceitável após três tentativas, registre "não alcançado".
 
-- Na tarefa específica: **"Retorne apenas a lista, sem explicações."**
-- Na tarefa aberta: **3 funcionalidades**, **2 cuidados** e **"Não escreva código."**
+---
 
-Essas orientações já estão nos prompts e são iguais em todas as execuções. Elas podem evitar texto desnecessário, mas não garantem uma resposta correta ou mais barata. Como não há uma comparação com e sem restrições, o exercício não mede a economia causada por elas.
+# PLUS opcional - Conheça o Copilot Fusion
+
+Além da seleção manual, o GitHub Copilot oferece o **Copilot Fusion**, que pode selecionar e combinar modelos conforme a tarefa.
+
+Diferentemente da escolha manual de um único modelo, o Fusion utiliza mecanismos de roteamento e orquestração.
+
+Isso pode ser interessante quando queremos equilibrar capacidade, qualidade e custo sem escolher manualmente um modelo para cada solicitação.
+
+Para saber mais:
+
+[Documentação oficial do GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)
+
+**Este conteúdo é apenas para aprofundamento. Não é necessário executar o Fusion neste desafio.**
+
+---
 
 ## Critérios de sucesso
 
-Ao terminar, confira se você consegue:
+Ao finalizar, você deverá conseguir:
 
-- Explicar a diferença entre categoria, menor/maior custo e esforço de raciocínio
-- Confirmar os modelos, as categorias e os preços na documentação oficial, ou registrar o modelo substituto
-- Executar as duas tarefas com os dois modelos, com o mesmo prompt e as mesmas condições
-- Registrar tokens, créditos, iterações e resultado, ou indicar "não disponível"
-- Comparar custo por execução e custo por resultado útil, qualidade e número de iterações
-- Executar as duas tarefas com o Copilot Fusion e explicar como ele difere da seleção manual, ou registrar o bloqueio e acompanhar a demonstração
-- Justificar sua escolha de modelo para cada tarefa sem decidir apenas pelo preço
+- [ ] Identificar dois modelos com preços diferentes.
+- [ ] Consultar os preços na documentação oficial.
+- [ ] Executar a tarefa específica com ambos os modelos.
+- [ ] Executar a tarefa aberta com ambos os modelos.
+- [ ] Registrar tempo, créditos e tentativas.
+- [ ] Avaliar a qualidade usando critérios definidos.
+- [ ] Comparar custo por execução e custo por resultado útil.
+- [ ] Explicar por que o modelo mais barato nem sempre é a melhor escolha.
 
 ## Recursos de aprendizagem
 
 - [Modelos e preços do GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
-- [Modelos disponíveis no GitHub Copilot](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
-- [Comparação de modelos de IA](https://docs.github.com/en/copilot/reference/ai-models/model-comparison)
-- [Sobre o GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)
-- [Engenharia de prompts: técnicas de formatação de saída](https://www.promptingguide.ai/)
+- [Modelos disponíveis](https://docs.github.com/en/copilot/reference/ai-models/supported-models)
+- [Comparação de modelos](https://docs.github.com/en/copilot/reference/ai-models/model-comparison)
+- [GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)
 
-## Dicas
+## Conclusão
 
-- Some todas as chamadas e tentativas: uma resposta que precisa ser refeita custa mais do que o valor da primeira chamada.
-- Um modelo de menor custo costuma ser suficiente para tarefas bem definidas e com pouca ambiguidade.
-- Um modelo de maior custo pode compensar o preço se entregar um resultado útil com menos retrabalho; confirme isso com os seus dados.
-- Menos tokens não significa necessariamente menor custo, pois os preços por token variam.
-- Uma única tentativa não prova que um modelo será sempre melhor.
+A escolha do modelo deve considerar a complexidade da tarefa, o custo e a qualidade necessária.
 
-## Perguntas para reflexão
+Para tarefas simples e bem definidas, modelos mais econômicos podem ser suficientes.
 
-1. Descreva uma tarefa real do seu trabalho que se pareça com a Parte 1. Qual modelo você usaria e por quê?
-2. Descreva uma tarefa real que se pareça com a Parte 2. Como você justificaria o custo maior de um modelo com qualidade e retrabalho medidos?
-3. Como combinar modelos de menor e maior custo em um mesmo fluxo para reduzir o custo total? Por exemplo, um modelo rascunha e outro revisa.
+Para tarefas mais complexas, um modelo mais avançado pode compensar o custo adicional se reduzir erros e retrabalho.
+
+**O objetivo não é escolher sempre o modelo mais barato, mas alcançar um resultado útil com o menor custo total possível.**
+
+< Desafio anterior - **Início** - Próximo desafio >
