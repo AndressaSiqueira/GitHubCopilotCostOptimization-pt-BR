@@ -47,16 +47,15 @@ Antes de começar:
 3. Envie o prompt abaixo, sem anexos manuais:
 
 ```text
-Analise a rota src/routes/events.ts e os dados necessários para ela.
-Explique quais mudanças seriam necessárias para que
-GET /events/free-this-week retorne:
-- somente eventos gratuitos (price === 0);
-- eventos dos próximos 7 dias;
-- resultados em ordem crescente de data;
-- JSON no formato { count, events }.
+Analise a implementação atual da rota
+GET /events/free-this-week.
 
-Não modifique arquivos. Aponte qualquer conflito entre as
-instruções do projeto e o contrato solicitado para essa rota.
+Explique quais alterações são necessárias
+para que ela funcione corretamente,
+considerando as regras e convenções
+definidas neste projeto.
+
+Não modifique nenhum arquivo.
 ```
 
 4. Registre o consumo informado e confira se a resposta cobriu os quatro requisitos.
@@ -74,39 +73,48 @@ Agora você vai reorganizar as regras para que as instruções gerais sejam curt
 Use uma nova interação (o consumo desta atividade é o **investimento de otimização**, separado das duas medições):
 
 ```text
-Revise .github/copilot-instructions.md para melhorar a engenharia
- de contexto neste projeto.
+Analise o arquivo .github/copilot-instructions.md.
 
-Proponha uma organização em:
-- .github/copilot-instructions.md: apenas regras comuns ao projeto;
-- .github/instructions/api.instructions.md: regras de API;
-- .github/instructions/events.instructions.md: regras de eventos;
-- outros arquivos de escopo específico quando necessários
-  (restaurantes, bairros, frontend e testes).
+Quero otimizar a engenharia de contexto deste projeto.
 
-Use frontmatter applyTo com caminhos relativos à raiz do projeto.
-Preserve as regras úteis, identifique duplicações e conflitos,
-e não descarte regras silenciosamente.
+Reorganize as instruções para que:
 
-Mostre primeiro a proposta e aguarde minha revisão antes de editar.
+1. O arquivo copilot-instructions.md contenha apenas
+   regras gerais aplicáveis a todo o projeto.
+
+2. As regras específicas de APIs, eventos, restaurantes
+   e bairros sejam movidas para arquivos separados em
+   .github/instructions/, utilizando applyTo apropriado.
+
+3. As regras de frontend, testes e outros assuntos
+   também sejam preservadas em arquivos específicos
+   quando necessário.
+
+4. Instruções duplicadas sejam consolidadas.
+
+5. Possíveis conflitos sejam identificados,
+   especialmente entre o formato genérico
+   { count, data } e o contrato específico
+   { count, events }.
+
+Não altere nenhum arquivo de código.
+
+Apresente primeiro a proposta de reorganização
+e aguarde minha aprovação antes de aplicar.
 ```
 
 ### Etapa 2 - Revise e aplique
 
 1. Confira a proposta e peça ajustes, se necessário.
 2. Autorize a criação dos arquivos somente após a revisão.
-3. Inspecione o **diff**: as regras importantes devem estar preservadas e o arquivo geral deve conter apenas orientações realmente comuns.
-4. Confira o `applyTo`. Exemplo de cabeçalho para as regras de eventos:
+3. Inspecione o diff para verificar se as regras importantes foram preservadas.
+4. Confira se os arquivos específicos possuem applyTo adequado. Por exemplo:
 
 ```yaml
 ---
 applyTo: "src/routes/events.ts"
 ---
 ```
-
-5. Confirme que regras de restaurantes e bairros não foram simplesmente apagadas. Não altere `src/routes/events.ts`, `restaurants.ts` ou `neighborhoods.ts` nesta etapa.
-
-**Revisão obrigatória:** a convenção geral `{ count, data }` não pode sobrescrever silenciosamente o contrato específico `{ count, events }`. Documente a exceção de forma coerente.
 
 ### Etapa 3 - Registre o investimento
 
