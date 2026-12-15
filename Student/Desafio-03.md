@@ -28,21 +28,6 @@ Consulte a documentação oficial:
 - [Modelos e preços do GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)
 - [Comparação de modelos](https://docs.github.com/en/copilot/reference/ai-models/model-comparison)
 
-Compare os preços de entrada e saída para confirmar que os modelos escolhidos possuem custos diferentes.
-
-**Atenção:** Lightweight, Versatile e Powerful são categorias de modelos. Não confunda essas categorias com as configurações de esforço de raciocínio Low, Medium e High.
-
-### Registre os modelos escolhidos
-
-| | Menor custo | Maior custo |
-|---|---|---|
-| Modelo | | |
-| Categoria | | |
-| Preço de entrada (US$/1M tokens) | | |
-| Preço de saída (US$/1M tokens) | | |
-
-Preencha os preços conforme a documentação oficial.
-
 ### Regras do experimento
 
 Para manter a comparação justa:
@@ -53,18 +38,6 @@ Para manter a comparação justa:
 - Utilize o mesmo esforço de raciocínio, quando disponível nos dois modelos.
 - Não altere o prompt original entre as execuções.
 - Registre os créditos realmente consumidos.
-
-**Como contar tentativas:**
-
-A primeira resposta conta como uma tentativa.
-
-Se o resultado não atender aos critérios, você poderá solicitar até **duas correções adicionais**.
-
-Some os créditos consumidos em todas as tentativas.
-
-Se não conseguir medir o consumo, registre "não disponível".
-
----
 
 # Parte 1 - Tarefa específica: ordenar versões
 
