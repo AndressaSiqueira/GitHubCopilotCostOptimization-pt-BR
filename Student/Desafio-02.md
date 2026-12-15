@@ -1,63 +1,102 @@
-# Desafio 02 - Engenharia de contexto (aplicação NYC)
+# Desafio 02 - Engenharia de contexto: menos ruído, custo sob controle
 
 [< Desafio anterior](./Desafio-01.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-03.md)
 
 ## Introdução
 
-Neste desafio, você vai organizar as informações que o Copilot recebe ao trabalhar na [aplicação NYC](./Resources/Challenge-02-NYCApp/). Esse conjunto de informações é o **contexto** da tarefa.
+A aplicação NYC possui rotas de **eventos, restaurantes e bairros**. O arquivo `.github/copilot-instructions.md` contém regras de todas essas áreas, mesmo quando a tarefa envolve apenas eventos.
 
-A aplicação tem rotas de eventos, restaurantes e bairros, além de um [arquivo de instruções `.github/copilot-instructions.md`](./Resources/Challenge-02-NYCApp/.github/copilot-instructions.md) longo de propósito. Ele mistura regras de todos esses assuntos, mesmo quando a tarefa envolve apenas um deles.
+Neste desafio, você vai **medir, reorganizar e medir novamente** o contexto fornecido ao GitHub Copilot. O objetivo não é simplesmente encurtar um arquivo: é manter as instruções necessárias, evitar regras irrelevantes e observar o efeito sobre **consumo e qualidade**.
 
-Instruções incluídas em várias interações podem consumir tokens repetidamente. Por isso, vale separar regras gerais das que só ajudam em tarefas específicas.
+**Não há economia garantida.** O modelo pode variar as respostas, usar cache ou consultar arquivos diferentes. Uma execução fornece uma observação, não uma prova causal.
 
-Você vai reorganizar essas regras e comparar uma busca ampla no projeto com a seleção de arquivos para anexar ao chat. Observe o uso de tokens e a qualidade das respostas. A meta é fornecer o contexto necessário, sem perder regras importantes; economia não é garantida.
+### O que você vai fazer
 
-### Escopos de instruções
+1. **Antes:** pedir uma análise da rota de eventos com as instruções originais.
+2. **Otimizar:** separar instruções gerais e específicas com ajuda do Copilot e revisão humana.
+3. **Depois:** repetir exatamente a mesma análise e comparar resultados.
+4. **Bônus opcional:** experimentar uma Agent Skill e um script determinístico para tarefas repetitivas.
 
-| Escopo | Onde e quando usar |
-|---|---|
-| Global/pessoal (User) | Suas preferências para vários projetos, configuradas no VS Code para o tipo de sessão usado. Não são as regras da equipe |
-| Repositório (Workspace) | `.github/copilot-instructions.md` na raiz do projeto: regras comuns às tarefas e às pessoas que trabalham nele |
-| Por arquivo ou pasta | `.github/instructions/*.instructions.md` com `applyTo`: regras para os caminhos indicados, por exemplo `src/routes/events.ts` |
+## Preparação
 
-Aqui, "reduzir instruções globais" significa enxugar as regras **gerais do repositório**, não apagar suas preferências pessoais. Mantenha essas preferências iguais nas comparações. Abra a pasta `Challenge-02-NYCApp` como pasta principal do editor e confira se o Copilot encontrou e incluiu as instruções. Se houver regras diferentes em mais de uma fonte, não presuma que a ordem de prioridade seja igual em todos os tipos de sessão.
+Abra **`Student/Resources/Challenge-02-NYCApp` como raiz do workspace** no VS Code.
 
-## Descrição
+- **Codespaces:** use **Arquivo > Abrir Pasta** e selecione essa pasta dentro da cópia do repositório. Se já estiver em `Resources`, abra `Challenge-02-NYCApp`.
+- **Local:** clone ou baixe o repositório (veja o Desafio 00) e abra a mesma pasta.
+- **Resources.zip:** abra `Challenge-02-NYCApp` da pasta extraída, incluindo `.github`.
 
-### Prepare o projeto inicial
+Os caminhos abaixo são relativos à raiz de `Challenge-02-NYCApp`. **Não use `Coach/Solutions` como ponto de partida.**
 
-Use a [pasta inicial do estudante](./Resources/Challenge-02-NYCApp/), que já contém o [arquivo de instruções a ser auditado](./Resources/Challenge-02-NYCApp/.github/copilot-instructions.md).
+Antes de começar:
 
-- **Codespaces:** na cópia do repositório disponível no ambiente, use **Arquivo > Abrir Pasta** e abra `Student/Resources/Challenge-02-NYCApp`. Se o ambiente já estiver aberto em `Resources`, abra apenas `Challenge-02-NYCApp`
-- **IDE local:** clone ou baixe o repositório completo conforme o [Desafio 00](./Desafio-00.md) e abra a mesma pasta do projeto como raiz do workspace. O arquivo de instruções também está incluído nessa cópia
-- **Pacote do instrutor:** se estiver usando `Resources.zip`, abra `Challenge-02-NYCApp` dentro da pasta extraída e confirme que a subpasta `.github` foi incluída
+- Mantenha **o mesmo modelo, ambiente e configurações** nas duas medições.
+- Use **uma conversa nova em cada medição** e não anexe arquivos manualmente.
+- Não altere código ou dados entre as medições.
+- Guarde uma cópia do arquivo original **fora do workspace** para poder restaurá-lo.
+- Confira, quando a interface permitir, se as instruções do repositório foram efetivamente incluídas no contexto.
+- Registre créditos ou tokens **somente quando houver dados reais** (veja o Desafio 00). Se não estiverem disponíveis, escreva `não disponível`.
 
-Os caminhos `.github/...` e `src/...` usados abaixo são relativos à pasta `Challenge-02-NYCApp`, não à raiz do repositório do workshop. O material em `Coach/Solutions` é o gabarito; não o use como ponto de partida nem substitua o arquivo inicial pelas instruções já reorganizadas da solução.
+> **Atenção:** `copilot-instructions.md` contém regras gerais do repositório. Arquivos `.github/instructions/*.instructions.md` usam `applyTo` para definir a quais arquivos se aplicam. Isso não significa que todos os tokens do arquivo original eram necessariamente cobrados em toda interação.
 
-### Parte 1 - Separe as instruções gerais das específicas
+---
 
-Nesta parte, compare **antes e depois da reorganização das instruções**, sem alterar o código das rotas nem os anexos entre as duas medições.
+## Parte 1 - Antes: observe o contexto original
 
-1. Leia o [arquivo inicial `.github/copilot-instructions.md`](./Resources/Challenge-02-NYCApp/.github/copilot-instructions.md) e separe as regras em três grupos:
-	 - úteis para qualquer tarefa do projeto
-	 - específicas de eventos
-	 - de outros assuntos, como restaurantes, bairros, frontend e testes
-2. Antes de editar, guarde uma cópia do arquivo fora da pasta aberta no editor. Em uma conversa nova, envie **"Quais dados ou funcionalidades esta aplicação oferece?"**. Preencha a linha **Antes** com os tokens de entrada/saída disponíveis, a fonte e sua avaliação da resposta. Guarde o modelo e a lista de anexos para repetir a consulta nas mesmas condições.
-   Depois dessa primeira medição, você pode pedir ao Copilot:
-   ```text
-   Revise .github/copilot-instructions.md e proponha uma reorganização:
-   mantenha regras comuns do projeto nesse arquivo; mova regras da API e de
-   eventos para .github/instructions/api.instructions.md e
-   events.instructions.md com applyTo apropriado; identifique duplicações,
-   conflitos e regras fora da tarefa sem descartá-las silenciosamente.
-   Explique a proposta e aguarde minha revisão antes de aplicá-la.
-   ```
-   **Revisão humana obrigatória:** confira a proposta e a comparação das alterações (*diff*) antes de aceitar. Preserve as regras necessárias e mova as de outros assuntos para arquivos adequados, em vez de apagá-las. Só então deixe o arquivo geral mais enxuto.
-3. Crie arquivos em `.github/instructions/` para as regras específicas. Por exemplo, use `api.instructions.md` para regras das rotas e `events.instructions.md` para as de eventos. Indique em `applyTo` os caminhos aos quais cada arquivo se aplica.
-4. Organize as regras de eventos para que sejam fáceis de encontrar ao trabalhar em `src/routes/events.ts`.
-5. Crie uma **skill**, um guia reutilizável para uma tarefa, em `.github/skills/free-events-endpoint/SKILL.md`. Descreva como implementar um endpoint de eventos gratuitos. Na Parte 2, peça explicitamente ao Copilot para usá-la e confira o carregamento. Skills também podem ser encontradas automaticamente conforme a tarefa; não presuma custo zero nem uso apenas quando solicitado.
+1. Abra `.github/copilot-instructions.md` e identifique regras de eventos, restaurantes, bairros, frontend, testes e APIs.
+2. **Não edite nenhum arquivo ainda.** Inicie uma conversa nova com o modelo escolhido.
+3. Envie o prompt abaixo, sem anexos manuais:
 
-No início do arquivo de instruções de eventos, use este cabeçalho YAML (*frontmatter*):
+```text
+Analise a rota src/routes/events.ts e os dados necessários para ela.
+Explique quais mudanças seriam necessárias para que
+GET /events/free-this-week retorne:
+- somente eventos gratuitos (price === 0);
+- eventos dos próximos 7 dias;
+- resultados em ordem crescente de data;
+- JSON no formato { count, events }.
+
+Não modifique arquivos. Aponte qualquer conflito entre as
+instruções do projeto e o contrato solicitado para essa rota.
+```
+
+4. Registre o consumo informado e confira se a resposta cobriu os quatro requisitos.
+
+**Ponto de atenção:** o arquivo original pede `{ count, data }` para APIs, mas esta rota precisa de `{ count, events }`. Veja se o Copilot identifica a diferença.
+
+---
+
+## Parte 2 - Otimize as instruções
+
+Agora você vai reorganizar as regras para que as instruções gerais sejam curtas e as específicas tenham escopo apropriado.
+
+### Etapa 1 - Peça uma proposta ao Copilot
+
+Use uma nova interação (o consumo desta atividade é o **investimento de otimização**, separado das duas medições):
+
+```text
+Revise .github/copilot-instructions.md para melhorar a engenharia
+ de contexto neste projeto.
+
+Proponha uma organização em:
+- .github/copilot-instructions.md: apenas regras comuns ao projeto;
+- .github/instructions/api.instructions.md: regras de API;
+- .github/instructions/events.instructions.md: regras de eventos;
+- outros arquivos de escopo específico quando necessários
+  (restaurantes, bairros, frontend e testes).
+
+Use frontmatter applyTo com caminhos relativos à raiz do projeto.
+Preserve as regras úteis, identifique duplicações e conflitos,
+e não descarte regras silenciosamente.
+
+Mostre primeiro a proposta e aguarde minha revisão antes de editar.
+```
+
+### Etapa 2 - Revise e aplique
+
+1. Confira a proposta e peça ajustes, se necessário.
+2. Autorize a criação dos arquivos somente após a revisão.
+3. Inspecione o **diff**: as regras importantes devem estar preservadas e o arquivo geral deve conter apenas orientações realmente comuns.
+4. Confira o `applyTo`. Exemplo de cabeçalho para as regras de eventos:
 
 ```yaml
 ---
@@ -65,117 +104,97 @@ applyTo: "src/routes/events.ts"
 ---
 ```
 
-Depois da reorganização e **antes de alterar as rotas**, repita a mesma consulta em outra conversa nova com o mesmo modelo e anexos. Preencha a linha **Depois** e compare o uso e a qualidade das respostas. Use a [regra de medição do Desafio 00](./Desafio-00.md#regra-de-medição-para-todo-o-workshop).
+5. Confirme que regras de restaurantes e bairros não foram simplesmente apagadas. Não altere `src/routes/events.ts`, `restaurants.ts` ou `neighborhoods.ts` nesta etapa.
 
-| Instruções | Modelo/sessão | Tokens de entrada | Tokens de saída | Créditos/custo disponível | Fonte do uso real | Qualidade / resposta completa? |
-|---|---|---|---|---|---|---|
-| Antes (originais) | | | | | | |
-| Depois (reorganizadas) | | | | | | |
+**Revisão obrigatória:** a convenção geral `{ count, data }` não pode sobrescrever silenciosamente o contrato específico `{ count, events }`. Documente a exceção de forma coerente.
 
-Calcule **antes − depois** apenas para medidas do mesmo tipo que estejam disponíveis nas duas execuções. O tamanho do arquivo não informa quantos tokens foram cobrados. Se não houver esse dado, registre "não disponível".
+### Etapa 3 - Registre o investimento
 
-### Parte 2 - Corrija a rota de eventos
+Anote o tempo e os créditos (se disponíveis) gastos para **analisar, reorganizar e revisar** as instruções. Esse esforço não deve ser confundido com a economia por consulta.
 
-A rota já existe, mas ainda retorna todos os eventos, sem aplicar os filtros pedidos. **Você pode usar o GitHub Copilot para editar os arquivos**, inclusive no modo agente. Revise as alterações antes de aceitá-las. Peça para usar a skill criada na Parte 1 e confira seu carregamento.
+---
 
-Complete `GET /events/free-this-week` em `src/routes/events.ts` com este comportamento:
+## Parte 3 - Depois: repita e compare
 
-- inclua eventos em que `price === 0`
-- inclua apenas eventos nos próximos 7 dias
-- ordene por data em ordem crescente
-- retorne JSON no formato `{ count, events }`
+1. Sem modificar o código, abra **outra conversa nova** com o mesmo modelo.
+2. Envie **exatamente o mesmo prompt da Parte 1**, sem anexos manuais.
+3. Confira se as instruções específicas foram aplicadas quando relevantes.
+4. Registre o consumo e avalie a resposta com os mesmos critérios.
 
-Importante:
+### Checklist de qualidade (para as duas respostas)
 
-- modifique `src/routes/events.ts`
-- não modifique `src/routes/restaurants.ts`
-- não modifique `src/routes/neighborhoods.ts`
+- [ ] Identifica `price === 0` como filtro de eventos gratuitos.
+- [ ] Considera somente os próximos 7 dias.
+- [ ] Prevê ordenação crescente por data.
+- [ ] Respeita o formato `{ count, events }`.
+- [ ] Não sugere alterações nas rotas de restaurantes ou bairros.
 
-**Revisão humana obrigatória:** confira os filtros de preço e data, a ordenação e o formato da resposta no diff. Confirme que as rotas de restaurantes e bairros não mudaram. Corrija ou peça ao Copilot para corrigir o que não atender aos requisitos.
+### Comparação
 
-### Parte 3 - Compare a busca ampla com arquivos anexados
+| Métrica | Antes | Depois |
+|---|---|---|
+| Modelo utilizado | | |
+| Tempo da consulta (início ao fim) | | |
+| Créditos consumidos (se disponíveis) | | |
+| Requisitos atendidos (de 5) | | |
 
-No GitHub Copilot Chat, envie a mesma pergunta em duas conversas novas:
+**Investimento na reorganização:** ______ minutos; ______ créditos (ou `não disponível`).
 
-"Quais dados ou funcionalidades esta aplicação oferece?"
+Se os créditos estiverem disponíveis nas duas medições, calcule a diferença: **Antes − Depois**. Uma diferença positiva significa menor consumo observado na segunda consulta, **não economia garantida em futuras consultas**.
 
-Em cada conversa, use uma das opções e registre os tokens disponíveis:
+### Reflexão
 
-1. Com contexto amplo, como `#Codebase` ou busca no workspace, sem anexar manualmente os arquivos específicos
-2. Com arquivos específicos anexados ao chat (por exemplo: `src/routes/events.ts`, `src/data/events.ts` e os arquivos de instruções relevantes)
+- A resposta continuou correta após a reorganização?
+- As regras de outros domínios deixaram de aparecer nas instruções gerais?
+- O consumo observado mudou? O cache, a seleção de arquivos ou a variabilidade do modelo podem ter influenciado?
+- Se a reorganização custou créditos, quantas consultas equivalentes seriam necessárias para recuperar esse investimento **caso** a economia observada se repetisse?
 
-Esta comparação é separada do antes/depois da Parte 1. Mantenha modelo, código e instruções iguais em A e B; mude **apenas os anexos**. Anote os dados disponíveis nos logs, compare a qualidade das respostas e calcule a diferença quando for possível.
+---
 
-| Execução | Tokens de entrada | Tokens de saída | Fonte do uso real | Qualidade / resposta completa? |
-|---|---|---|---|---|
-| A (ampla) | | | | |
-| B (anexos específicos) | | | | |
+## Bônus opcional A - Crie uma Agent Skill reutilizável
 
-Se a fonte não expuser essas contagens, registre **"não disponível"**, sem estimar tokens pelo tamanho da resposta.
+**Quando faz sentido:** quando há um procedimento especializado que será repetido em várias tarefas, e não apenas uma regra geral de codificação.
 
-Como a pergunta é sobre **toda** a aplicação, anexar só eventos pode deixar restaurantes e bairros de fora da resposta. Verifique o que faltou, não apenas quantos tokens foram usados. Uma busca ampla procura informações relevantes; `#Codebase` não significa enviar todo o repositório ao modelo.
+1. Crie `.github/skills/free-events-endpoint/SKILL.md` com nome, descrição e etapas para orientar a implementação de endpoints de eventos gratuitos.
+2. Inclua orientações para verificar preço, intervalo de datas, ordenação e contrato de resposta.
+3. Peça explicitamente ao Copilot para usar a skill ao **planejar**, sem modificar arquivos, a implementação de `GET /events/free-this-week`.
+4. Confira, quando possível, se a skill foi carregada e registre o consumo.
 
-Anote também quanto da janela de contexto estava ocupado em cada conversa:
+**Não assuma custo zero:** skills podem reduzir repetição e carregar conteúdo sob demanda, mas também acrescentam contexto quando utilizadas.
 
-- Tokens ocupados / Capacidade total da janela
-- Porcentagem ocupada
+Referência: [Agent Skills no VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills).
 
-Formato a preencher com dados reais:
+---
 
-- Execução A (ampla): [tokens ocupados] / [capacidade informada] ([utilização informada]%)
-- Execução B (com escopo): [tokens ocupados] / [capacidade informada] ([utilização informada]%)
+## Bônus opcional B - Troque análise repetitiva por um script
 
-Esses valores mostram o **espaço ocupado na janela**, não o consumo cobrado pela execução. Faça o registro no mesmo momento de cada conversa, por exemplo, ao receber a resposta final. Marque como "não disponível" o que não aparecer.
+**Quando faz sentido:** para uma verificação objetiva e repetível, como validar se cada evento possui `name`, `date`, `location`, `borough` e `price` válidos.
 
-Em seguida, calcule:
+1. Peça ao Copilot para criar um script de validação em `scripts/validate-events.ts` que **leia os dados de eventos já existentes no projeto**, sem alterar esses dados.
+2. O script deve listar somente registros inválidos e os motivos, retornando código de saída diferente de zero quando encontrar erros.
+3. Revise o código do script e execute-o localmente.
+4. Execute-o uma segunda vez **sem pedir ao modelo para reavaliar todos os registros**.
+5. Compare a ideia de pedir repetidamente uma análise à IA com reutilizar uma verificação determinística. Se medir consumo, registre separadamente o custo de criar o script e o de cada chamada ao Copilot.
 
-- Diferença de tokens utilizados (A - B)
-- Diferença de ocupação em pontos percentuais: porcentagem de A menos porcentagem de B
+**Aprendizado:** o script tem custo inicial de criação e manutenção, mas pode ser reutilizado sem uma nova inferência de IA para cada validação. A execução local do script não é, por si só, consumo de AI Credits.
 
-Use esta tabela para registrar suas medições:
+Referência: [GitHub — Otimizar o uso de IA](https://docs.github.com/pt/enterprise-cloud@latest/copilot/tutorials/optimize-ai-usage).
 
-| Execução | Estratégia de contexto | Consulta | Tokens utilizados | Total de tokens da janela de contexto | Utilização % | Observações |
-|-----|------------------|-------|-------------|-----------------------------|---------------|-------|
-| A | Ampla (`#Codebase` ou equivalente) | Quais dados ou funcionalidades esta aplicação oferece? | | | | |
-| B | Arquivos específicos anexados | Quais dados ou funcionalidades esta aplicação oferece? | | | | |
-
-| Métrica de comparação | Valor |
-|-------------------|-------|
-| Diferença de tokens utilizados (A - B) | |
-| Diferença de utilização em pontos percentuais (A - B) | |
-
+---
 
 ## Critérios de sucesso
 
-Ao terminar, confira se você consegue:
+- [ ] Registrei uma consulta com as instruções originais.
+- [ ] Reorganizei as instruções gerais e específicas com revisão humana.
+- [ ] Preservei regras relevantes e tratei o conflito `{ count, data }` vs. `{ count, events }`.
+- [ ] Repeti o mesmo prompt com o mesmo modelo, sem alterar o código.
+- [ ] Comparei consumo disponível e qualidade das respostas.
+- [ ] Sei explicar por que **menos texto no arquivo não equivale automaticamente a menos créditos**.
 
-- Mostrar que `.github/copilot-instructions.md` é significativamente menor que o original
-- Mostrar os arquivos de instruções com escopo criados em `.github/instructions/`
-- Mostrar uma skill reutilizável criada em `.github/skills/free-events-endpoint/SKILL.md`
-- Demonstrar uma implementação correta de `/events/free-this-week` em `src/routes/events.ts`, com revisão humana das alterações, inclusive quando feitas pelo Copilot
-- Demonstrar que `src/routes/restaurants.ts` e `src/routes/neighborhoods.ts` permaneceram inalterados
-- Comparar tokens entre `#Codebase` e arquivos anexados para a mesma pergunta
-- Mostrar a comparação de tokens e janela de contexto da Parte 3 para a consulta "Quais dados ou funcionalidades esta aplicação oferece?" no Copilot Chat:
-	- com contexto amplo, sem anexos específicos
-	- com arquivos específicos anexados
-	- com tokens ocupados e capacidade total da janela
-	- com a porcentagem ocupada nas duas execuções
-	- com as diferenças calculadas quando houver dados
-- Comparar o antes/depois das instruções, mostrando o que foi revisado e se as respostas mantiveram a qualidade
-- Comparar créditos quando for possível medir, sem exigir economia nem inventar valores ausentes
+## Conclusão
 
-## Recursos de aprendizagem
+Engenharia de contexto não significa remover informações indiscriminadamente. Significa **fornecer as instruções certas para a tarefa certa**, verificar a qualidade do resultado e medir o custo quando os dados estiverem disponíveis. Skills e scripts determinísticos são estratégias complementares para evitar repetição e trabalho desnecessário do modelo.
 
-- [Instruções personalizadas no VS Code](https://code.visualstudio.com/docs/agent-customization/custom-instructions)
-- [Contexto e anexos do Copilot Chat](https://code.visualstudio.com/docs/chat/copilot-chat-context)
-- [Skills de agentes no VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)
-
-## Dicas
-
-- Instruções gerais podem entrar no contexto de várias interações. O uso de cache e sua cobrança dependem do cliente e do modelo
-- Confira nos logs se a skill foi carregada; não basta criar o arquivo
-- Anexar um arquivo não impede o agente de fazer outras buscas ou consultar outras fontes
-- Prefira regras curtas, úteis e sem repetição. Não há um tamanho de arquivo que garanta economia
-- Em `.github/instructions/*.instructions.md`, escreva os caminhos de `applyTo` a partir da raiz do projeto
-- Menos contexto pode reduzir informações desnecessárias, mas também pode deixar algo importante de fora. As regras separadas continuam precisando de revisão e manutenção
 [< Desafio anterior](./Desafio-01.md) - **[Início](../README.md)** - [Próximo desafio >](./Desafio-03.md)
+< Desafio anterior - **Início** - Próximo desafio >
+
