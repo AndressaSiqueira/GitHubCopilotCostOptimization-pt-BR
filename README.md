@@ -6,8 +6,6 @@ O GitHub Copilot transforma a produtividade de quem desenvolve software. Nas fun
 
 Você aprenderá a controlar três fatores de custo: o que entra no contexto (instruções, anexos e ferramentas MCP), o que o modelo produz (seleção do modelo e restrições de saída) e a eficiência no uso da sessão (organização da janela de contexto e ciclos de feedback determinísticos). Ao final, você entenderá que otimizar custos do Copilot não significa, em geral, restringir o uso, mas preparar entradas e fluxos de trabalho melhores. Economia e qualidade devem ser avaliadas com execuções reais, não presumidas.
 
-Esta é a versão **Full Workshop**, destinada à Thoughtworks e a outros parceiros, com os desafios 00–06 e a experiência prática completa. Consulte a [agenda de dia inteiro](Coach/README.md#formato-de-dia-inteiro-67-horas). As fontes de medição, limitações do produto e dados indisponíveis devem ser registrados conforme o [Desafio 00](Student/Desafio-00.md#regra-de-medição-para-todo-o-workshop).
-
 ## Objetivos de aprendizagem
 
 Neste workshop, você aprenderá técnicas práticas para otimizar os custos de uso do GitHub Copilot:
